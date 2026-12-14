@@ -1,0 +1,1156 @@
+/* =========================================
+   BODY OF CHRIST CHURCH
+   Responsive Stylesheet
+   ========================================= */
+
+
+/* =========================================
+   1. LARGE DESKTOP SCREENS
+   ========================================= */
+
+@media screen and (min-width: 1440px) {
+
+    :root {
+        --container-width: 1360px;
+    }
+
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 650px;
+    }
+
+    .header-container {
+        gap: 24px;
+    }
+
+}
+
+
+/* =========================================
+   2. LAPTOPS AND SMALL DESKTOPS
+   ========================================= */
+
+@media screen and (max-width: 1200px) {
+
+    :root {
+        --container-padding: 24px;
+        --header-height: 85px;
+    }
+
+    .header-container {
+        gap: 16px;
+    }
+
+    .church-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .church-name {
+        font-size: 1.125rem;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 8px 10px;
+        font-size: 0.8125rem;
+    }
+
+    .footer-container {
+        gap: 24px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 95px;
+    }
+
+}
+
+
+/* =========================================
+   3. TABLETS AND COMPACT LAPTOPS
+   ========================================= */
+
+@media screen and (max-width: 1024px) {
+
+    :root {
+        --container-padding: 20px;
+        --section-spacing: 56px;
+        --header-height: 80px;
+    }
+
+    /* HEADER */
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .church-brand {
+        flex: 1;
+    }
+
+    .main-navigation {
+        order: 3;
+        width: 100%;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* HERO */
+
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 450px;
+        padding-block: 70px;
+    }
+
+    .page-hero {
+        padding-block: 70px;
+    }
+
+    /* GRID LAYOUTS */
+
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* FOOTER */
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* POLICY PAGES */
+
+    .privacy-layout,
+    .terms-layout {
+        grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .privacy-document,
+    .terms-document {
+        padding: 24px;
+    }
+
+    /* CALENDAR */
+
+    .calendar-container {
+        padding: 20px;
+    }
+
+    .calendar-weekday {
+        padding: 10px 4px;
+        font-size: 0.875rem;
+    }
+
+    .calendar-event {
+        font-size: 0.6875rem;
+    }
+
+}
+
+
+/* =========================================
+   4. MOBILE NAVIGATION
+   ========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .site-header {
+        position: relative;
+    }
+
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .church-brand {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .main-navigation {
+        width: 100%;
+        order: 3;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        padding: 12px 16px;
+        font-size: 0.9375rem;
+    }
+
+    /*
+       Progressive enhancement:
+       Navigation stays visible until JavaScript
+       successfully initializes the mobile menu.
+    */
+
+    .navigation-ready .menu-toggle,
+    .navigation-ready .mobile-menu-toggle,
+    .navigation-ready .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .navigation-ready .main-navigation {
+        display: none;
+    }
+
+    .navigation-ready .main-navigation.is-open {
+        display: flex;
+    }
+
+    .dropdown-menu {
+        position: static;
+
+        width: 100%;
+        min-width: 0;
+
+        padding-left: 16px;
+
+        background-color: var(--secondary-dark);
+        box-shadow: none;
+
+        border-top: 0;
+        border-radius: var(--radius-sm);
+    }
+
+    .dropdown-menu a {
+        padding: 10px 16px;
+    }
+
+    .privacy-sidebar,
+    .terms-sidebar {
+        position: static;
+        max-height: none;
+    }
+
+}
+
+
+/* =========================================
+   5. TABLETS AND LARGE MOBILE PHONES
+   ========================================= */
+
+@media screen and (max-width: 768px) {
+
+    :root {
+        --container-padding: 18px;
+        --section-spacing: 48px;
+
+        --font-xl: 1.375rem;
+        --font-2xl: 1.75rem;
+        --font-3xl: 2rem;
+        --font-4xl: 2.75rem;
+    }
+
+    /* TYPOGRAPHY */
+
+    h1 {
+        font-size: clamp(2rem, 6vw, 2.75rem);
+    }
+
+    h2 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    .section-description,
+    .page-description {
+        font-size: 1rem;
+    }
+
+    .section-heading {
+        margin-bottom: 28px;
+    }
+
+    /* HERO SECTIONS */
+
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 400px;
+        padding-block: 60px;
+    }
+
+    .page-hero {
+        padding-block: 60px;
+    }
+
+    .page-hero h1 {
+        margin-bottom: 16px;
+    }
+
+    .breadcrumb {
+        margin-top: 24px;
+    }
+
+    /* GRID LAYOUTS */
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    /* CONTACT AND LOCATION */
+
+    .location-container,
+    .contact-layout,
+    .contact-content-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .location-map iframe,
+    .map-container iframe {
+        min-height: 320px;
+    }
+
+    /* FORMS */
+
+    .form-row,
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-container,
+    .contact-form-container,
+    .membership-form-container,
+    .registration-form-container {
+        padding: 24px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    /* POLICY PAGES */
+
+    .privacy-layout,
+    .terms-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .privacy-sidebar,
+    .terms-sidebar {
+        max-height: none;
+    }
+
+    /* EVENTS */
+
+    .featured-event-card {
+        padding: 24px;
+        gap: 20px;
+    }
+
+    .calendar-toolbar {
+        justify-content: center;
+    }
+
+    .calendar-toolbar h3 {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+        padding: 4px;
+    }
+
+    .calendar-day-number {
+        font-size: 0.875rem;
+    }
+
+    .calendar-weekday {
+        font-size: 0.75rem;
+    }
+
+    .calendar-event {
+        padding: 4px;
+        font-size: 0.6875rem;
+        line-height: 1.4;
+    }
+
+    /* TABLES */
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 0.875rem;
+    }
+
+    /* FOOTER */
+
+    .footer-container {
+        padding-block: 36px;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        gap: 12px;
+    }
+
+}
+
+
+/* =========================================
+   6. STANDARD MOBILE PHONES
+   ========================================= */
+
+@media screen and (max-width: 576px) {
+
+    :root {
+        --container-padding: 16px;
+        --section-spacing: 40px;
+    }
+
+    /* HEADER */
+
+    .header-container {
+        gap: 12px;
+        padding-block: 12px;
+    }
+
+    .church-brand {
+        gap: 10px;
+    }
+
+    .church-logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .church-name {
+        font-size: 1rem;
+    }
+
+    .site-header .btn-give {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 0.8125rem;
+    }
+
+    /* HERO */
+
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 360px;
+        padding-block: 48px;
+    }
+
+    .page-hero {
+        padding-block: 48px;
+    }
+
+    .page-subtitle,
+    .section-subtitle {
+        font-size: 0.6875rem;
+        letter-spacing: 1.5px;
+    }
+
+    /* BUTTONS */
+
+    .section-actions,
+    .hero-actions,
+    .hero-buttons,
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .section-actions .btn,
+    .hero-actions .btn,
+    .hero-buttons .btn,
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+
+    /* GRID LAYOUTS */
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    :is(.ministries-grid,
+        .ministry-grid,
+        .leadership-grid,
+        .leadership-values-grid,
+        .leadership-roles-grid,
+        .pastoral-support-grid,
+        .beliefs-grid,
+        .values-grid,
+        .volunteer-grid,
+        .benefits-grid,
+        .visit-information-grid,
+        .expectations-grid,
+        .visit-inquiry-grid,
+        .schedule-grid,
+        .activities-grid,
+        .upcoming-events-grid,
+        .events-grid,
+        .resources-grid,
+        .resource-grid,
+        .gallery-grid,
+        .photo-grid,
+        .video-grid,
+        .contact-grid,
+        .contact-info-grid,
+        .donation-grid,
+        .giving-grid,
+        .membership-grid,
+        .blog-grid,
+        .updates-grid,
+        .announcements-grid,
+        .quick-access-grid,
+        .next-steps-grid,
+        .error-reasons-grid,
+        .third-party-grid) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    /* CARDS */
+
+    :is(.card,
+        .service-card,
+        .ministry-card,
+        .belief-card,
+        .value-card,
+        .volunteer-card,
+        .benefit-card,
+        .resource-card,
+        .contact-card,
+        .donation-card,
+        .membership-card,
+        .quick-access-card,
+        .next-step-card,
+        .schedule-card) {
+        padding: 20px;
+    }
+
+    /* FORMS */
+
+    .form-container,
+    .contact-form-container,
+    .membership-form-container,
+    .registration-form-container,
+    .volunteer-registration-card,
+    .membership-registration-card,
+    .registration-card {
+        padding: 20px;
+    }
+
+    fieldset {
+        padding: 16px;
+    }
+
+    /* FAQ */
+
+    .faq-item summary {
+        padding: 16px 45px 16px 16px;
+        font-size: 0.9375rem;
+    }
+
+    .faq-item summary::after {
+        right: 15px;
+    }
+
+    .faq-item>p,
+    .faq-item>div {
+        padding: 16px;
+    }
+
+    /* QUOTATIONS */
+
+    blockquote {
+        padding: 20px;
+        margin-block: 20px;
+    }
+
+    blockquote p {
+        font-size: 1.0625rem;
+    }
+
+    /* EVENTS */
+
+    .featured-event-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .event-date {
+        min-width: 90px;
+        min-height: 90px;
+    }
+
+    .event-information {
+        width: 100%;
+    }
+
+    /* CALENDAR */
+
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-navigation,
+    .calendar-view-controls {
+        justify-content: center;
+    }
+
+    .calendar-navigation .btn,
+    .calendar-view-controls .btn {
+        padding: 8px 12px;
+    }
+
+    .calendar-grid {
+        overflow-x: auto;
+        grid-template-columns: repeat(7, minmax(68px, 1fr));
+    }
+
+    .calendar-day {
+        min-height: 72px;
+        padding: 3px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+    }
+
+    .calendar-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .calendar-filters select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* STEPS */
+
+    .participation-steps li,
+    .visit-steps li {
+        padding: 20px;
+        padding-top: 76px;
+    }
+
+    .participation-steps li::before,
+    .visit-steps li::before {
+        top: 16px;
+        left: 20px;
+    }
+
+    /* POLICY PAGES */
+
+    .privacy-document,
+    .terms-document,
+    .privacy-sidebar,
+    .terms-sidebar {
+        padding: 20px;
+    }
+
+    .policy-section h2 {
+        font-size: 1.25rem;
+    }
+
+    .policy-section h3 {
+        font-size: 1.125rem;
+    }
+
+    /* DIALOGS */
+
+    dialog {
+        width: 94%;
+        max-height: 90vh;
+    }
+
+    .event-dialog-content,
+    .dialog-content,
+    .modal-content {
+        padding: 20px;
+    }
+
+    /* ERROR AND CONFIRMATION PAGES */
+
+    .thank-you-card,
+    .error-card {
+        padding: 28px 20px;
+    }
+
+    .confirmation-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 36px;
+    }
+
+    .error-code {
+        font-size: 90px;
+    }
+
+    /* FOOTER */
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+
+        padding-block: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-legal-links {
+        justify-content: center;
+    }
+
+}
+
+
+/* =========================================
+   7. SMALL MOBILE PHONES
+   ========================================= */
+
+@media screen and (max-width: 375px) {
+
+    :root {
+        --container-padding: 12px;
+    }
+
+    .church-name {
+        font-size: 0.875rem;
+    }
+
+    .church-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-container {
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 1.875rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 10px 16px;
+    }
+
+    .page-hero {
+        padding-block: 36px;
+    }
+
+    .privacy-document,
+    .terms-document,
+    .form-container,
+    .contact-form-container,
+    .membership-form-container {
+        padding: 16px;
+    }
+
+    .calendar-container {
+        padding: 8px;
+    }
+
+    .location-map iframe,
+    .map-container iframe {
+        min-height: 260px;
+    }
+
+}
+
+
+/* =========================================
+   8. TOUCHSCREEN DEVICES
+   ========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .btn:hover,
+    .card:hover,
+    .ministry-card:hover,
+    .belief-card:hover,
+    .volunteer-card:hover,
+    .resource-card:hover,
+    .quick-access-card:hover,
+    .leader-card:hover {
+        transform: none;
+    }
+
+    .gallery-item:hover img,
+    .gallery-card:hover img {
+        transform: none;
+    }
+
+    .nav-links a,
+    .filter-btn,
+    .filter-button,
+    .pagination a,
+    .pagination button {
+        min-height: 44px;
+    }
+
+}
+
+
+/* =========================================
+   9. LANDSCAPE MOBILE DEVICES
+   ========================================= */
+
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+    .site-header {
+        position: relative;
+    }
+
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 300px;
+        padding-block: 32px;
+    }
+
+    .page-hero {
+        padding-block: 36px;
+    }
+
+    .privacy-sidebar,
+    .terms-sidebar {
+        position: static;
+        max-height: none;
+    }
+
+}
+
+
+/* =========================================
+   10. HIGH CONTRAST MODE
+   ========================================= */
+
+@media (forced-colors: active) {
+
+    .btn,
+    .card,
+    .faq-item,
+    .calendar-event,
+    .form-container {
+        border: 1px solid ButtonText;
+    }
+
+    :focus-visible {
+        outline: 3px solid Highlight;
+    }
+
+}
+
+
+/* =========================================
+   11. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn:hover,
+    .ministry-card:hover,
+    .leader-card:hover,
+    .resource-card:hover,
+    .gallery-item:hover img {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   12. PRINT STYLES
+   ========================================= */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    .site-header,
+    .site-footer,
+    .section-actions,
+    .hero-actions,
+    .breadcrumb,
+    .back-to-top,
+    .skip-link,
+    .calendar-toolbar,
+    .calendar-filters,
+    .privacy-sidebar,
+    .terms-sidebar,
+    button,
+    iframe,
+    video {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+
+    main>section {
+        padding-block: 16px;
+    }
+
+    .page-hero,
+    .hero,
+    .hero-section,
+    .home-hero {
+        min-height: 0;
+        background: white;
+        color: black;
+        padding: 16px;
+    }
+
+    .page-hero h1,
+    .page-hero p,
+    .hero h1,
+    .hero p {
+        color: black;
+    }
+
+    .privacy-layout,
+    .terms-layout {
+        display: block;
+    }
+
+    .privacy-document,
+    .terms-document,
+    .card,
+    blockquote {
+        background: white;
+        box-shadow: none;
+        border: none;
+    }
+
+    article,
+    blockquote,
+    .policy-section {
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3 {
+        color: black;
+        break-after: avoid;
+    }
+
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+
+}
+
+
+/* MUSIC MINISTRY RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .music-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .music-section {
+        padding-block: 40px;
+    }
+
+    .music-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .music-card::before {
+        min-height: 120px;
+        font-size: 48px;
+    }
+
+    .music-content {
+        padding: 24px 20px;
+    }
+
+}
+
+
+/* =========================================
+   ADDITIONAL COMPONENT RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .about-container,
+    .online-container,
+    .featured-post {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    :is(.announcements-layout,
+        .blog-layout,
+        .giving-layout,
+        .livestream-layout,
+        .membership-application-layout) {
+        flex-direction: column;
+    }
+
+    :is(.announcements-layout,
+        .blog-layout,
+        .giving-layout,
+        .livestream-layout,
+        .membership-application-layout)>* {
+        flex: auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    .sidebar-card {
+        padding: 20px;
+    }
+
+    .featured-post {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero-images,
+    .checkbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    :is(.mission-card,
+        .sermon-card,
+        .stat-card,
+        .study-card,
+        .broadcast-card,
+        .gallery-category-card,
+        .giving-type-card,
+        .impact-card,
+        .payment-card,
+        .post-card,
+        .document-item,
+        .responsibility-card) {
+        padding: 20px;
+    }
+
+    .about-buttons {
+        flex-direction: column;
+    }
+
+    .document-item {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .document-information {
+        flex: auto;
+    }
+
+    .video-placeholder {
+        min-height: 200px;
+        padding: 20px;
+    }
+
+    .resource-search,
+    .search-form {
+        flex-direction: column;
+    }
+
+    .resource-search input,
+    .search-form input {
+        flex: auto;
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mission-card:hover,
+    .sermon-card:hover,
+    .study-card:hover,
+    .post-card:hover {
+        transform: none;
+    }
+
+}

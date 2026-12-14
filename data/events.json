@@ -1,0 +1,28 @@
+
+{
+    "timezone": "America/Chicago",
+    "recurringEvents": [
+        {
+            "id": "sunday-worship",
+            "title": "Sunday Worship Service",
+            "category": "worship",
+            "dayOfWeek": 0,
+            "startTime": "13:00",
+            "endTime": "16:00",
+            "location": "Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108",
+            "description": "Join us for worship, prayer, fellowship and the Word of God."
+        }
+    ],
+    "specialEvents": [
+        {
+            "id": "christmas-celebration-2026",
+            "title": "Christmas Celebration & Choir Fellowship 2026",
+            "category": "special",
+            "date": "2026-12-25",
+            "startTime": "12:30",
+            "endTime": "16:00",
+            "location": "Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108",
+            "description": "Join Body of Christ Church for a special Christmas celebration as we celebrate the birth of our Lord and Savior Jesus Christ. Invited churches and their choirs will come together for praise, worship, music and Christian fellowship."
+        }
+    ]
+}

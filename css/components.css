@@ -1,0 +1,4111 @@
+/* =========================================
+   BODY OF CHRIST CHURCH
+   Component Stylesheet
+   ========================================= */
+
+
+/* =========================================
+   1. HEADER
+   ========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    background-color: var(--secondary-color);
+    border-bottom: 3px solid var(--primary-color);
+
+    box-shadow: var(--shadow-md);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    min-height: var(--header-height);
+    gap: var(--space-lg);
+    padding-block: var(--space-md);
+}
+
+.church-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.church-brand:hover {
+    color: var(--text-light);
+}
+
+.church-logo {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-color);
+}
+
+.church-name {
+    font-family: var(--font-heading);
+    font-size: var(--font-lg);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* =========================================
+   2. NAVIGATION
+   ========================================= */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.nav-links a {
+    display: block;
+
+    padding: 10px 12px;
+
+    color: var(--text-light);
+    font-size: var(--font-sm);
+    font-weight: 500;
+    text-decoration: none;
+
+    border-radius: var(--radius-sm);
+
+    transition:
+        color var(--transition-normal),
+        background-color var(--transition-normal);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--primary-light);
+    background-color: var(--secondary-light);
+}
+
+.nav-links a[aria-current="page"] {
+    box-shadow: inset 0 -2px var(--primary-color);
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    min-width: 220px;
+
+    padding: var(--space-sm);
+
+    background-color: var(--secondary-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-lg);
+    z-index: var(--z-dropdown);
+}
+
+.nav-links li:hover>.dropdown-menu,
+.nav-links li:focus-within>.dropdown-menu,
+.dropdown-menu.is-open {
+    display: block;
+}
+
+.dropdown-menu a {
+    padding: 12px 16px;
+}
+
+.menu-toggle,
+.mobile-menu-toggle,
+.nav-toggle {
+    display: none;
+
+    padding: 8px 12px;
+
+    background: transparent;
+    color: var(--text-light);
+
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+}
+
+
+/* =========================================
+   3. BUTTONS
+   ========================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    min-height: 44px;
+    padding: 12px 24px;
+
+    font-family: var(--font-heading);
+    font-size: var(--font-sm);
+    font-weight: 600;
+
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal),
+        border-color var(--transition-normal),
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary,
+.btn-give {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover,
+.btn-give:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: var(--text-light);
+}
+
+.btn-secondary,
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+}
+
+.btn-dark {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.btn-dark:hover {
+    background-color: var(--secondary-dark);
+    color: var(--primary-light);
+}
+
+.btn-light {
+    background-color: var(--surface-color);
+    color: var(--secondary-dark);
+}
+
+.btn-light:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 8px 16px;
+    font-size: var(--font-xs);
+}
+
+.btn-lg {
+    padding: 16px 32px;
+    font-size: var(--font-base);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =========================================
+   4. HERO SECTIONS
+   ========================================= */
+
+.page-hero {
+    position: relative;
+
+    padding-block: clamp(64px, 10vw, 120px);
+
+    background:
+        linear-gradient(135deg,
+            var(--secondary-dark),
+            var(--secondary-color),
+            #453829);
+
+    color: var(--text-light);
+    text-align: center;
+}
+
+.page-hero-content {
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.page-hero h1,
+.page-hero h2 {
+    color: var(--text-light);
+}
+
+.page-hero h1 {
+    margin-bottom: var(--space-lg);
+}
+
+.page-hero .page-subtitle,
+.page-hero .section-subtitle {
+    color: var(--primary-light);
+}
+
+.page-hero .page-description {
+    color: #E6E6E6;
+}
+
+.page-hero .section-actions {
+    justify-content: center;
+}
+
+.page-hero .btn-secondary,
+.bg-dark .btn-secondary {
+    color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+.page-hero .btn-secondary:hover,
+.bg-dark .btn-secondary:hover {
+    background-color: var(--primary-light);
+    color: var(--secondary-dark);
+}
+
+
+/* =========================================
+   5. HOMEPAGE HERO
+   ========================================= */
+
+.hero,
+.hero-section,
+.home-hero {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 550px;
+
+    padding-block: 100px;
+
+    background:
+        linear-gradient(135deg,
+            var(--secondary-dark),
+            #453829);
+
+    color: var(--text-light);
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 1000px;
+
+    padding-inline: var(--container-padding);
+    margin-inline: auto;
+}
+
+.hero h1,
+.hero h2,
+.hero-section h1,
+.home-hero h1 {
+    color: var(--text-light);
+}
+
+.hero p,
+.hero-section p,
+.home-hero p {
+    color: #E6E6E6;
+}
+
+.hero-actions,
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+.hero .btn-secondary,
+.hero-section .btn-secondary,
+.home-hero .btn-secondary {
+    color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+
+/* =========================================
+   6. BREADCRUMBS
+   ========================================= */
+
+.breadcrumb {
+    margin-top: var(--space-2xl);
+}
+
+.breadcrumb ol {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-sm);
+
+    font-size: var(--font-sm);
+}
+
+.breadcrumb li+li::before {
+    content: "/";
+    margin-right: var(--space-sm);
+    opacity: 0.7;
+}
+
+.breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    font-weight: 600;
+}
+
+.page-hero .breadcrumb {
+    color: #DDDDDD;
+}
+
+
+/* =========================================
+   7. SHARED CARD GRIDS
+   ========================================= */
+
+:is(.cards-grid,
+    .services-grid,
+    .ministries-grid,
+    .ministry-grid,
+    .leadership-grid,
+    .leadership-values-grid,
+    .leadership-roles-grid,
+    .pastoral-support-grid,
+    .beliefs-grid,
+    .values-grid,
+    .spiritual-growth-grid,
+    .volunteer-grid,
+    .benefits-grid,
+    .visit-information-grid,
+    .expectations-grid,
+    .visit-inquiry-grid,
+    .schedule-grid,
+    .activities-grid,
+    .upcoming-events-grid,
+    .events-grid,
+    .resources-grid,
+    .resource-grid,
+    .contact-grid,
+    .contact-info-grid,
+    .donation-grid,
+    .giving-grid,
+    .membership-grid,
+    .blog-grid,
+    .updates-grid,
+    .announcements-grid,
+    .quick-access-grid,
+    .next-steps-grid,
+    .error-reasons-grid,
+    .third-party-grid) {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: var(--space-xl);
+
+    align-items: stretch;
+}
+
+
+/* =========================================
+   8. SHARED CARD COMPONENTS
+   ========================================= */
+
+:is(.card,
+    .service-card,
+    .ministry-card,
+    .leader-card,
+    .leadership-value-card,
+    .leadership-role-card,
+    .pastoral-support-card,
+    .belief-card,
+    .value-card,
+    .volunteer-card,
+    .benefit-card,
+    .visit-information-card,
+    .expectation-card,
+    .visit-inquiry-card,
+    .schedule-card,
+    .activity-card,
+    .event-card,
+    .resource-card,
+    .contact-card,
+    .contact-info-card,
+    .donation-card,
+    .giving-card,
+    .membership-card,
+    .blog-card,
+    .update-card,
+    .announcement-card,
+    .quick-access-card,
+    .next-step-card,
+    .error-reason-card,
+    .provider-card) {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding: var(--space-xl);
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+:is(.ministry-card,
+    .belief-card,
+    .leader-card,
+    .volunteer-card,
+    .resource-card,
+    .blog-card,
+    .event-card,
+    .quick-access-card):hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+:is(.ministry-card,
+    .belief-card,
+    .volunteer-card,
+    .resource-card,
+    .quick-access-card) h3 {
+    margin-bottom: var(--space-md);
+    font-size: var(--font-lg);
+}
+
+:is(.ministry-card,
+    .volunteer-card,
+    .resource-card,
+    .quick-access-card,
+    .schedule-card,
+    .visit-inquiry-card)>.btn:last-child {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.card-icon,
+.ministry-icon,
+.service-icon,
+.contact-icon,
+.resource-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: var(--space-lg);
+
+    background-color: #F7EDDD;
+    color: var(--primary-dark);
+
+    font-size: 28px;
+    border-radius: var(--radius-full);
+}
+
+
+/* =========================================
+   9. LEADERSHIP PROFILES
+   ========================================= */
+
+.leader-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.leader-image-container {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--surface-alt);
+}
+
+.leader-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.leader-information {
+    padding: var(--space-xl);
+}
+
+.leader-role {
+    color: var(--primary-dark);
+    font-size: var(--font-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.leader-name {
+    margin-bottom: var(--space-sm);
+}
+
+.leader-details {
+    margin-block: var(--space-md);
+}
+
+.leadership-empty-state,
+.event-empty-state {
+    grid-column: 1 / -1;
+
+    padding: var(--space-2xl);
+
+    background-color: var(--surface-color);
+    border: 1px dashed var(--primary-color);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+
+/* =========================================
+   10. STEP-BY-STEP SECTIONS
+   ========================================= */
+
+.participation-steps,
+.visit-steps {
+    max-width: 900px;
+
+    margin-inline: auto;
+    padding: 0;
+
+    list-style: none;
+    counter-reset: steps;
+}
+
+.participation-steps li,
+.visit-steps li {
+    position: relative;
+
+    margin-bottom: var(--space-lg);
+    padding: var(--space-xl);
+    padding-left: 90px;
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    counter-increment: steps;
+}
+
+.participation-steps li::before,
+.visit-steps li::before {
+    content: counter(steps);
+
+    position: absolute;
+    top: var(--space-xl);
+    left: var(--space-xl);
+
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+
+    font-weight: 700;
+    border-radius: var(--radius-full);
+}
+
+.step-number {
+    display: block;
+
+    margin-bottom: var(--space-md);
+
+    color: var(--primary-dark);
+    font-size: var(--font-3xl);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   11. FORMS
+   ========================================= */
+
+.contact-form,
+.membership-form,
+.registration-form,
+.volunteer-form,
+.prayer-form {
+    width: 100%;
+}
+
+.form-container,
+.contact-form-container,
+.membership-form-container,
+.registration-form-container {
+    padding: var(--space-2xl);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.form-group,
+.form-field {
+    margin-bottom: var(--space-lg);
+}
+
+.form-row,
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-lg);
+}
+
+label {
+    display: block;
+
+    margin-bottom: var(--space-sm);
+
+    color: var(--text-primary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]) :not([type="submit"]):not([type="button"]):not([type="hidden"]) {
+    max-width: 100%;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid #CCCCCC;
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+textarea {
+    min-height: 140px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(192, 143, 74, 0.18);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--primary-dark);
+}
+
+.checkbox-group,
+.radio-group,
+.checkbox-label,
+.radio-label,
+.consent-group {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-sm);
+}
+
+.required,
+.required-mark {
+    color: var(--error-color);
+}
+
+.form-help,
+.field-help,
+.form-description {
+    display: block;
+
+    margin-top: var(--space-xs);
+
+    color: var(--text-muted);
+    font-size: var(--font-sm);
+}
+
+.form-error,
+.field-error,
+.error-message {
+    color: var(--error-color);
+    font-size: var(--font-sm);
+}
+
+.form-success,
+.success-message {
+    color: var(--success-color);
+}
+
+[aria-invalid="true"] {
+    border-color: var(--error-color);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+
+/* =========================================
+   12. FAQ ACCORDIONS
+   ========================================= */
+
+.faq-container,
+.faq-list {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.faq-item {
+    margin-bottom: var(--space-md);
+
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+}
+
+.faq-item summary {
+    position: relative;
+
+    padding: var(--space-lg);
+    padding-right: 55px;
+
+    font-weight: 600;
+    list-style: none;
+
+    cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+
+    position: absolute;
+    right: 20px;
+    top: 50%;
+
+    color: var(--primary-dark);
+
+    font-size: 24px;
+    font-weight: 600;
+
+    transform: translateY(-50%);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item[open] summary {
+    background-color: #F7EDDD;
+    color: var(--secondary-dark);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-item>p,
+.faq-item>ul,
+.faq-item>div {
+    padding: var(--space-lg);
+    margin: 0;
+}
+
+.faq-item>a {
+    display: inline-block;
+
+    margin: 0 var(--space-lg) var(--space-lg);
+}
+
+.faq-item summary:focus-visible {
+    outline-offset: -4px;
+}
+
+
+/* =========================================
+   13. GALLERY
+   ========================================= */
+
+.gallery-grid,
+.photo-grid,
+.video-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: var(--space-lg);
+}
+
+.gallery-item,
+.gallery-card,
+.photo-card,
+.video-card {
+    min-width: 0;
+
+    overflow: hidden;
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img,
+.gallery-card img,
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    transition: transform var(--transition-slow);
+}
+
+.gallery-item:hover img,
+.gallery-card:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-caption,
+.gallery-information,
+.photo-information,
+.video-information {
+    padding: var(--space-lg);
+}
+
+.gallery-filters,
+.resource-filters,
+.blog-filters,
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xl);
+}
+
+.filter-btn,
+.filter-button {
+    padding: 10px 18px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-sm);
+    font-weight: 600;
+
+    transition: background-color var(--transition-normal);
+}
+
+.filter-btn:hover,
+.filter-button:hover,
+.filter-btn.active,
+.filter-button.active,
+.filter-btn[aria-pressed="true"],
+.filter-button[aria-pressed="true"] {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+    border-color: var(--primary-color);
+}
+
+
+/* =========================================
+   14. VIDEO AND LIVESTREAM
+   ========================================= */
+
+.video-container,
+.video-wrapper,
+.livestream-player {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background-color: var(--secondary-dark);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+}
+
+.video-container iframe,
+.video-wrapper iframe,
+.livestream-player iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+.live-badge,
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-sm);
+
+    padding: 6px 12px;
+
+    background-color: var(--error-color);
+    color: var(--text-light);
+
+    font-size: var(--font-xs);
+    font-weight: 700;
+
+    border-radius: var(--radius-full);
+}
+
+
+/* =========================================
+   15. EVENTS AND CALENDAR
+   ========================================= */
+
+.featured-event-card {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-xl);
+
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: var(--space-2xl);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 110px;
+    min-height: 110px;
+
+    padding: var(--space-md);
+
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+
+    border-radius: var(--radius-md);
+}
+
+.event-day {
+    font-size: var(--font-xl);
+    font-weight: 700;
+}
+
+.event-month {
+    font-size: var(--font-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.event-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.event-time,
+.service-time {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.calendar-container {
+    padding: var(--space-xl);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+.calendar-toolbar h3 {
+    margin: 0;
+}
+
+.calendar-navigation,
+.calendar-view-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.calendar-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.calendar-filters select {
+    width: auto;
+    min-width: 200px;
+}
+
+.calendar-filters label {
+    margin: 0;
+}
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: var(--space-md);
+
+    padding: 0;
+    list-style: none;
+}
+
+.calendar-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+
+    font-size: var(--font-sm);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+
+    display: inline-block;
+
+    border-radius: var(--radius-full);
+}
+
+.legend-color.worship {
+    background: #C08F4A;
+}
+
+.legend-color.prayer {
+    background: #198754;
+}
+
+.legend-color.bible-study {
+    background: #2563EB;
+}
+
+.legend-color.youth {
+    background: #7C3AED;
+}
+
+.legend-color.outreach {
+    background: #C2410C;
+}
+
+.legend-color.special {
+    background: #B42318;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+}
+
+.calendar-weekday {
+    padding: var(--space-md);
+
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+
+    font-weight: 600;
+    text-align: center;
+
+    border-right: 1px solid var(--border-color);
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 110px;
+
+    padding: var(--space-sm);
+
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-day.is-today {
+    background-color: #FCF3E4;
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+.calendar-day.is-outside-month {
+    background-color: var(--surface-alt);
+    color: var(--text-muted);
+}
+
+.calendar-day-number {
+    display: block;
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+}
+
+.calendar-event {
+    display: block;
+
+    width: 100%;
+    margin-top: var(--space-xs);
+    padding: 6px 8px;
+
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+
+    font-size: var(--font-xs);
+    text-align: left;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    overflow-wrap: anywhere;
+}
+
+.calendar-event.prayer {
+    background: #198754;
+    color: white;
+}
+
+.calendar-event.bible-study {
+    background: #2563EB;
+    color: white;
+}
+
+.calendar-event.youth {
+    background: #7C3AED;
+    color: white;
+}
+
+.calendar-event.outreach {
+    background: #C2410C;
+    color: white;
+}
+
+.calendar-event.special {
+    background: #B42318;
+    color: white;
+}
+
+.calendar-list {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.calendar-notice {
+    padding: var(--space-xl);
+
+    background-color: #FCF3E4;
+
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+
+/* =========================================
+   16. DIALOGS AND MODALS
+   ========================================= */
+
+dialog {
+    width: min(92%, 700px);
+    max-height: 85vh;
+
+    padding: 0;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: none;
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.event-dialog-content,
+.dialog-content,
+.modal-content {
+    position: relative;
+    padding: var(--space-2xl);
+}
+
+.dialog-close,
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    margin-left: auto;
+    margin-bottom: var(--space-md);
+
+    background-color: var(--surface-alt);
+    color: var(--text-primary);
+
+    font-size: 28px;
+
+    border: none;
+    border-radius: var(--radius-full);
+}
+
+.dialog-close:hover,
+.modal-close:hover {
+    background-color: var(--primary-light);
+}
+
+
+/* =========================================
+   17. CONTACT AND LOCATION
+   ========================================= */
+
+.location-container,
+.contact-layout,
+.contact-content-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+    gap: var(--space-2xl);
+}
+
+.location-details {
+    padding: var(--space-xl);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.location-map {
+    overflow: hidden;
+
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.location-map iframe,
+.map-container iframe {
+    display: block;
+
+    width: 100%;
+    min-height: 400px;
+
+    border: 0;
+}
+
+.footer-contact a,
+.contact-card a {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   18. PRIVACY AND TERMS PAGES
+   ========================================= */
+
+.privacy-layout,
+.terms-layout {
+    display: grid;
+
+    grid-template-columns: minmax(230px, 280px) minmax(0, 1fr);
+
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+.privacy-sidebar,
+.terms-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 30px);
+
+    max-height: 75vh;
+
+    padding: var(--space-lg);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+
+    overflow-y: auto;
+
+    box-shadow: var(--shadow-sm);
+}
+
+.policy-navigation h2 {
+    font-size: var(--font-lg);
+}
+
+.policy-nav-links a {
+    display: block;
+
+    padding: 8px;
+
+    font-size: var(--font-sm);
+    text-decoration: none;
+
+    border-radius: var(--radius-sm);
+}
+
+.policy-nav-links a:hover {
+    background-color: #F7EDDD;
+}
+
+.privacy-document,
+.terms-document {
+    min-width: 0;
+
+    padding: var(--space-2xl);
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.policy-section {
+    padding-bottom: var(--space-xl);
+    margin-bottom: var(--space-xl);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.policy-section h2 {
+    font-size: var(--font-xl);
+}
+
+.policy-section h3 {
+    font-size: var(--font-lg);
+}
+
+.policy-notice,
+.privacy-notice {
+    margin-block: var(--space-lg);
+    padding: var(--space-lg);
+
+    background-color: #FCF3E4;
+
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+}
+
+.policy-update {
+    font-size: var(--font-sm);
+    opacity: 0.9;
+}
+
+.privacy-contact-card {
+    padding: var(--space-xl);
+
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-md);
+}
+
+
+/* =========================================
+   19. NOTICES AND STATUS MESSAGES
+   ========================================= */
+
+.notice,
+.alert,
+.info-notice,
+.submission-notice,
+.volunteer-registration-notice,
+.ministry-availability-notice,
+.pastoral-support-notice,
+.leadership-notice,
+.volunteer-requirement {
+    margin-block: var(--space-lg);
+    padding: var(--space-lg);
+
+    background-color: #FCF3E4;
+    color: var(--text-primary);
+
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+}
+
+.alert-success {
+    background-color: #E8F5EC;
+    border-left: 4px solid var(--success-color);
+    color: #14532D;
+}
+
+.alert-error {
+    background-color: #FDECEC;
+    border-left: 4px solid var(--error-color);
+    color: #991B1B;
+}
+
+.alert-info {
+    background-color: #EFF6FF;
+    border-left: 4px solid var(--info-color);
+    color: #1E40AF;
+}
+
+.badge,
+.category-badge,
+.event-category,
+.resource-category {
+    display: inline-block;
+
+    width: fit-content;
+
+    padding: 5px 12px;
+
+    background-color: #F7EDDD;
+    color: var(--primary-dark);
+
+    font-size: var(--font-xs);
+    font-weight: 700;
+
+    border-radius: var(--radius-full);
+}
+
+
+/* =========================================
+   20. VOLUNTEER AND MEMBERSHIP
+   ========================================= */
+
+.volunteer-registration-card,
+.membership-registration-card,
+.registration-card {
+    max-width: 850px;
+
+    margin-inline: auto;
+    padding: var(--space-2xl);
+
+    background-color: var(--surface-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.responsibilities-list {
+    max-width: 850px;
+
+    margin-inline: auto;
+
+    padding: var(--space-2xl);
+    padding-left: 55px;
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+}
+
+.responsibilities-list li {
+    margin-bottom: var(--space-md);
+}
+
+
+/* =========================================
+   21. THANK YOU AND ERROR PAGES
+   ========================================= */
+
+.thank-you-section,
+.error-section {
+    background:
+        linear-gradient(135deg,
+            var(--surface-alt),
+            #F7EDDD);
+}
+
+.thank-you-card,
+.error-card {
+    max-width: 900px;
+
+    margin-inline: auto;
+    padding: clamp(30px, 6vw, 70px);
+
+    background-color: var(--surface-color);
+
+    border-radius: var(--radius-xl);
+
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.confirmation-icon {
+    display: grid;
+    place-items: center;
+
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto var(--space-xl);
+
+    background-color: #E8F5EC;
+    color: var(--success-color);
+
+    font-size: 48px;
+    font-weight: 700;
+
+    border-radius: var(--radius-full);
+}
+
+.error-code {
+    color: var(--primary-dark);
+
+    font-size: clamp(80px, 15vw, 160px);
+    font-weight: 800;
+    line-height: 1;
+
+    margin-bottom: var(--space-lg);
+}
+
+.thank-you-card .section-actions,
+.error-card .section-actions {
+    justify-content: center;
+}
+
+.thank-you-message,
+.error-description {
+    color: var(--text-secondary);
+    font-size: var(--font-md);
+}
+
+
+/* =========================================
+   22. CALL-TO-ACTION SECTIONS
+   ========================================= */
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) {
+    background:
+        linear-gradient(135deg,
+            var(--secondary-dark),
+            var(--secondary-color));
+
+    color: var(--text-light);
+    text-align: center;
+}
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) :is(h1, h2, h3, p) {
+    color: var(--text-light);
+}
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) .section-subtitle {
+    color: var(--primary-light);
+}
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) .section-actions {
+    justify-content: center;
+}
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) .btn-secondary {
+    color: var(--primary-light);
+    border-color: var(--primary-light);
+}
+
+:is(.leadership-contact-section,
+    .beliefs-contact-section,
+    .ministry-contact-section,
+    .visit-contact-section,
+    .volunteer-contact-section,
+    .events-contact-section,
+    .thank-you-support-section,
+    .error-report-section,
+    .cta-section) .btn-secondary:hover {
+    background-color: var(--primary-light);
+    color: var(--secondary-dark);
+}
+
+.volunteer-contact-section blockquote {
+    background-color: var(--secondary-dark);
+}
+
+.volunteer-contact-section blockquote cite,
+.thank-you-support-section a:not(.btn) {
+    color: var(--primary-light);
+}
+
+
+/* =========================================
+   23. FOOTER
+   ========================================= */
+
+.site-footer {
+    background-color: var(--secondary-dark);
+    color: #D5D5D5;
+
+    border-top: 4px solid var(--primary-color);
+}
+
+.footer-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+
+    gap: var(--space-2xl);
+
+    padding-block: var(--space-3xl);
+}
+
+.footer-logo {
+    width: 80px;
+    height: 80px;
+
+    margin-bottom: var(--space-lg);
+
+    object-fit: contain;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-color);
+}
+
+.site-footer h2,
+.site-footer h3,
+.site-footer h4 {
+    color: var(--primary-light);
+}
+
+.site-footer h2 {
+    font-size: var(--font-xl);
+}
+
+.site-footer h3 {
+    font-size: var(--font-md);
+}
+
+.footer-brand p,
+.footer-contact p,
+.footer-contact address {
+    font-size: var(--font-sm);
+}
+
+.site-footer a {
+    color: #D5D5D5;
+
+    font-size: var(--font-sm);
+    text-decoration: none;
+
+    transition: color var(--transition-normal);
+}
+
+.site-footer a:hover,
+.site-footer a[aria-current="page"] {
+    color: var(--primary-light);
+}
+
+.footer-links ul {
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    display: inline-block;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-sm);
+
+    margin-top: var(--space-lg);
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 8px 12px;
+
+    background-color: var(--secondary-light);
+
+    border-radius: var(--radius-md);
+}
+
+.social-links a:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-lg);
+
+    padding: var(--space-lg);
+
+    text-align: center;
+
+    border-top: 1px solid #404040;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: var(--font-xs);
+}
+
+.footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.developer-credit {
+    color: var(--primary-light);
+}
+
+.back-to-top {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 14px;
+
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   24. SEARCH AND PAGINATION
+   ========================================= */
+
+.search-container,
+.search-bar,
+.search-box {
+    max-width: 700px;
+    margin: 0 auto var(--space-xl);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-sm);
+
+    margin-top: var(--space-2xl);
+}
+
+.pagination a,
+.pagination button {
+    display: grid;
+    place-items: center;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 8px 12px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+
+    text-decoration: none;
+}
+
+.pagination .active,
+.pagination [aria-current="page"],
+.pagination a:hover,
+.pagination button:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+    border-color: var(--primary-color);
+}
+
+
+/* =========================================
+   25. LOADING STATES
+   ========================================= */
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+
+    margin: var(--space-xl) auto;
+
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: var(--radius-full);
+
+    animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-state,
+.empty-state {
+    padding: var(--space-2xl);
+
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* =========================================
+   26. MUSIC MINISTRY
+   ========================================= */
+
+.music-section {
+    background-color: var(--surface-alt);
+    padding-block: 64px;
+}
+
+.music-section .section-subtitle {
+    color: var(--primary-dark);
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 32px;
+}
+
+.music-card {
+    position: relative;
+    overflow: hidden;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-light);
+    border-top: 4px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+
+    text-align: center;
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Decorative music banner */
+
+.music-card::before {
+    content: "\266B";
+
+    display: grid;
+    place-items: center;
+
+    min-height: 150px;
+
+    background: linear-gradient(135deg,
+            #171717,
+            #453829);
+
+    color: var(--primary-light);
+    font-size: 64px;
+}
+
+.music-card:has(img)::before {
+    display: none;
+}
+
+/* Future ministry photographs */
+
+.music-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.music-content {
+    padding: 30px 24px;
+}
+
+.ministry-category {
+    display: inline-block;
+
+    padding: 6px 16px;
+    margin-bottom: 16px;
+
+    background-color: #F7EDDD;
+    color: var(--primary-dark);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    border-radius: var(--radius-full);
+}
+
+.music-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.music-content h3::after {
+    content: "";
+
+    display: block;
+
+    width: 45px;
+    height: 3px;
+
+    margin: 16px auto;
+
+    background-color: var(--primary-color);
+    border-radius: 4px;
+}
+
+.ministry-leader {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    margin-bottom: 0;
+}
+
+.ministry-leader strong {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--text-primary);
+    font-size: 1.125rem;
+}
+
+.music-section .section-actions {
+    justify-content: center;
+    margin-top: 36px;
+}
+
+
+/* =========================================
+   27. ADDITIONAL SHARED GRID LAYOUTS
+   ========================================= */
+
+:is(.service-grid,
+    .sermon-grid,
+    .mission-grid,
+    .statistics-grid,
+    .bible-study-grid,
+    .membership-benefits-grid,
+    .membership-resources-grid,
+    .ministry-opportunities-grid,
+    .responsibilities-grid,
+    .broadcast-schedule-grid,
+    .gallery-category-grid,
+    .giving-types-grid,
+    .impact-grid,
+    .payment-grid,
+    .online-resources-grid,
+    .online-worship-grid,
+    .support-grid) {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: 24px;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   28. ADDITIONAL CARD COMPONENTS
+   ========================================= */
+
+:is(.mission-card,
+    .stat-card,
+    .sermon-card,
+    .study-card,
+    .membership-resource-card,
+    .responsibility-card,
+    .broadcast-card,
+    .gallery-category-card,
+    .giving-type-card,
+    .impact-card,
+    .payment-card,
+    .online-resource-card,
+    .worship-card,
+    .support-card,
+    .archive-card,
+    .weather-card,
+    .location-card,
+    .sidebar-card,
+    .post-card) {
+    min-width: 0;
+    padding: 28px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+:is(.mission-card,
+    .sermon-card,
+    .study-card,
+    .gallery-category-card,
+    .giving-type-card,
+    .impact-card,
+    .post-card):hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* =========================================
+   29. HOMEPAGE HERO
+   ========================================= */
+
+.hero-subtitle {
+    color: var(--primary-light);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-description {
+    max-width: 750px;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.hero-images {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+
+    gap: 16px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 32px auto 0;
+}
+
+.hero-image {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+}
+
+img.hero-image,
+.hero-image img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   30. ABOUT CHURCH
+   ========================================= */
+
+.about-container,
+.online-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+
+    align-items: center;
+    gap: 48px;
+}
+
+.about-content,
+.online-content,
+.history-content {
+    min-width: 0;
+    line-height: 1.8;
+}
+
+.history-content {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.about-image {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.about-image img,
+img.about-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.about-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.leader-info {
+    padding: 24px;
+}
+
+.leader-description {
+    color: var(--text-secondary);
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--primary-dark);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+.values-list {
+    line-height: 2;
+}
+
+
+/* =========================================
+   31. SECTION BACKGROUND VARIATION
+   ========================================= */
+
+:is(.about-section,
+    .mission-section,
+    .history-section,
+    .sermons-section,
+    .membership-section,
+    .leadership-section,
+    .bible-study-section,
+    .family-visit-section,
+    .christian-living-section,
+    .giving-impact-section,
+    .payment-methods-section,
+    .regular-service-section,
+    .gallery-categories-section,
+    .membership-benefits-section) {
+    background-color: var(--surface-color);
+}
+
+:is(.ministries-section,
+    .events-section,
+    .gallery-section,
+    .resources-section,
+    .leadership-values-section,
+    .leadership-roles-section,
+    .statement-of-faith-section,
+    .volunteer-benefits-section,
+    .visit-expectations-section,
+    .regular-activities-section,
+    .faq-section) {
+    background-color: var(--surface-alt);
+}
+
+:is(.scripture-section,
+    .calendar-scripture-section,
+    .ministry-scripture-section,
+    .thank-you-scripture-section,
+    .error-scripture-section) {
+    background: linear-gradient(135deg,
+            var(--secondary-dark),
+            #453829);
+
+    text-align: center;
+    color: var(--text-light);
+}
+
+:is(.scripture-section,
+    .calendar-scripture-section,
+    .ministry-scripture-section,
+    .thank-you-scripture-section,
+    .error-scripture-section) :is(h2, h3, p) {
+    color: var(--text-light);
+}
+
+:is(.scripture-section,
+    .calendar-scripture-section,
+    .ministry-scripture-section,
+    .thank-you-scripture-section,
+    .error-scripture-section) blockquote {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+:is(.scripture-section,
+    .calendar-scripture-section,
+    .ministry-scripture-section,
+    .thank-you-scripture-section,
+    .error-scripture-section) blockquote cite {
+    color: var(--primary-light);
+}
+
+
+/* =========================================
+   32. SHARED CONTENT AREAS
+   ========================================= */
+
+:is(.events-content,
+    .giving-content,
+    .prayer-content,
+    .connect-content) {
+    max-width: 950px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+:is(.events-content,
+    .giving-content,
+    .prayer-content,
+    .connect-content) .section-actions {
+    justify-content: center;
+}
+
+:is(.ministry-link,
+    .read-more,
+    .contact-link) {
+    display: inline-block;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.section-heading .section-subtitle {
+    color: var(--primary-dark);
+}
+
+
+/* =========================================
+   33. CONTENT AND SIDEBAR LAYOUTS
+   ========================================= */
+
+:is(.announcements-layout,
+    .blog-layout,
+    .giving-layout,
+    .livestream-layout,
+    .membership-application-layout) {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 32px;
+    align-items: flex-start;
+}
+
+:is(.announcements-layout,
+    .blog-layout,
+    .giving-layout,
+    .livestream-layout,
+    .membership-application-layout)>* {
+    flex: 1 1 550px;
+    min-width: 0;
+}
+
+:is(.announcements-layout,
+    .blog-layout,
+    .giving-layout,
+    .livestream-layout,
+    .membership-application-layout)> :is(.announcements-sidebar,
+    .blog-sidebar,
+    .giving-sidebar,
+    .livestream-sidebar,
+    .membership-sidebar) {
+    flex: 1 1 260px;
+    max-width: 340px;
+}
+
+.sidebar-card {
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+.sidebar-card h3 {
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--primary-color);
+    font-size: 1.125rem;
+}
+
+.sidebar-links,
+.category-list,
+.topic-list {
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-links li,
+.category-list li,
+.topic-list li {
+    padding-block: 10px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+
+/* =========================================
+   34. BLOG AND ANNOUNCEMENTS
+   ========================================= */
+
+.announcements-list {
+    display: grid;
+    gap: 24px;
+}
+
+.announcement-header,
+.announcement-footer,
+.post-meta,
+.resource-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.announcement-header {
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.announcement-title,
+.post-title {
+    margin-block: 12px;
+}
+
+.announcement-date,
+.post-meta,
+.resource-meta {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.announcement-content,
+.announcement-description,
+.article-body {
+    line-height: 1.8;
+}
+
+.announcement-details,
+.article-details {
+    margin-block: 20px;
+}
+
+.announcement-footer,
+.post-actions {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+:is(.announcement-badge,
+    .announcement-status,
+    .post-category,
+    .broadcast-category,
+    .gallery-category,
+    .service-category,
+    .resource-format,
+    .document-status) {
+    display: inline-block;
+    width: fit-content;
+
+    padding: 5px 12px;
+
+    background-color: #F7EDDD;
+    color: var(--primary-dark);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: var(--radius-full);
+}
+
+.post-image,
+.featured-image {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.post-image img,
+.featured-image img,
+img.post-image,
+img.featured-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.post-content,
+.featured-content {
+    padding-block: 20px;
+}
+
+.featured-post {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+
+    align-items: center;
+    gap: 32px;
+    padding: 28px;
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.blog-controls,
+.blog-categories,
+.announcement-categories,
+.post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================
+   35. MEMBERSHIP AND CONTACT FORMS
+   ========================================= */
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+
+    gap: 12px;
+}
+
+.checkbox-option,
+.radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 12px;
+
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.checkbox-option:hover,
+.radio-option:hover {
+    border-color: var(--primary-color);
+}
+
+.form-required-notice {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 24px;
+}
+
+.form-status:not(:empty) {
+    margin-block: 16px;
+    padding: 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.form-section {
+    margin-bottom: 28px;
+}
+
+.contact-options {
+    display: grid;
+    gap: 16px;
+}
+
+.membership-steps {
+    display: grid;
+    gap: 20px;
+}
+
+.membership-step {
+    padding: 24px;
+
+    background-color: var(--surface-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+}
+
+
+/* =========================================
+   36. RESOURCES AND DOWNLOADS
+   ========================================= */
+
+.document-list {
+    display: grid;
+    gap: 16px;
+
+    padding: 0;
+    list-style: none;
+}
+
+.document-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 24px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.document-information {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.resource-search,
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.resource-search input,
+.search-form input {
+    flex: 1 1 220px;
+    min-width: 0;
+    width: auto;
+}
+
+.resource-availability,
+.resource-results-status,
+.gallery-status {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.resource-empty-state,
+.gallery-empty-state,
+.no-results {
+    grid-column: 1 / -1;
+
+    padding: 32px;
+
+    background-color: var(--surface-color);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+
+/* =========================================
+   37. GALLERY AND LIVESTREAM
+   ========================================= */
+
+.gallery-image-link {
+    display: block;
+    overflow: hidden;
+}
+
+.gallery-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.embedded-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: var(--secondary-dark);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.embedded-player iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.video-placeholder {
+    min-height: 280px;
+    display: grid;
+    place-content: center;
+
+    padding: 32px;
+
+    background: linear-gradient(135deg,
+            #171717,
+            #453829);
+
+    color: white;
+    text-align: center;
+    border-radius: var(--radius-lg);
+}
+
+.video-placeholder :is(h2, h3, p) {
+    color: white;
+}
+
+.broadcast-header,
+.broadcast-actions,
+.sermon-archive-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.broadcast-information,
+.broadcast-details {
+    padding-block: 16px;
+}
+
+.lightbox-image {
+    max-width: 100%;
+    max-height: 70vh;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.lightbox-header,
+.lightbox-footer,
+.lightbox-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.lightbox-content {
+    padding: 20px;
+}
+
+
+/* =========================================
+   38. DONATIONS AND NOTICES
+   ========================================= */
+
+:is(.membership-notice,
+    .download-notice,
+    .schedule-notice,
+    .payment-notice,
+    .photo-submission-notice,
+    .payment-disclaimer) {
+    margin-block: 20px;
+    padding: 20px;
+
+    background-color: #FCF3E4;
+    color: var(--text-primary);
+
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-md);
+}
+
+.in-person-giving,
+.giving-thank-you {
+    padding: 28px;
+
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.supported-cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================
+   39. ADDITIONAL POLISH
+   ========================================= */
+
+.policy-list li {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.policy-end {
+    padding-block: 24px;
+    text-align: center;
+}
+
+:is(.membership-cta-section,
+    .livestream-visit-section,
+    .resource-request-section,
+    .volunteer-safeguarding-section) {
+    background-color: #F7EDDD;
+}
+
+.music-section>.container>.section-actions {
+    justify-content: center;
+}
+
+
+/* =========================================
+   HOMEPAGE HERO SLIDESHOW
+   ========================================= */
+
+.hero-slideshow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: clamp(480px, 80vh, 850px);
+    width: 100%;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-slideshow .hero-images {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    margin: 0;
+
+    z-index: 0;
+}
+
+.hero-slideshow .hero-slide {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    border-radius: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1.2s ease-in-out,
+        visibility 0s linear 1.2s;
+}
+
+.hero-slideshow .hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.hero-slideshow img.hero-slide,
+.hero-slideshow .hero-slide img {
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 40%;
+
+    border-radius: 0;
+}
+
+/* Dark overlay */
+
+.hero-slideshow::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.68));
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Welcome text */
+
+.hero-slideshow .hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: 40px 24px;
+
+    text-align: center;
+}
+
+.hero-slideshow h1 {
+    color: white;
+
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.15;
+
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.hero-slideshow .hero-description {
+    max-width: 750px;
+    margin-inline: auto;
+
+    color: white;
+    font-size: 1.125rem;
+}
+
+.hero-slideshow .hero-subtitle {
+    color: var(--primary-light);
+}
+
+.hero-slideshow .hero-buttons,
+.hero-slideshow .hero-actions {
+    justify-content: center;
+}
+
+/* Slideshow controls */
+
+.slideshow-controls {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    gap: 10px;
+
+    z-index: 3;
+}
+
+.slideshow-controls button {
+    padding: 10px 16px;
+
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+}
+
+/* Mobile slideshow */
+
+@media (max-width: 768px) {
+
+    .hero-slideshow {
+        min-height: 580px;
+    }
+
+    .hero-slideshow h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-slideshow .hero-description {
+        font-size: 1rem;
+    }
+
+    .hero-slideshow .hero-content {
+        padding: 24px 20px 70px;
+    }
+
+    .slideshow-controls {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-slideshow .hero-slide {
+        transition: none;
+    }
+}
+
+/* =========================================
+   BACK TO TOP BUTTON
+   ========================================= */
+
+.site-back-to-top {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    width: 50px;
+    height: 50px;
+
+    display: grid;
+    place-items: center;
+
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+
+    z-index: 900;
+
+    transition: var(--transition-normal);
+}
+
+.site-back-to-top[hidden] {
+    display: none;
+}
+
+.site-back-to-top:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.site-back-to-top:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+
+    .site-back-to-top {
+        right: 16px;
+        bottom: 16px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-back-to-top {
+        transition: none;
+    }
+
+    .site-back-to-top:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   INTERACTIVE GALLERY
+   ========================================= */
+
+.gallery-item[hidden],
+.gallery-filters[hidden],
+.gallery-empty-state[hidden],
+.gallery-status[hidden],
+.lightbox-image[hidden] {
+    display: none !important;
+}
+
+.gallery-filters {
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.gallery-filters .filter-button {
+    padding: 10px 20px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition-normal);
+}
+
+.gallery-filters .filter-button:hover {
+    border-color: var(--primary-color);
+}
+
+.gallery-filters .filter-button.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-light);
+    border-color: var(--secondary-color);
+}
+
+.gallery-status {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.gallery-image-link {
+    cursor: zoom-in;
+}
+
+
+/* =========================================
+   PHOTO LIGHTBOX
+   ========================================= */
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+.gallery-lightbox:not([open]) {
+    display: none;
+}
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: min(1100px, 94vw);
+    max-width: 94vw;
+    max-height: 92vh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: #171717;
+    color: white;
+
+    border: 1px solid #444;
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+    overflow: auto;
+}
+
+.gallery-lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.88);
+}
+
+.lightbox-container {
+    padding: 20px;
+}
+
+.lightbox-header {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #444;
+}
+
+.lightbox-header h2 {
+    color: var(--primary-light);
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+.lightbox-content {
+    display: grid;
+
+    grid-template-columns:
+        44px minmax(0, 1fr) 44px;
+
+    align-items: center;
+    gap: 16px;
+
+    padding: 24px 0;
+}
+
+.lightbox-figure {
+    min-width: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.lightbox-image {
+    display: block;
+
+    width: 100%;
+    max-height: 65vh;
+
+    object-fit: contain;
+    border-radius: var(--radius-md);
+}
+
+#lightbox-caption {
+    color: #DDDDDD;
+    line-height: 1.6;
+    padding-top: 16px;
+}
+
+.lightbox-close,
+.lightbox-previous,
+.lightbox-next {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: #333;
+    color: white;
+
+    border: 1px solid #555;
+    border-radius: 50%;
+
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-previous:hover,
+.lightbox-next:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+}
+
+.lightbox-navigation:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.lightbox-footer {
+    justify-content: center;
+
+    padding-top: 16px;
+    border-top: 1px solid #444;
+}
+
+#lightbox-counter {
+    color: var(--primary-light);
+    margin: 0;
+}
+
+
+/* =========================================
+   MOBILE PHOTO VIEWER
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .gallery-lightbox {
+        width: 96vw;
+        max-width: 96vw;
+    }
+
+    .lightbox-container {
+        padding: 12px;
+    }
+
+    .lightbox-content {
+        grid-template-columns:
+            36px minmax(0, 1fr) 36px;
+
+        gap: 6px;
+    }
+
+    .lightbox-previous,
+    .lightbox-next {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    #lightbox-caption {
+        font-size: 0.875rem;
+    }
+
+    .gallery-filters .filter-button {
+        padding: 8px 14px;
+        font-size: 0.875rem;
+    }
+
+}
+
+
+/* =========================================
+   INTERACTIVE CALENDAR ENHANCEMENTS
+   ========================================= */
+
+#calendar-app[hidden],
+#calendar[hidden],
+#calendar-list[hidden],
+#calendar-fallback[hidden] {
+    display: none !important;
+}
+
+.calendar-day {
+    min-width: 0;
+}
+
+.calendar-event {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.calendar-event:hover {
+    filter: brightness(0.9);
+}
+
+.calendar-view-controls .active {
+    background-color: var(--secondary-color);
+    color: var(--primary-light);
+}
+
+#calendar-status {
+    margin-block: 16px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.calendar-list-item {
+    padding: 24px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-list-item h3 {
+    margin-block: 12px;
+}
+
+.calendar-list-item .btn {
+    margin-top: 12px;
+}
+
+.event-dialog:not([open]) {
+    display: none;
+}
+
+.event-dialog {
+    position: fixed;
+    inset: 0;
+
+    width: min(600px, 92vw);
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 28px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+    overflow: auto;
+}
+
+.event-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+#event-dialog-category {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+#event-dialog-title {
+    margin-block: 16px;
+}
+
+#add-to-calendar {
+    margin-top: 20px;
+}
+
+@media (max-width: 576px) {
+
+    .calendar-day {
+        padding: 4px;
+    }
+
+    .calendar-event {
+        font-size: 0.625rem;
+        padding: 4px;
+    }
+
+    .calendar-list-item {
+        padding: 20px;
+    }
+
+    .event-dialog {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   FORM SUBMISSION STATES
+   ========================================= */
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status:not(:empty) {
+    display: block;
+    padding: 16px;
+    margin-top: 20px;
+    border-radius: var(--radius-md);
+    line-height: 1.6;
+}
+
+.form-status.is-loading {
+    background-color: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+}
+
+.form-status.is-success {
+    background-color: #F0FDF4;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+}
+
+.form-status.is-error {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+form button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LIVESTREAM ENHANCEMENTS
+   ========================================= */
+
+.livestream-page [hidden] {
+    display: none !important;
+}
+
+.broadcast-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    background-color: #F7EDDD;
+    color: var(--primary-dark);
+
+    border: 1px solid var(--primary-light);
+    border-radius: var(--radius-full);
+}
+
+.broadcast-status[data-status="service-time"] {
+    background-color: #EFF6FF;
+    color: #1E40AF;
+    border-color: #BFDBFE;
+}
+
+.status-indicator {
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+.broadcast-status[data-status="service-time"]
+.status-indicator {
+    background-color: #2563EB;
+}
+
+.embedded-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+
+    overflow: hidden;
+
+    background-color: #171717;
+    border-radius: var(--radius-lg);
+}
+
+.embedded-player iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+.player-message:not(:empty) {
+    margin-top: 16px;
+    padding: 12px 16px;
+
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-md);
+
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.broadcast-actions {
+    margin-top: 20px;
+}
+
+@media (max-width: 576px) {
+
+    .broadcast-status {
+        width: 100%;
+        border-radius: var(--radius-md);
+    }
+
+    .broadcast-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+
+/* =========================================
+   INTERACTIVE RESOURCE LIBRARY
+   ========================================= */
+
+.resource-page [hidden],
+.resources-page [hidden] {
+    display: none !important;
+}
+
+.resource-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    padding: 24px;
+    margin-bottom: 24px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.resource-search input[type="search"] {
+    flex: 1 1 280px;
+
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    background-color: var(--surface-alt);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.resource-search input:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--primary-light);
+}
+
+.resource-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.resource-filters .filter-button {
+    padding: 10px 18px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition-normal);
+}
+
+.resource-filters .filter-button:hover {
+    border-color: var(--primary-color);
+}
+
+.resource-filters .filter-button.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-light);
+    border-color: var(--secondary-color);
+}
+
+.resource-results-status {
+    margin-block: 20px;
+
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 0.9375rem;
+}
+
+.resource-grid {
+    align-items: stretch;
+}
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.resource-card > .btn:last-child {
+    margin-top: auto;
+}
+
+.resource-empty-state {
+    padding: 48px 24px;
+    margin-block: 24px;
+
+    background-color: var(--surface-color);
+
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.resource-empty-state h3 {
+    margin-bottom: 16px;
+}
+
+.resource-empty-state .btn {
+    margin-top: 16px;
+}
+
+
+/* =========================================
+   MOBILE RESOURCE LIBRARY
+   ========================================= */
+
+@media (max-width: 576px) {
+
+    .resource-search {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .resource-search input[type="search"] {
+        flex: auto;
+        width: 100%;
+    }
+
+    .resource-search .btn {
+        width: 100%;
+    }
+
+    .resource-filters {
+        gap: 8px;
+    }
+
+    .resource-filters .filter-button {
+        padding: 8px 14px;
+        font-size: 0.875rem;
+    }
+
+    .resource-empty-state {
+        padding: 28px 16px;
+    }
+
+}
+
+
+/* =========================================
+   INTERACTIVE CHURCH BLOG
+   ========================================= */
+
+.blog-page [hidden] {
+    display: none !important;
+}
+
+.blog-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    margin-block: 24px;
+}
+
+.blog-filter-controls .filter-button {
+    padding: 10px 18px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition-normal);
+}
+
+.blog-filter-controls .filter-button:hover {
+    border-color: var(--primary-color);
+}
+
+.blog-filter-controls .filter-button.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-light);
+    border-color: var(--secondary-color);
+}
+
+.blog-results-status {
+    margin-block: 20px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+    font-size: 0.9375rem;
+}
+
+.blog-post {
+    min-width: 0;
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.blog-page .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 12px;
+    margin-block: 20px;
+}
+
+.blog-page .search-form input {
+    flex: 1 1 250px;
+
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.article-details {
+    margin-top: 20px;
+    padding: 16px;
+
+    background-color: var(--surface-alt);
+    border-radius: var(--radius-md);
+}
+
+.article-details summary {
+    color: var(--primary-dark);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.article-details[open] summary {
+    margin-bottom: 20px;
+}
+
+.article-body {
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.blog-page .no-results {
+    padding: 40px 24px;
+
+    background-color: var(--surface-color);
+
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+@media (max-width: 576px) {
+
+    .blog-page .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .blog-page .search-form input {
+        flex: auto;
+        width: 100%;
+    }
+
+    .blog-filter-controls {
+        gap: 8px;
+    }
+
+    .blog-filter-controls .filter-button {
+        padding: 8px 14px;
+        font-size: 0.875rem;
+    }
+
+    .article-details {
+        padding: 12px;
+    }
+
+}
+
+/* =========================================
+   INTERACTIVE CHURCH ANNOUNCEMENTS
+   ========================================= */
+
+.announcements-page [hidden] {
+    display: none !important;
+}
+
+.alerts-container,
+.announcements-list {
+    display: grid;
+    gap: 24px;
+}
+
+.announcement-card {
+    padding: 28px;
+
+    background-color: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.announcement-important {
+    background-color: #FFF7ED;
+    border-left-color: #C2410C;
+}
+
+.announcement-important .announcement-badge {
+    background-color: #C2410C;
+    color: white;
+}
+
+.announcement-archived {
+    border-left-color: #999;
+}
+
+.announcement-date {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.announcement-description {
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.announcement-filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block: 24px;
+}
+
+.announcement-filter-controls .filter-button {
+    padding: 10px 18px;
+
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.announcement-filter-controls .filter-button:hover {
+    border-color: var(--primary-color);
+}
+
+.announcement-filter-controls .filter-button.active {
+    background-color: var(--secondary-color);
+    color: var(--primary-light);
+    border-color: var(--secondary-color);
+}
+
+.announcement-results-status {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-bottom: 20px;
+}
+
+.announcement-load-error {
+    padding: 20px;
+
+    background-color: #FEF2F2;
+    color: #991B1B;
+
+    border-radius: var(--radius-md);
+}
+
+.archive-year {
+    margin-block: 32px;
+}
+
+.weather-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+
+    gap: 24px;
+}
+
+@media (max-width: 576px) {
+
+    .announcement-card {
+        padding: 20px;
+    }
+
+    .announcement-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .announcement-filter-controls {
+        gap: 8px;
+    }
+
+    .announcement-filter-controls .filter-button {
+        padding: 8px 14px;
+        font-size: 0.875rem;
+    }
+
+    
+}

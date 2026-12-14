@@ -1,117 +1,877 @@
-/* General Reset */
-* {
-    margin: 0;
-    padding: 0;
+/* =========================================
+   BODY OF CHRIST CHURCH
+   Global Stylesheet
+   ========================================= */
+
+
+/* =========================================
+   1. DESIGN VARIABLES
+   ========================================= */
+
+:root {
+
+    /* BRAND COLORS */
+
+    --primary-color: #C08F4A;
+    --primary-dark: #896027;
+    --primary-light: #E8C78F;
+
+    --secondary-color: #282828;
+    --secondary-dark: #171717;
+    --secondary-light: #404040;
+
+    /* BACKGROUND COLORS */
+
+    --background-color: #F7F7F7;
+    --surface-color: #FFFFFF;
+    --surface-alt: #F0F0F0;
+
+    /* TEXT COLORS */
+
+    --text-primary: #282828;
+    --text-secondary: #595959;
+    --text-muted: #666666;
+    --text-light: #FFFFFF;
+
+    /* STATUS COLORS */
+
+    --success-color: #198754;
+    --error-color: #B42318;
+    --warning-color: #946200;
+    --info-color: #2563EB;
+
+    /* BORDER COLORS */
+
+    --border-color: #DDDDDD;
+    --border-light: #EEEEEE;
+
+    /* TYPOGRAPHY */
+
+    --font-primary: "Roboto", Arial, sans-serif;
+    --font-heading: "Poppins", Arial, sans-serif;
+
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-md: 1.125rem;
+    --font-lg: 1.25rem;
+    --font-xl: 1.5rem;
+    --font-2xl: 2rem;
+    --font-3xl: 2.5rem;
+    --font-4xl: 3.5rem;
+
+    /* SPACING */
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --space-3xl: 4rem;
+    --space-4xl: 6rem;
+
+    /* BORDER RADIUS */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 20px;
+    --radius-full: 999px;
+
+    /* SHADOWS */
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.10);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    /* LAYOUT */
+
+    --container-width: 1280px;
+    --container-padding: 24px;
+    --header-height: 90px;
+    --section-spacing: clamp(48px, 7vw, 80px);
+
+    /* TRANSITIONS */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 400ms ease;
+
+    /* Z-INDEX */
+
+    --z-header: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+   ========================================= */
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
-/* Body Styling */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
 body {
-    font-family: 'Poppins', sans-serif;
-    background: radial-gradient(circle, #fdfbfb, #ebedee);
-    color: #333;
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
     display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
+    flex-direction: column;
+
+    font-family: var(--font-primary);
+    font-size: var(--font-base);
+    line-height: 1.7;
+
+    color: var(--text-primary);
+    background-color: var(--background-color);
+
+    overflow-wrap: break-word;
 }
 
-/* Login Container */
-.login-container {
-    background: linear-gradient(145deg, #ffffff, #e6e6e6);
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    text-align: center;
-    width: 100%;
-    max-width: 400px;
-    position: relative;
-    overflow: hidden;
+main {
+    flex: 1;
 }
 
-/* Logo */
-.logo {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    border: 4px solid rgba(196, 144, 14, 0.7);
+[hidden] {
+    display: none !important;
 }
 
-/* Welcome Text */
-.welcome {
-    font-size: 1.4rem;
-    font-weight: bold;
-    margin-bottom: 20px;
-    color: #444;
+::selection {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
 }
 
-/* Tagline */
-.tagline {
-    font-size: 1rem;
-    font-style: italic;
-    color: #666;
-    margin-bottom: 20px;
+
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 var(--space-md);
+
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+
+    color: var(--text-primary);
 }
 
-/* Input Fields */
-.input-group {
-    margin-bottom: 15px;
-    position: relative;
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
-.input-group input {
-    width: 100%;
-    padding: 12px 15px;
-    border: 2px solid #ccc;
-    border-radius: 10px;
-    font-size: 16px;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-.input-group input:focus {
-    outline: none;
-    border-color: rgb(196, 144, 14);
-    box-shadow: 0 0 8px rgba(196, 144, 14, 0.5);
+h3 {
+    font-size: var(--font-xl);
 }
 
-/* Button */
-button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 20px;
-    background-color: rgb(196, 144, 14);
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+h4 {
+    font-size: var(--font-lg);
 }
 
-button:hover {
-    background-color: rgb(157, 124, 41);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(157, 124, 41, 0.3);
+h5 {
+    font-size: var(--font-md);
 }
 
-/* Links */
-.btn-link {
-    display: block;
-    margin-top: 10px;
-    color: rgb(196, 144, 14);
-    text-decoration: none;
-    font-size: 14px;
+h6 {
+    font-size: var(--font-base);
+}
+
+p {
+    margin: 0 0 var(--space-md);
+}
+
+small {
+    font-size: var(--font-sm);
+}
+
+strong,
+b {
+    font-weight: 700;
+}
+
+address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+time {
     font-weight: 500;
-    transition: color 0.3s ease;
 }
 
-.btn-link:hover {
-    color: rgb(157, 124, 41);
+
+/* =========================================
+   4. LINKS
+   ========================================= */
+
+a {
+    color: var(--primary-dark);
+
     text-decoration: underline;
+    text-underline-offset: 3px;
+
+    transition: color var(--transition-normal);
 }
 
+a:hover {
+    color: var(--secondary-color);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+.text-link {
+    font-weight: 600;
+}
+
+
+/* =========================================
+   5. IMAGES AND MEDIA
+   ========================================= */
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+video {
+    height: auto;
+}
+
+iframe {
+    border: 0;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    margin-top: var(--space-sm);
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+}
+
+picture {
+    display: block;
+}
+
+audio {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   6. LISTS
+   ========================================= */
+
+ul,
+ol {
+    margin: 0 0 var(--space-md);
+    padding-left: var(--space-xl);
+}
+
+li {
+    margin-bottom: var(--space-sm);
+}
+
+nav ul,
+nav ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    margin: 0;
+}
+
+
+/* =========================================
+   7. GLOBAL CONTAINERS
+   ========================================= */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+
+    margin-inline: auto;
+
+    padding-inline: var(--container-padding);
+}
+
+.container-sm {
+    max-width: 720px;
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.container-md {
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.container-fluid {
+    width: 100%;
+    padding-inline: var(--container-padding);
+}
+
+
+/* =========================================
+   8. SECTION LAYOUTS
+   ========================================= */
+
+main>section {
+    padding-block: var(--section-spacing);
+}
+
+.section-heading {
+    max-width: 850px;
+
+    margin: 0 auto var(--space-2xl);
+
+    text-align: center;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+}
+
+.section-subtitle,
+.page-subtitle {
+    margin-bottom: var(--space-sm);
+
+    font-size: var(--font-sm);
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--primary-dark);
+}
+
+.section-description,
+.page-description {
+    max-width: 800px;
+
+    margin-inline: auto;
+
+    font-size: var(--font-md);
+    line-height: 1.8;
+}
+
+.section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+.section-actions.centered {
+    justify-content: center;
+}
+
+
+/* =========================================
+   9. BACKGROUND UTILITIES
+   ========================================= */
+
+.bg-white {
+    background-color: var(--surface-color);
+}
+
+.bg-light {
+    background-color: var(--surface-alt);
+}
+
+.bg-dark {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.bg-gold {
+    background-color: var(--primary-color);
+    color: var(--secondary-dark);
+}
+
+.bg-dark h1,
+.bg-dark h2,
+.bg-dark h3,
+.bg-dark h4,
+.bg-dark p {
+    color: var(--text-light);
+}
+
+.bg-dark a,
+.bg-dark .section-subtitle {
+    color: var(--primary-light);
+}
+
+.bg-dark a:hover {
+    color: var(--text-light);
+}
+
+
+/* =========================================
+   10. GRID LAYOUTS
+   ========================================= */
+
+.grid {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.grid-2,
+.grid-3,
+.grid-4 {
+    display: grid;
+    gap: var(--space-xl);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.auto-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: var(--space-xl);
+}
+
+
+/* =========================================
+   11. FLEXBOX UTILITIES
+   ========================================= */
+
+.flex {
+    display: flex;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.gap-sm {
+    gap: var(--space-sm);
+}
+
+.gap-md {
+    gap: var(--space-md);
+}
+
+.gap-lg {
+    gap: var(--space-lg);
+}
+
+.gap-xl {
+    gap: var(--space-xl);
+}
+
+
+/* =========================================
+   12. TEXT UTILITIES
+   ========================================= */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-gold {
+    color: var(--primary-dark);
+}
+
+.text-white {
+    color: var(--text-light);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-bold {
+    font-weight: 700;
+}
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   13. SPACING UTILITIES
+   ========================================= */
+
+.mt-0 {
+    margin-top: 0;
+}
+
+.mt-1 {
+    margin-top: var(--space-sm);
+}
+
+.mt-2 {
+    margin-top: var(--space-md);
+}
+
+.mt-3 {
+    margin-top: var(--space-lg);
+}
+
+.mt-4 {
+    margin-top: var(--space-xl);
+}
+
+.mt-5 {
+    margin-top: var(--space-2xl);
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mb-1 {
+    margin-bottom: var(--space-sm);
+}
+
+.mb-2 {
+    margin-bottom: var(--space-md);
+}
+
+.mb-3 {
+    margin-bottom: var(--space-lg);
+}
+
+.mb-4 {
+    margin-bottom: var(--space-xl);
+}
+
+.mb-5 {
+    margin-bottom: var(--space-2xl);
+}
+
+.mx-auto {
+    margin-inline: auto;
+}
+
+.p-0 {
+    padding: 0;
+}
+
+.p-1 {
+    padding: var(--space-sm);
+}
+
+.p-2 {
+    padding: var(--space-md);
+}
+
+.p-3 {
+    padding: var(--space-lg);
+}
+
+.p-4 {
+    padding: var(--space-xl);
+}
+
+.p-5 {
+    padding: var(--space-2xl);
+}
+
+
+/* =========================================
+   14. SCRIPTURE AND QUOTATIONS
+   ========================================= */
+
+blockquote {
+    max-width: 900px;
+
+    margin: var(--space-xl) auto;
+
+    padding: var(--space-xl);
+
+    background-color: var(--surface-color);
+
+    border-left: 5px solid var(--primary-color);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+}
+
+blockquote p {
+    font-family: var(--font-heading);
+    font-size: var(--font-lg);
+    font-style: italic;
+
+    line-height: 1.8;
+}
+
+blockquote cite {
+    display: block;
+
+    margin-top: var(--space-md);
+
+    font-size: var(--font-sm);
+    font-weight: 600;
+    font-style: normal;
+
+    color: var(--primary-dark);
+}
+
+.bg-dark blockquote {
+    background-color: var(--secondary-dark);
+}
+
+.bg-dark blockquote cite {
+    color: var(--primary-light);
+}
+
+.scripture-reference {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   15. TABLES
+   ========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: var(--space-md);
+
+    border: 1px solid var(--border-color);
+
+    text-align: left;
+}
+
+th {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--surface-alt);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* =========================================
+   16. FORM FOUNDATIONS
+   ========================================= */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+textarea {
+    resize: vertical;
+}
+
+fieldset {
+    min-width: 0;
+
+    margin: 0;
+    padding: var(--space-lg);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+legend {
+    font-weight: 600;
+    padding-inline: var(--space-sm);
+}
+
+
+/* =========================================
+   17. ACCESSIBILITY
+   ========================================= */
+
+:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 4px;
+}
+
+.bg-dark :focus-visible,
+.site-header :focus-visible,
+.site-footer :focus-visible {
+    outline-color: var(--primary-light);
+}
+
+.skip-link {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: 9999;
+
+    padding: 12px 20px;
+
+    background-color: var(--secondary-dark);
+    color: var(--text-light);
+
+    border-radius: var(--radius-md);
+
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.sr-only,
+.visually-hidden {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* =========================================
+   18. DIVIDERS
+   ========================================= */
+
+hr {
+    height: 1px;
+
+    margin-block: var(--space-xl);
+
+    background-color: var(--border-color);
+
+    border: 0;
+}
+
+.section-divider {
+    width: 80px;
+    height: 4px;
+
+    margin: var(--space-lg) auto;
+
+    background-color: var(--primary-color);
+
+    border-radius: var(--radius-full);
+}
+
+
+/* =========================================
+   19. REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

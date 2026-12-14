@@ -1,113 +1,787 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events Calendar - Body of Christ Church</title>
-    
-    <!-- FullCalendar CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.2.0/fullcalendar.min.css" rel="stylesheet" />
 
-    <!-- FullCalendar JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.2.0/fullcalendar.min.js"></script>
+    <meta name="description"
+        content="Explore upcoming worship services, church events and ministry activities at Body of Christ Church in Sioux Falls, South Dakota.">
 
-    <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #f9f9f9;
-            color: #333;
-            margin: 0;
-            padding: 0;
-        }
+    <meta name="author" content="Body of Christ Church">
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 20px auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+    <title>Events Calendar | Body of Christ Church</title>
 
-        #calendar {
-            max-width: 100%;
-            margin: 0 auto;
-        }
+    <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
 
-        h1 {
-            text-align: center;
-            color: #b8860b;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/navigation.js" defer></script>
+    <script src="../js/script.js" defer></script>
+    <script src="../js/calendar.js" defer></script>
 </head>
-<body>
 
-    <div class="container">
-        <h1>Events Calendar</h1>
-        <div id="calendar"></div>
-    </div>
+<body id="top" class="calendar-page">
 
-    <script>
-        $(document).ready(function() {
-            $('#calendar').fullCalendar({
-                header: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'month,agendaWeek,agendaDay'
-                },
-                events: [
-                    {
-                        title: 'New Year Service',
-                        start: '2025-01-01T10:00:00',
-                        description: 'Join us for a special New Year service with prayer and worship.',
-                        location: 'Main Sanctuary',
-                        color: '#b8860b', // Gold color for event
-                        url: 'https://www.bodyofchristchurch.org/events/newyearservice'
-                    },
-                    {
-                        title: 'Christmas Celebration',
-                        start: '2024-12-25T17:00:00',
-                        description: 'Merry Christmas! A time of celebration and fellowship.',
-                        location: 'Fellowship Hall',
-                        color: '#ff6347', // Event color
-                        url: 'https://www.bodyofchristchurch.org/events/christmas'
-                    },
-                    {
-                        title: 'Weekly Prayer Meeting',
-                        start: '2024-12-29T18:00:00',
-                        description: 'Join us for our weekly prayer meeting.',
-                        location: 'Prayer Room',
-                        color: '#228b22', // Green color for prayer meetings
-                        url: 'https://www.bodyofchristchurch.org/events/prayermeeting'
-                    },
-                    // Recurring Sunday Service
-                    {
-                        title: 'Weekly Sunday Service',
-                        start: '2024-12-29T13:00:00',
-                        end: '2024-12-29T16:00:00',
-                        description: 'Join us every Sunday from 1:00 PM to 4:00 PM for our Sunday Service.',
-                        location: 'Main Sanctuary',
-                        color: '#b8860b', // Gold color for event
-                        url: 'https://www.bodyofchristchurch.org/events/sundayservice',
-                        recurring: true, // Make this event repeat every week
-                        dow: [0], // 0 represents Sunday
-                        duration: '03:00' // 3 hours duration
-                    }
-                ],
-                eventClick: function(event) {
-                    alert('Event: ' + event.title + '\n' +
-                          'Description: ' + event.description + '\n' +
-                          'Location: ' + event.location);
-                },
-                eventRender: function(event, element) {
-                    element.attr('title', event.description); // Show description on hover
-                }
-            });
-        });
-    </script>
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../index.html" class="church-brand">
+
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="church-logo"
+                    width="80">
+
+                <span class="church-name">
+                    Body of Christ Church
+                </span>
+
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li>
+                        <a href="upcoming_events_calendar.html" aria-current="page">
+                            Events
+                        </a>
+                    </li>
+                    <li><a href="livestream.html">Watch Live</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+            </nav>
+
+            <a href="donation.html" class="btn btn-give">
+                Give
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main-content">
+
+        <!-- HERO SECTION -->
+
+        <section class="page-hero calendar-hero">
+
+            <div class="container page-hero-content">
+
+                <p class="page-subtitle">
+                    Worship, Fellowship and Community
+                </p>
+
+                <h1>Church Events Calendar</h1>
+
+                <p class="page-description">
+                    Stay connected with worship services,
+                    ministry activities, church gatherings
+                    and upcoming special events.
+                </p>
+
+                <div class="section-actions">
+
+                    <a href="#events-calendar" class="btn btn-primary">
+                        View Calendar
+                    </a>
+
+                    <a href="plan-your-visit.html" class="btn btn-secondary">
+                        Plan Your Visit
+                    </a>
+
+                </div>
+
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+
+                    <ol>
+                        <li><a href="../index.html">Home</a></li>
+                        <li aria-current="page">Events Calendar</li>
+                    </ol>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+        <!-- REGULAR WORSHIP SERVICE -->
+
+        <section class="regular-service-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Join Us Every Sunday
+                    </p>
+
+                    <h2>Weekly Worship Service</h2>
+
+                </div>
+
+                <article class="featured-event-card">
+
+                    <div class="event-date">
+                        <span class="event-day">Every</span>
+                        <span class="event-month">Sunday</span>
+                    </div>
+
+                    <div class="event-information">
+
+                        <h3>Sunday Worship Service</h3>
+
+                        <p class="event-time">
+                            <time datetime="13:00">1:00 PM</time>
+                            –
+                            <time datetime="16:00">4:00 PM</time>
+                            Central Time
+                        </p>
+
+                        <p>
+                            Join us for worship, prayer,
+                            biblical teaching and fellowship.
+                        </p>
+
+                        <address>
+                            Oak Hills Baptist Church<br>
+                            6201 S Lyncrest Ave<br>
+                            Sioux Falls, SD 57108
+                        </address>
+
+                        <div class="section-actions">
+
+                            <a href="plan-your-visit.html" class="btn btn-primary">
+                                Plan Your Visit
+                            </a>
+
+                            <a href="livestream.html" class="btn btn-secondary">
+                                Watch Online
+                            </a>
+
+                            <a href="changes.html" class="btn btn-secondary">
+                                Service Updates
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- INTERACTIVE CALENDAR -->
+
+        <section class="events-calendar-section" id="events-calendar">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Stay Connected
+                    </p>
+
+                    <h2>Explore Our Calendar</h2>
+
+                    <p>
+                        Browse church events and select
+                        an event to view additional information.
+                        All event times are Central Time.
+                    </p>
+
+                </div>
+
+                <!-- Enabled when calendar.js is implemented. -->
+
+                <div class="calendar-container" id="calendar-app" hidden>
+
+                    <!-- CALENDAR CONTROLS -->
+
+                    <div class="calendar-toolbar">
+
+                        <div class="calendar-navigation">
+
+                            <button type="button" id="calendar-prev" class="btn btn-secondary"
+                                aria-label="Previous month">
+                                &#10094;
+                            </button>
+
+                            <button type="button" id="calendar-today" class="btn btn-secondary">
+                                Today
+                            </button>
+
+                            <button type="button" id="calendar-next" class="btn btn-secondary" aria-label="Next month">
+                                &#10095;
+                            </button>
+
+                        </div>
+
+                        <h3 id="calendar-title" aria-live="polite">
+                            Events Calendar
+                        </h3>
+
+                        <div class="calendar-view-controls">
+
+                            <button type="button" id="month-view" class="btn btn-secondary" aria-pressed="true">
+                                Month
+                            </button>
+
+                            <button type="button" id="list-view" class="btn btn-secondary" aria-pressed="false">
+                                List
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EVENT FILTERS -->
+
+                    <div class="calendar-filters">
+
+                        <label for="event-category">
+                            Event Category
+                        </label>
+
+                        <select id="event-category">
+
+                            <option value="all">All Events</option>
+                            <option value="worship">Worship Services</option>
+                            <option value="prayer">Prayer Meetings</option>
+                            <option value="bible-study">Bible Study</option>
+                            <option value="youth">Youth Activities</option>
+                            <option value="outreach">Community Outreach</option>
+                            <option value="special">Special Events</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- CALENDAR LEGEND -->
+
+                    <ul class="calendar-legend">
+
+                        <li>
+                            <span class="legend-color worship"></span>
+                            Worship
+                        </li>
+
+                        <li>
+                            <span class="legend-color prayer"></span>
+                            Prayer
+                        </li>
+
+                        <li>
+                            <span class="legend-color bible-study"></span>
+                            Bible Study
+                        </li>
+
+                        <li>
+                            <span class="legend-color youth"></span>
+                            Youth
+                        </li>
+
+                        <li>
+                            <span class="legend-color outreach"></span>
+                            Outreach
+                        </li>
+
+                        <li>
+                            <span class="legend-color special"></span>
+                            Special Events
+                        </li>
+
+                    </ul>
+
+                    <!-- DYNAMIC CALENDAR CONTENT -->
+
+                    <div id="calendar-status" role="status" aria-live="polite">
+                    </div>
+
+                    <div class="calendar-grid" id="calendar" aria-label="Monthly events calendar">
+                    </div>
+
+                    <div class="calendar-list" id="calendar-list" hidden>
+                    </div>
+
+                </div>
+
+                <!-- STATIC FALLBACK -->
+
+                <div id="calendar-fallback" class="calendar-notice">
+
+                    <h3>Church Event Information</h3>
+
+                    <p>
+                        Our regular worship service takes place
+                        every Sunday from 1:00 PM to 4:00 PM
+                        Central Time.
+                    </p>
+
+                    <p>
+                        Check our announcements or contact us
+                        for confirmed special event dates.
+                    </p>
+
+                    <a href="changes.html" class="btn btn-secondary">
+                        View Announcements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EVENT DETAILS DIALOG -->
+
+        <dialog id="event-dialog" class="event-dialog" aria-labelledby="event-dialog-title">
+
+            <div class="event-dialog-content">
+
+                <form method="dialog">
+
+                    <button type="submit" class="dialog-close" aria-label="Close event details">
+                        &times;
+                    </button>
+
+                </form>
+
+                <p id="event-dialog-category" class="event-category">
+                </p>
+
+                <h2 id="event-dialog-title">
+                    Event Details
+                </h2>
+
+                <p id="event-dialog-date"></p>
+
+                <p id="event-dialog-time"></p>
+
+                <p id="event-dialog-location"></p>
+
+                <p id="event-dialog-description"></p>
+
+                <div class="section-actions">
+
+                    <button type="button" id="add-to-calendar" class="btn btn-primary">
+                        Add to My Calendar
+                    </button>
+
+                    <a href="contact.html" class="btn btn-secondary">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+        <!-- UPCOMING EVENTS -->
+
+        <section class="upcoming-events-section" id="upcoming-events">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Save the Date
+                    </p>
+
+                    <h2>Upcoming Events</h2>
+
+                </div>
+
+                <div class="upcoming-events-grid" id="upcoming-events-list">
+
+                    <article class="event-empty-state">
+
+                        <h3>Special Event Updates</h3>
+
+                        <p>
+                            Confirmed special events will
+                            be published here when available.
+                        </p>
+
+                        <a href="changes.html" class="btn btn-secondary">
+                            View Church Announcements
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- REGULAR CHURCH ACTIVITIES -->
+
+        <section class="regular-activities-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Church Activities</h2>
+
+                    <p>
+                        Contact our church team for current
+                        ministry availability and schedules.
+                    </p>
+
+                </div>
+
+                <div class="activities-grid">
+
+                    <article class="activity-card">
+
+                        <h3>Sunday Worship</h3>
+
+                        <p>Every Sunday</p>
+
+                        <p>1:00 PM – 4:00 PM Central Time</p>
+
+                        <a href="plan-your-visit.html">
+                            Learn More
+                        </a>
+
+                    </article>
+
+                    <article class="activity-card">
+
+                        <h3>Bible Study</h3>
+
+                        <p>
+                            Contact us for the current schedule.
+                        </p>
+
+                        <a href="resources.html">
+                            Bible Study Resources
+                        </a>
+
+                    </article>
+
+                    <article class="activity-card">
+
+                        <h3>Prayer Meetings</h3>
+
+                        <p>
+                            Contact our church team for
+                            confirmed meeting dates.
+                        </p>
+
+                        <a href="contact.html">
+                            Request Information
+                        </a>
+
+                    </article>
+
+                    <article class="activity-card">
+
+                        <h3>Ministry Activities</h3>
+
+                        <p>
+                            Explore opportunities for
+                            fellowship and service.
+                        </p>
+
+                        <a href="ministries.html">
+                            Explore Ministries
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SCRIPTURE -->
+
+        <section class="calendar-scripture-section">
+
+            <div class="container">
+
+                <blockquote>
+
+                    <p>
+                        &ldquo;For where two or three are
+                        gathered together in my name,
+                        there am I in the midst of them.&rdquo;
+                    </p>
+
+                    <cite>Matthew 18:20 (KJV)</cite>
+
+                </blockquote>
+
+            </div>
+
+        </section>
+
+        <!-- EVENT FREQUENTLY ASKED QUESTIONS -->
+
+        <section class="faq-section" id="faq">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+
+                <div class="faq-container">
+
+                    <details class="faq-item">
+
+                        <summary>
+                            When are Sunday worship services?
+                        </summary>
+
+                        <p>
+                            Every Sunday from 1:00 PM to
+                            4:00 PM Central Time.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Are visitors welcome?
+                        </summary>
+
+                        <p>
+                            Visitors are welcome to attend
+                            our regular worship services.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Do special events require registration?
+                        </summary>
+
+                        <p>
+                            Registration requirements may vary
+                            depending on the event.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Where can I find schedule changes?
+                        </summary>
+
+                        <p>
+                            Visit our church announcements
+                            page for available updates.
+                        </p>
+
+                        <a href="changes.html">
+                            View Announcements
+                        </a>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I watch church services online?
+                        </summary>
+
+                        <p>
+                            Visit our livestream page for
+                            available online services.
+                        </p>
+
+                        <a href="livestream.html">
+                            Watch Online
+                        </a>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CALL TO ACTION -->
+
+        <section class="events-contact-section">
+
+            <div class="container">
+
+                <p class="section-subtitle">
+                    Worship With Us
+                </p>
+
+                <h2>We Look Forward to Seeing You</h2>
+
+                <p>
+                    Join us as we grow in faith,
+                    worship together and serve our community.
+                </p>
+
+                <div class="section-actions">
+
+                    <a href="plan-your-visit.html" class="btn btn-primary">
+                        Plan Your Visit
+                    </a>
+
+                    <a href="contact.html" class="btn btn-secondary">
+                        Contact Us
+                    </a>
+
+                    <a href="volunteer.html" class="btn btn-secondary">
+                        Volunteer
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="footer-logo"
+                    width="80" loading="lazy">
+
+                <h2>Body of Christ Church</h2>
+
+                <p>
+                    Growing in faith, serving with love
+                    and sharing the Gospel of Jesus Christ.
+                </p>
+
+            </div>
+
+            <nav class="footer-links" aria-label="Quick links">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="leadership.html">Leadership</a></li>
+                    <li><a href="beliefs.html">Our Beliefs</a></li>
+                    <li><a href="ministries.html">Ministries</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="plan-your-visit.html">Plan Your Visit</a></li>
+                    <li><a href="donation.html">Give</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+
+            </nav>
+
+            <nav class="footer-links" aria-label="Explore">
+
+                <h3>Explore</h3>
+
+                <ul>
+                    <li>
+                        <a href="upcoming_events_calendar.html" aria-current="page">
+                            Events Calendar
+                        </a>
+                    </li>
+                    <li><a href="livestream.html">Livestream</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="changes.html">Announcements</a></li>
+                    <li><a href="volunteer.html">Volunteer</a></li>
+                </ul>
+
+            </nav>
+
+            <div class="footer-contact">
+
+                <h3>Visit Us</h3>
+
+                <address>
+                    6201 S Lyncrest Ave<br>
+                    Sioux Falls, SD 57108<br>
+                    United States
+                </address>
+
+                <p>Sundays: 1:00 PM – 4:00 PM</p>
+
+                <p>
+                    <a href="mailto:bodyofchristchurch7@yahoo.com">
+                        bodyofchristchurch7@yahoo.com
+                    </a>
+                </p>
+
+                <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089" target="_blank"
+                    rel="noopener noreferrer">
+                    YouTube
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Body of Christ Church.
+                All rights reserved.
+            </p>
+
+            <div class="footer-legal-links">
+
+                <a href="privacy-policy.html">Privacy Policy</a>
+
+                <a href="terms-of-use.html">Terms of Use</a>
+
+            </div>
+
+            <p class="developer-credit">
+                Developed by MK
+            </p>
+
+            <a href="#top" class="back-to-top">
+                Back to Top
+            </a>
+
+        </div>
+
+    </footer>
 
 </body>
+
 </html>

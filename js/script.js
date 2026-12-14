@@ -1,35 +1,113 @@
-document.getElementById("donation-form").addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    const loadingContainer = document.getElementById("loading");
-    const thankYouMessage = document.getElementById("thank-you-message");
+/* =========================================
+   BODY OF CHRIST CHURCH
+   Shared Website Functionality
+   ========================================= */
 
-    loadingContainer.style.display = "flex";
-    thankYouMessage.style.display = "none";
+"use strict";
 
-    setTimeout(function() {
-        loadingContainer.style.display = "none"; 
-        thankYouMessage.style.display = "block"; 
-    }, 3000); 
+document.addEventListener("DOMContentLoaded", () => {
+
+    initializeBackToTop();
+    initializeExternalLinks();
+    initializeCopyright();
+
 });
 
 
-let slideIndex = 0;
-showSlides();
+/* =========================================
+   1. BACK TO TOP BUTTON
+   ========================================= */
 
-function showSlides() {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
-  }
-  slideIndex++;
-  if (slideIndex > slides.length) {slideIndex = 1}    
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";  
-  dots[slideIndex-1].className += " active";
-  setTimeout(showSlides, 5000); // Change image every 2 seconds
+function initializeBackToTop() {
+
+    if (document.querySelector(
+        ".site-back-to-top, .back-to-top, #back-to-top"
+    )) return;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "site-back-to-top";
+    button.textContent = "↑";
+    button.hidden = true;
+
+    button.setAttribute(
+        "aria-label",
+        "Back to top"
+    );
+
+    document.body.appendChild(button);
+
+    function updateVisibility() {
+
+        button.hidden = window.scrollY < 600;
+
+    }
+
+    window.addEventListener(
+        "scroll",
+        updateVisibility,
+        { passive: true }
+    );
+
+    button.addEventListener("click", () => {
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        const brand = document.querySelector(".church-brand");
+
+        if (brand) {
+            brand.focus({ preventScroll: true });
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "instant" : "smooth"
+        });
+
+    });
+
+    updateVisibility();
+
+}
+
+
+/* =========================================
+   2. EXTERNAL LINK SAFETY
+   ========================================= */
+
+function initializeExternalLinks() {
+
+    const links = document.querySelectorAll(
+        'a[target="_blank"]'
+    );
+
+    links.forEach(link => {
+
+        link.relList.add("noopener");
+
+    });
+
+}
+
+
+/* =========================================
+   3. AUTOMATIC COPYRIGHT YEAR
+   ========================================= */
+
+function initializeCopyright() {
+
+    const year = new Date().getFullYear();
+
+    document.querySelectorAll(
+        "[data-current-year]"
+    ).forEach(element => {
+
+        element.textContent = year;
+
+    });
+
 }
