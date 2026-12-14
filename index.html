@@ -1,743 +1,1029 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Welcome to the Body of Christ Church website. Explore our services, events, and ministries. Join us in faith and fellowship.">
+
+    <meta name="description"
+        content="Welcome to Body of Christ Church in Sioux Falls, South Dakota. Join us for worship, fellowship, prayer and spiritual growth.">
+
     <meta name="author" content="Body of Christ Church">
-    <title>Body of Christ Church</title>
-    <link rel="stylesheet" href="HTML files/CSS Files/guest.css">
+
+    <title>Body of Christ Church | Sioux Falls, SD</title>
+
     <link rel="icon" href="images/bodyofchristlogo.JPG" type="image/jpeg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
 </head>
-<body>
+
+<body id="home">
+
+    <!-- Accessibility -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
 
 
+    <!-- ========================================= -->
+    <!-- HEADER AND NAVIGATION -->
+    <!-- ========================================= -->
 
-    <style>
-        
-        .container-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-        .logo{
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    <header class="site-header">
 
-        .logo img {
-            width: 50px;
-            border-radius: 50%;
-        }
-      
-        /* Style the navigation menu */
-        nav ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-        }
+        <div class="container header-container">
 
-        nav ul li {
-            margin-left: 20px;
-        }
+            <!-- Church Logo -->
+            <a href="index.html" class="church-brand">
 
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-size: 16px;
-            padding: 10px 15px;
-        }
+                <img
+                    src="images/bodyofchristlogo.JPG"
+                    alt="Body of Christ Church Logo"
+                    class="church-logo"
+                    width="80"
+                >
 
-        nav ul li a:hover {
-            background-color: #ddd;
-            color: black;
-        }
+                <span class="church-name">
+                    Body of Christ Church
+                </span>
 
-        /* Mobile menu */
-        .topnav {
-            overflow: hidden;
-            background-color: #333;
-            position: relative;
-        }
+            </a>
 
-        .topnav #myLinks {
-            display: none;
-            flex-direction: column;
-            align-items: flex-start;
-        }
+            <!-- Main Navigation -->
+            <nav class="main-navigation" aria-label="Main navigation">
 
-        .topnav a {
-            color: white;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-size: 17px;
-            display: block;
-        }
+                <ul class="nav-links">
 
-        .topnav a.icon {
-            background: black;
-            display: block;
-            position: absolute;
-            right: 0;
-            top: 0;
-            padding: 14px;
-        }
+                    <li>
+                        <a href="index.html" aria-current="page">
+                            Home
+                        </a>
+                    </li>
 
-        .topnav a:hover {
-            background-color: #282828;
-            color: #C08F4A; /* Dark gold */
-        }
+                    <li>
+                        <a href="pages/aboutus.html">
+                            About Us
+                        </a>
+                    </li>
 
-        .active {
-            background-color: #282828;
-            color: #C08F4A; /* Dark gold */
-        }
+                    <li>
+                        <a href="#ministries">
+                            Ministries
+                        </a>
+                    </li>
 
-        /* Show the menu when the icon is clicked */
-        @media screen and (max-width: 768px) {
-            nav ul {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-            }
+                    <li>
+                        <a href="pages/upcoming_events_calendar.html">
+                            Events
+                        </a>
+                    </li>
 
-            nav ul li {
-                margin: 0;
-                width: 100%;
-            }
+                    <li>
+                        <a href="pages/livestream.html">
+                            Watch Live
+                        </a>
+                    </li>
 
-            nav ul li a {
-                padding: 15px;
-                text-align: center;
-                width: 100%;
-                display: block;
-            }
+                    <li>
+                        <a href="pages/gallery.html">
+                            Gallery
+                        </a>
+                    </li>
 
-            nav a.icon {
-                display: block;
-                color: white;
-            }
+                    <li>
+                        <a href="pages/resources.html">
+                            Resources
+                        </a>
+                    </li>
 
-            .topnav #myLinks {
-                display: block;
-            }
-        }
-    </style>
-</head>
-<body>
+                    <li>
+                        <a href="pages/contact.html">
+                            Contact
+                        </a>
+                    </li>
 
+                </ul>
 
+            </nav>
 
+            <!-- Give Button -->
+            <a href="pages/donation.html" class="btn btn-give">
+                Give
+            </a>
 
-    <div class="container-header">
-        <div class="logo">
-            <img src="images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo">
         </div>
-        <i class="fa fa-bars menu-icon" aria-hidden="true"></i>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="HTML files/aboutus.html">About</a></li>
-                <li><a href="HTML files/membership.html">Registration</a></li>
-                <li><a href="HTML files/changes.html">Events</a></li>
-                <li><a href="https://www.youtube.com/@bodyofchristchurchkanisala8089">Sermons</a></li>
-                <li><a href="#prayers">Prayers</a></li>
-                <li><a href="HTML files/donation.html">Donation</a></li>
-                <li><a href="HTML files/contact.html">Contact</a></li>
-                <li><a href="HTML files/resources.html">Resources</a></li>
-            </ul>
-        </nav>
-    </div>
 
-<style>
-    /* General Styling */
-.container-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #282828;
-}
+    </header>
 
 
-nav ul {
-    display: flex;
-    gap: 15px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
+    <!-- ========================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================= -->
 
-nav ul li {
-    display: inline-block;
-}
-
-.menu-icon {
-    display: none;
-    font-size: 24px;
-    cursor: pointer;
-    margin-left: auto;
-}
-
-/* Responsive Styling */
-@media (max-width: 768px) {
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 60px;
-        right: 10px;
-        background-color: white;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        padding: 10px;
-        border-radius: 5px;
-        z-index: 100;
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .menu-icon {
-        display: block;
-    }
-}
-
-</style>
+    <main id="main-content">
 
 
-<script>
+        <!-- ========================================= -->
+        <!-- HERO SECTION -->
+        <!-- ========================================= -->
 
-    document.addEventListener('DOMContentLoaded', function () {
-        const menuIcon = document.querySelector('.menu-icon');
-        const navLinks = document.querySelector('.nav-links');
-        const navItems = document.querySelectorAll('.nav-links li');
+        <section class="hero" id="hero">
 
-        menuIcon.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+            <div class="hero-images">
 
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-    });
-</script>
+                <img
+                    src="images/IMG_E1543.JPG"
+                    alt="Body of Christ Church community"
+                    class="hero-image"
+                >
 
+                <img
+                    src="images/IMG_E1541.JPG"
+                    alt="Church fellowship"
+                    class="hero-image"
+                >
 
-
-
-<script>
-    function myFunction() {
-        var x = document.getElementById("myLinks");
-        if (x.style.display === "block") {
-            x.style.display = "none";
-        } else {
-            x.style.display = "block";
-        }
-    }
-</script>
-
-    <style>
-
-    .hero {
-        text-align: center;
-        font-size: 2rem;
-        font-weight: bold;
-        color: #C08F4A;
-       
-        letter-spacing: 0.1em;
-        overflow: hidden;
-        white-space: nowrap; 
-        animation: typing 4s steps(30, end) forwards; 
-        
-    }
-
-    @keyframes typing {
-        from {
-            width: 0;
-        }
-        to {
-            width: 100%;
-        }
-    }
-
-    /* Wrapping behavior for smaller screens */
-    @media (max-width: 600px) {
-        .hero {
-            white-space: normal; 
-            display: grid;
-            grid-template-columns: 1fr;
-            grid-template-rows: auto auto;
-            gap: 0.5rem;
-            line-height: 1.5;
-        }
-    }
-</style>
-
-
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const hero = document.querySelector(".hero");
-        setTimeout(() => {
-            hero.style.borderRight = "none";
-        }, 3000);
-    });
-</script>
-        <div class="hero">
-            WELCOME TO BODY OF CHRIST CHURCH
-        </div>
-        
-
-
-   <style>
-        * {
-        box-sizing: border-box;
-        }
-
-        body {
-        font-family: 'Roboto', sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f7f7f7;
-        }
-
-        .mySlides {
-        display: none;
-        }
-
-        img {
-        width: 100%;
-        height: auto;
-        object-fit: cover;
-        border-radius: 15px;
-        transition: transform 0.5s ease-in-out;
-        }
-
-        .slideshow-container {
-        max-width: 100%;
-        position: relative;
-        margin: auto;
-        padding: 0 5%;
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-        border-radius: 15px;
-        overflow: hidden;
-        aspect-ratio: 16/9;
-        }
-
-        .slideshow-container:hover img {
-        transform: scale(1.1);
-        }
-
-        .text {
-        color: #fff;
-        font-size: 16px;
-        padding: 10px;
-        position: absolute;
-        bottom: 10px;
-        width: 100%;
-        text-align: center;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
-        background-color: rgba(0, 0, 0, 0.4);
-        }
-
-        .numbertext {
-        color: #fff;
-        font-size: 12px;
-        padding: 8px 12px;
-        position: absolute;
-        top: 0;
-        }
-
-        .dot {
-        height: 15px;
-        width: 15px;
-        margin: 0 5px;
-        background-color: #bbb;
-        border-radius: 50%;
-        display: inline-block;
-        transition: background-color 0.6s ease;
-        }
-
-        .active {
-        background-color: #717171;
-        }
-
-        .fade {
-        animation-name: fade;
-        animation-duration: 1.5s;
-        }
-
-        @keyframes fade {
-        from {
-            opacity: 0.4;
-        }
-        to {
-            opacity: 1;
-        }
-        }
-        </style>
-            
-    
-    <div class="slideshow-container">
-    
-      <div class="mySlides fade">
-        <div class="numbertext">1 / 3</div>
-        <img src="images/IMG_E1543.JPG" style="width:100%">
-      </div>
-    
-      <div class="mySlides fade">
-        <div class="numbertext">2 / 3</div>
-        <img src="images/IMG_E1541.JPG" style="width:100%">
-      </div>
-    
-      <div class="mySlides fade">
-        <div class="numbertext">3 / 3</div>
-        <img src="images/bodyofchristlogo.JPG" style="width:100%">
-      </div>
-    
-    </div>
-    
-    <br>
-    
-    <div style="text-align:center">
-      <span class="dot"></span> 
-      <span class="dot"></span> 
-      <span class="dot"></span> 
-    </div>
-    
-    <script>
-      let slideIndex = 0;
-      showSlides();
-    
-      function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("mySlides");
-        let dots = document.getElementsByClassName("dot");
-        for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = "none";  
-        }
-        slideIndex++;
-        if (slideIndex > slides.length) {slideIndex = 1}    
-        for (i = 0; i < dots.length; i++) {
-          dots[i].className = dots[i].className.replace(" active", "");
-        }
-        slides[slideIndex-1].style.display = "block";  
-        dots[slideIndex-1].className += " active";
-        setTimeout(showSlides, 5000); 
-      }
-    </script>
-        
-        <div class="upcoming-events">
-            <h2>Upcoming Events</h2>
-            <iframe src="HTML files/upcoming_events_calendar.html" width="100%" height="400px" style="border: none;"></iframe>
-        </div>
-        
-    <!-- Ministries Section -->
-    <section id="ministries" class="ministries">
-        <div class="container">
-            <h2>Our Ministries</h2>
-            <p>Explore the different ministries we have at Body of Christ Church. Each ministry provides an opportunity to grow in faith and serve others.</p>
-            <div class="ministry-cards">
-                <div class="ministry-card">
-                    <h3>Youth Ministry</h3>
-                    <p>Our youth ministry empowers young people to grow in faith and make a positive impact in the community.</p>
-                    <a href="HTML files/membership.html" class="ministry-btn">Join us</a>
-                </div>
-                <div class="ministry-card">
-                    <h3>Family Ministry</h3>
-                    <p>Join a group that nurtures family bonds, fostering growth in Christ through fellowship, study, and prayer.</p>
-                    <a href="HTML files/membership.html" class="ministry-btn">Join us</a>
-                </div>
-                <div class="ministry-card">
-                    <h3>Music Ministry</h3>
-                    <p>Our music ministry helps lead worship through song, creating a powerful atmosphere of praise and adoration.</p>
-                    <a href="HTML files/membership.html" class="ministry-btn">Join us</a>
-                </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Sermons Section -->
-    <section id="sermons" class="sermons">
-        <div class="container">
-            <h2>Sermon Archive</h2>
-            <p>Catch up on past sermons and listen to messages from our church leaders.</p>
-            <div class="sermon-list">
-                <div class="sermon-item">
-                    <h3>Title of Recent Sermon</h3>
-                    <p>Date: December 10th, 2024</p>
-                    <a href="HTML files/livestream.html" class="sermon-btn">Watch Now</a>
+            <div class="container hero-content">
+
+                <p class="hero-subtitle">
+                    Sioux Falls, South Dakota
+                </p>
+
+                <h1>
+                    Welcome to Body of Christ Church
+                </h1>
+
+                <p class="hero-description">
+                    A place to worship, a family to belong to,
+                    and a community growing together in Christ.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#visit" class="btn btn-primary">
+                        Plan Your Visit
+                    </a>
+
+                    <a href="pages/livestream.html"
+                        class="btn btn-secondary">
+                        Watch Live
+                    </a>
+
                 </div>
-                <div class="sermon-item">
-                    <h3>Faith in Action</h3>
-                    <p>Date: November 28th, 2024</p>
-                    <a href="HTML files/livestream.html" class="sermon-btn">Watch Now</a>
-                </div>
-                <div class="sermon-item">
-                    <h3>Living With Purpose</h3>
-                    <p>Date: November 15th, 2024</p>
-                    <a href="HTML files/livestream.html" class="sermon-btn">Watch Now</a>
-                </div>
+
             </div>
-        </div>
 
-    </section>
-  
-<style></style>
+        </section>
 
-    <section id="bible-verses" class="bible-verses">
-        <div class="container">
-            <h2>Inspirational Bible Verses</h2>
-            <p id="bible-verse-text" class="verse-text">Loading verse...</p>
-            <p id="bible-verse-reference" class="verse-reference"></p> 
-        </div>
-    </section>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            fetch('https://bible-api.com/?random=verse')
-                .then(response => response.json())
-                .then(data => {
-                    console.log(data); 
+        <!-- ========================================= -->
+        <!-- SERVICE TIMES AND LOCATION -->
+        <!-- ========================================= -->
 
-                    const verseText = data.text;
-                    const verseReference = data.reference;
+        <section class="service-info" id="visit">
 
-                    const verseTextElement = document.getElementById('bible-verse-text');
-                    const verseReferenceElement = document.getElementById('bible-verse-reference');
-                    verseTextElement.innerHTML = `<strong>${verseText}</strong>`;
-                    verseReferenceElement.innerHTML = `<em>- ${verseReference}</em>`;
-                })
-                .catch(error => {
-                    // Handle errors (e.g., API failure)
-                    const verseTextElement = document.getElementById('bible-verse-text');
-                    const verseReferenceElement = document.getElementById('bible-verse-reference');
-                    verseTextElement.innerHTML = "<span class='error-message'>Sorry, we couldn't fetch a verse at this time.</span>";
-                    verseReferenceElement.innerHTML = "";
-                    console.error('Error fetching Bible verse:', error);
-                });
-        });
-    </script>
-        
-
-        <section id="prayers" class="prayer-wall">
             <div class="container">
-              <h2>Prayer Wall</h2>
-              <p>Submit your prayer request and join us in praying for others.</p>
-              <form action="https://formspree.io/f/movvevjp" method="POST"> 
-                <textarea name="prayer_request" placeholder="Enter your prayer request here..." required></textarea>
-                <button type="submit">Submit Request</button>
-              </form>
-              <div class="prayer-requests">
-                <div class="prayer-item">
-                  <p>Pray for healing and comfort for those struggling with illness.</p>
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        You Are Invited
+                    </p>
+
+                    <h2>
+                        Join Us This Sunday
+                    </h2>
+
+                    <p>
+                        Whether you are visiting for the first time
+                        or looking for a church home, we would love
+                        to welcome you.
+                    </p>
+
                 </div>
-                <div class="prayer-item">
-                  <p>Pray for strength and peace for our community members facing challenges.</p>
+
+                <div class="service-grid">
+
+                    <!-- Service Time -->
+                    <article class="service-card">
+
+                        <h3>Sunday Worship</h3>
+
+                        <p>Every Sunday</p>
+
+                        <p>
+                            <time datetime="13:00">1:00 PM</time>
+                            to
+                            <time datetime="16:00">4:00 PM</time>
+                        </p>
+
+                        <p>Central Time</p>
+
+                        <a href="pages/changes.html">
+                            View Service Updates
+                        </a>
+
+                    </article>
+
+                    <!-- Church Location -->
+                    <article class="service-card">
+
+                        <h3>Our Location</h3>
+
+                        <p>Oak Hills Baptist Church</p>
+
+                        <address>
+                            6201 S Lyncrest Ave<br>
+                            Sioux Falls, SD 57108<br>
+                            United States
+                        </address>
+
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=6201+S+Lyncrest+Ave+Sioux+Falls+SD+57108"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary"
+                        >
+                            Get Directions
+                        </a>
+
+                    </article>
+
+                    <!-- Online Worship -->
+                    <article class="service-card">
+
+                        <h3>Worship Online</h3>
+
+                        <p>
+                            Unable to join us in person?
+                            Worship with us from wherever you are.
+                        </p>
+
+                        <a href="pages/livestream.html"
+                            class="btn btn-primary">
+                            Join Online
+                        </a>
+
+                    </article>
+
                 </div>
-              </div>
+
             </div>
-          </section>
+
+        </section>
 
 
-            <!-- Contact Us Section -->
-            <section id="contact" class="contact-us">
-                <div class="container">
-                    <div class="contact-info">
-                        <div class="contact-form">
-                            <h3>Get in Touch</h3>
-                            <form action="https://formspree.io/f/xnnnnblb" method="POST">
-                                <div class="form-group">
-                                    <input type="text" id="name" name="name" placeholder="Your Name" required>
-                                </div>
-                                <div class="form-group">
-                                 
-                                    <input type="email" id="email" name="email" placeholder="Your Email" required>
-                                </div>
-                                <div class="form-group">
-                                   
-                                    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-                                </div>
-                                <button type="submit" class="submit-btn">Send Message</button>
-                            </form>
-                        </div>
-  
+        <!-- ========================================= -->
+        <!-- ABOUT OUR CHURCH -->
+        <!-- ========================================= -->
+
+        <section class="about-section" id="about">
+
+            <div class="container about-container">
+
+                <div class="about-image">
+
+                    <img
+                        src="images/IMG_E1541.JPG"
+                        alt="Body of Christ Church congregation"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="about-content">
+
+                    <p class="section-subtitle">
+                        Who We Are
+                    </p>
+
+                    <h2>
+                        One Body. One Faith. One Family.
+                    </h2>
+
+                    <p>
+                        Body of Christ Church was founded in 2011
+                        by Senior Pastor Mikumba Alimasi and other
+                        church leaders.
+                    </p>
+
+                    <p>
+                        What began with just two members has grown
+                        into a community of believers committed to
+                        sharing the Gospel of Jesus Christ.
+                    </p>
+
+                    <p>
+                        Our mission is to help people develop a
+                        deeper relationship with God, grow in
+                        faith and serve others with love and
+                        compassion.
+                    </p>
+
+                    <a href="pages/aboutus.html"
+                        class="btn btn-primary">
+                        Learn More About Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- BIBLE VERSE -->
+        <!-- ========================================= -->
+
+        <section class="scripture-section" id="scripture">
+
+            <div class="container">
+
+                <blockquote>
+
+                    <p>
+                        &ldquo;Now ye are the body of Christ,
+                        and members in particular.&rdquo;
+                    </p>
+
+                    <cite>
+                        1 Corinthians 12:27 (KJV)
+                    </cite>
+
+                </blockquote>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- OUR MINISTRIES -->
+        <!-- ========================================= -->
+
+        <section class="ministries-section" id="ministries">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Get Involved
+                    </p>
+
+                    <h2>
+                        Our Ministries
+                    </h2>
+
+                    <p>
+                        Discover opportunities to grow spiritually,
+                        build meaningful relationships and serve
+                        our community.
+                    </p>
+
+                </div>
+
+                <div class="ministry-grid">
+
+                    <!-- Youth Ministry -->
+                    <article class="ministry-card">
+
+                        <h3>Youth Ministry</h3>
+
+                        <p>
+                            Helping young people grow in faith,
+                            discover their purpose and build
+                            lasting friendships through Christ.
+                        </p>
+
+                        <a href="pages/membership.html"
+                            class="ministry-link">
+                            Get Involved
+                        </a>
+
+                    </article>
+
+                    <!-- Family Ministry -->
+                    <article class="ministry-card">
+
+                        <h3>Family Ministry</h3>
+
+                        <p>
+                            Strengthening families through prayer,
+                            biblical teaching, fellowship and
+                            spiritual support.
+                        </p>
+
+                        <a href="pages/membership.html"
+                            class="ministry-link">
+                            Get Involved
+                        </a>
+
+                    </article>
+
+                    <!-- Music Ministry -->
+                    <article class="ministry-card">
+
+                        <h3>Music Ministry</h3>
+
+                        <p>
+                            Bringing people together through
+                            praise and worship while developing
+                            musical and vocal gifts.
+                        </p>
+
+                        <a href="pages/membership.html"
+                            class="ministry-link">
+                            Get Involved
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- UPCOMING EVENTS -->
+        <!-- ========================================= -->
+
+        <section class="events-section" id="events">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Stay Connected
+                    </p>
+
+                    <h2>
+                        Upcoming Events
+                    </h2>
+
+                    <p>
+                        Stay informed about upcoming worship
+                        services, conferences, fellowship
+                        gatherings and special events.
+                    </p>
+
+                </div>
+
+                <div class="events-content">
+
+                    <a href="pages/upcoming_events_calendar.html"
+                        class="btn btn-primary">
+                        View Events Calendar
+                    </a>
+
+                    <a href="pages/changes.html"
+                        class="btn btn-secondary">
+                        Church Announcements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="sermons-section" id="sermons">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-subtitle">
+                        Watch and Listen
+                    </p>
+                    <h2>
+                        Sermons and Messages
+                    </h2>
+                    <p>
+                        Grow in your understanding of God's Word
+                        through messages from our church leaders.
+                    </p>
+
+                </div>
+                <div class="sermon-grid">
+
+                    <!-- Live Service -->
+                    <article class="sermon-card">
+                        <h3>Sunday Live Service</h3>
+                        <p>
+                            Join our Sunday worship service
+                            online every week at 1:00 PM
+                            Central Time.
+                        </p>
+
+                        <a href="pages/livestream.html"
+                            class="btn btn-primary">
+                            Watch Live
+                        </a>
+
+                    </article>
+
+                    <!-- Previous Sermons -->
+                    <article class="sermon-card">
+
+                        <h3>Previous Sermons</h3>
+
+                        <p>
+                            Missed a Sunday service or want to
+                            revisit a message? Explore our
+                            previous sermons on YouTube.
+                        </p>
+
+                        <a
+                            href="https://www.youtube.com/@bodyofchristchurchkanisala8089"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-secondary"
+                        >
+                            Visit Our YouTube Channel
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- PHOTO GALLERY -->
+        <!-- ========================================= -->
+
+        <section class="gallery-section" id="gallery">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Life at Our Church
+                    </p>
+
+                    <h2>
+                        Moments Together
+                    </h2>
+
+                    <p>
+                        Explore moments of worship, fellowship
+                        and celebration within our church family.
+                    </p>
+
+                </div>
+
+                <div class="gallery-grid">
+
+                    <figure class="gallery-item">
+
+                        <img
+                            src="images/IMG_E1543.JPG"
+                            alt="Body of Christ Church gathering"
+                            loading="lazy"
+                        >
+
+                    </figure>
+
+                    <figure class="gallery-item">
+
+                        <img
+                            src="images/IMG_E1541.JPG"
+                            alt="Church community fellowship"
+                            loading="lazy"
+                        >
+
+                    </figure>
+
+                </div>
+
+                <a href="pages/gallery.html"
+                    class="btn btn-primary">
+                    View Full Gallery
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- PRAYER REQUESTS -->
+        <!-- ========================================= -->
+
+        <section class="prayer-section" id="prayers">
+
+            <div class="container prayer-content">
+
+                <p class="section-subtitle">
+                    We Are Here for You
+                </p>
+
+                <h2>
+                    How Can We Pray for You?
+                </h2>
+
+                <p>
+                    Whatever you are going through, you do
+                    not have to face it alone. Our church
+                    family would be honored to pray with you.
+                </p>
+
+                <a href="pages/contact.html"
+                    class="btn btn-primary">
+                    Request Prayer
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- MEMBERSHIP -->
+        <!-- ========================================= -->
+
+        <section class="membership-section" id="membership">
+
+            <div class="container membership-content">
+
+                <p class="section-subtitle">
+                    Find Your Church Home
+                </p>
+
+                <h2>
+                    Become Part of Our Family
+                </h2>
+
+                <p>
+                    Take the next step in your spiritual journey
+                    by becoming a member of Body of Christ Church.
+                </p>
+
+                <a href="pages/membership.html"
+                    class="btn btn-primary">
+                    Membership Registration
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- TITHES AND OFFERINGS -->
+        <!-- ========================================= -->
+
+        <section class="giving-section" id="giving">
+
+            <div class="container giving-content">
+
+                <p class="section-subtitle">
+                    Give with Love
+                </p>
+
+                <h2>
+                    Tithes and Offerings
+                </h2>
+
+                <p>
+                    Your generosity helps support our ministries,
+                    serve our community and share the Gospel
+                    of Jesus Christ.
+                </p>
+
+                <blockquote>
+
+                    <p>
+                        &ldquo;For God loveth a cheerful giver.&rdquo;
+                    </p>
+
+                    <cite>
+                        2 Corinthians 9:7 (KJV)
+                    </cite>
+
+                </blockquote>
+
+                <a href="pages/donation.html"
+                    class="btn btn-primary">
+                    Give Online
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- CHURCH BLOG AND RESOURCES -->
+        <!-- ========================================= -->
+
+        <section class="resources-section" id="resources">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Grow in Faith
+                    </p>
+
+                    <h2>
+                        Explore Our Resources
+                    </h2>
+
+                </div>
+
+                <div class="resources-grid">
+
+                    <article class="resource-card">
+
+                        <h3>Church Blog</h3>
+
+                        <p>
+                            Explore articles, spiritual
+                            encouragement and church news.
+                        </p>
+
+                        <a href="pages/blog.html">
+                            Read Our Blog
+                        </a>
+
+                    </article>
+
+                    <article class="resource-card">
+
+                        <h3>Spiritual Resources</h3>
+
+                        <p>
+                            Discover resources to support your
+                            Bible study and spiritual journey.
+                        </p>
+
+                        <a href="pages/resources.html">
+                            Explore Resources
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- CHURCH LOCATION AND MAP -->
+        <!-- ========================================= -->
+
+        <section class="location-section" id="location">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Come Visit Us
+                    </p>
+
+                    <h2>
+                        Find Our Church
+                    </h2>
+
+                </div>
+
+                <div class="location-container">
+
+                    <div class="location-details">
+
+                        <h3>Body of Christ Church</h3>
+
+                        <address>
+                            6201 S Lyncrest Ave<br>
+                            Sioux Falls, SD 57108<br>
+                            United States
+                        </address>
+
+                        <p>
+                            Sunday Worship: 1:00 PM – 4:00 PM
+                        </p>
+
+                        <a
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=6201+S+Lyncrest+Ave+Sioux+Falls+SD+57108"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary"
+                        >
+                            Get Directions
+                        </a>
+
                     </div>
+
+                    <!-- Google Maps -->
+                    <div class="location-map">
+
+                        <iframe
+                            src="https://www.google.com/maps?q=6201+S+Lyncrest+Ave+Sioux+Falls+SD+57108&amp;z=15&amp;output=embed"
+                            title="Body of Christ Church location"
+                            width="600"
+                            height="400"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+
+                    </div>
+
                 </div>
-            </section>
-            
-            <div class="location-map" id="map-container">
-                <h3>Our Location</h3>
-                <p>6201 S Lyncrest Ave, Sioux Falls, SD 57108</p>
+
             </div>
-            
-            <style>
-                footer{
-                    margin-top: 50px;
-                    color: white;
-                    background-color: #282828;
-                    text-align: center;
-                    margin-left: auto;
-                    margin-right: auto;
-                }
-            </style>
-        <footer>
-            <p>&copy; All rights reserved.</p>
-            <p class="footer-text">Developed by: MK</p> 
-        </footer>
-        
-        <style>
-            .footer-text {
-                font-size: 0.7em; 
-                font-family: Arial, sans-serif; 
-                filter: blur(0.7px);
-                }
-        </style>
 
-                <style>
-                #contact {
-                    background-color: #f9f9f9;
-                    padding: 50px 0;
+        </section>
 
-        
+    </main>
 
-                }
 
-                #contact h2 {
-                    text-align: center;
-                    font-size: 2.5em;
-                    color: #333;
-                    margin-bottom: 30px;
-                   
-                }
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
 
-                .contact-info {
-                    display: flex;
-                    justify-content: space-between;
-               
+    <footer class="site-footer">
 
-                }
+        <div class="container footer-container">
 
-                .contact-form {
-                    flex: 1;
-                    background-color: #fff;
-                    padding: 30px;
-                    border-radius: 10px;
-                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-                    
-                }
+            <!-- Church Information -->
+            <div class="footer-brand">
 
-                .contact-form h3 {
-                    font-size: 2em;
-                    color: #282828; 
-                    margin-bottom: 10px;
-                    
-                }
+                <img
+                    src="images/bodyofchristlogo.JPG"
+                    alt="Body of Christ Church Logo"
+                    class="footer-logo"
+                    width="80"
+                    loading="lazy"
+                >
 
-                .form-group {
-                    margin-bottom: 20px;
-                }
+                <h2>Body of Christ Church</h2>
 
-                .form-group label {
-                    display: block;
-                    font-size: 1em;
-                    margin-bottom: 5px;
-                    color: #555;
-                }
+                <p>
+                    Growing in faith, serving with love
+                    and sharing the Gospel of Jesus Christ.
+                </p>
 
-                .form-group input,
-                .form-group textarea {
-                   
-                    width: 100%;
-                    padding: 15px;
-                    font-size: 1em;
-                    border: 1px solid #ddd;
-                    border-radius: 8px;
-                    box-sizing: border-box;
-                    transition: all 0.3s ease;
-                }
+            </div>
 
-                .form-group input:focus,
-                .form-group textarea:focus {
-                    border-color: #f7a440;
-                    box-shadow: 0 0 5px  #C08F4A; /* Dark gold */;
-                }
+            <!-- Quick Links -->
+            <nav class="footer-links" aria-label="Quick links">
 
-                .submit-btn {
-                    display: inline-block;
-                    background-color: #282828;
-                    color: #C08F4A; /* Dark gold */
-                    padding: 15px 25px;
-                    font-size: 1.2em;
-                    border-radius: 8px;
-                    cursor: pointer;
-                    border: none;
-                    transition: background-color 0.3s ease, transform 0.3s ease;
-                    width: 100%;
-                    text-align: center;
-                }
+                <h3>Quick Links</h3>
 
-                .submit-btn:hover {
-                    
-                    transform: translateY(-5px);
-                }
+                <ul>
 
-                /* Map Styling */
-                #map-container {
-                    flex: 1;
-                    background-color: #fff;
-                    border-radius: 10px;
-                    color: #282828;
-                    width: 100%;
-                    margin-left: auto;
-                    margin-right: auto;
-                    overflow: hidden;
-                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-                    padding: 20px;
-                    text-align: center;
-                }
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
 
-                #map-container h3 {
-                    font-size: 25px;
-                    color: #333;
-                    margin-bottom: 20px;
-                }
+                    <li>
+                        <a href="pages/aboutus.html">
+                            About Us
+                        </a>
+                    </li>
 
-                iframe {
-                    border-radius: 10px;
-                    transition: transform 0.3s ease;
-                    width: 100%;
-                }
+                    <li>
+                        <a href="#ministries">
+                            Ministries
+                        </a>
+                    </li>
 
-                iframe:hover {
-                    transform: scale(1.05);
-                }
-                </style>
+                    <li>
+                        <a href="pages/membership.html">
+                            Membership
+                        </a>
+                    </li>
 
-    <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const mapContainer = document.getElementById("map-container");
+                    <li>
+                        <a href="pages/donation.html">
+                            Give
+                        </a>
+                    </li>
 
-        const mapIframe = document.createElement("iframe");
-        mapIframe.src = "https://www.google.com/maps?q=Oak+Hills+Baptist+Church,6201+S+Lyncrest+Ave,Sioux+Falls,SD,57108&z=15&output=embed";
-        mapIframe.width = "100%";
-        mapIframe.height = "300";
-        mapIframe.style.border = "0";
-        mapIframe.allowFullscreen = "";
-        mapIframe.loading = "lazy";
+                    <li>
+                        <a href="pages/contact.html">
+                            Contact Us
+                        </a>
+                    </li>
 
-        mapContainer.appendChild(mapIframe);
-    });
-    </script>
-+
-    <script src="script.js"></script>
+                </ul>
+
+            </nav>
+
+            <!-- Explore -->
+            <nav class="footer-links" aria-label="Explore">
+
+                <h3>Explore</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="pages/upcoming_events_calendar.html">
+                            Events Calendar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/livestream.html">
+                            Livestream
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/gallery.html">
+                            Gallery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/blog.html">
+                            Blog
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/resources.html">
+                            Resources
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/changes.html">
+                            Announcements
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Contact Information -->
+            <div class="footer-contact">
+
+                <h3>Visit Us</h3>
+
+                <address>
+                    6201 S Lyncrest Ave<br>
+                    Sioux Falls, SD 57108<br>
+                    United States
+                </address>
+
+                <p>
+                    Sundays: 1:00 PM – 4:00 PM
+                </p>
+
+                <div class="social-links">
+
+                    <a
+                        href="https://www.youtube.com/@bodyofchristchurchkanisala8089"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        YouTube
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Body of Christ Church.
+                All rights reserved.
+            </p>
+
+            <a href="pages/privacy-policy.html">
+                Privacy Policy
+            </a>
+
+            <p class="developer-credit">
+                Developed by MK
+            </p>
+
+            <a href="#home" class="back-to-top">
+                Back to Top
+            </a>
+
+        </div>
+
+    </footer>
+
 </body>
+
 </html>

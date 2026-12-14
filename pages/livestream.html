@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Watch live worship services, sermons and Bible teachings from Body of Christ Church in Sioux Falls, South Dakota. Join our online church community.">
+
+    <meta name="author" content="Body of Christ Church">
+
+    <title>Watch Live | Body of Christ Church</title>
+
+    <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
+
+</head>
+
+<body id="top" class="livestream-page">
+
+    <!-- ACCESSIBILITY -->
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+
+    <!-- ========================================= -->
+    <!-- HEADER AND NAVIGATION -->
+    <!-- ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../index.html" class="church-brand">
+
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="church-logo"
+                    width="80">
+
+                <span class="church-name">
+                    Body of Christ Church
+                </span>
+
+            </a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="../index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="aboutus.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="../index.html#ministries">
+                            Ministries
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="upcoming_events_calendar.html">
+                            Events
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="livestream.html" aria-current="page">
+                            Watch Live
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">Gallery</a>
+                    </li>
+
+                    <li>
+                        <a href="resources.html">Resources</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <a href="donation.html" class="btn btn-give">
+                Give
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================= -->
+    <!-- MAIN CONTENT -->
+    <!-- ========================================= -->
+
+    <main id="main-content">
+
+
+        <!-- ========================================= -->
+        <!-- LIVESTREAM HERO -->
+        <!-- ========================================= -->
+
+        <section class="page-hero livestream-hero">
+
+            <div class="container page-hero-content">
+
+                <p class="page-subtitle">
+                    Worship With Us From Anywhere
+                </p>
+
+                <h1>Watch Our Services Live</h1>
+
+                <p class="page-description">
+                    Join Body of Christ Church online as we
+                    worship, pray and grow together through
+                    the Word of God.
+                </p>
+
+                <div class="section-actions">
+
+                    <a href="#live-stream" class="btn btn-primary">
+                        Watch Live
+                    </a>
+
+                    <a href="#broadcast-schedule" class="btn btn-secondary">
+                        Service Schedule
+                    </a>
+
+                </div>
+
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+
+                    <ol>
+
+                        <li>
+                            <a href="../index.html">Home</a>
+                        </li>
+
+                        <li aria-current="page">
+                            Watch Live
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- LIVE STREAMING SECTION -->
+        <!-- ========================================= -->
+
+        <section class="livestream-section" id="live-stream">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Online Worship Experience
+                    </p>
+
+                    <h2>Join Our Live Worship Service</h2>
+
+                    <p>
+                        Worship with us wherever you are.
+                        We are grateful to have you join
+                        our online church community.
+                    </p>
+
+                </div>
+
+                <div class="livestream-layout">
+
+
+                    <!-- MAIN VIDEO PLAYER -->
+
+                    <div class="livestream-main">
+
+                        <div class="broadcast-header">
+
+                            <span class="broadcast-status" id="broadcast-status" role="status" aria-live="polite"
+                                data-status="unknown">
+
+                                <span class="status-indicator" aria-hidden="true"></span>
+
+                                <span id="broadcast-status-text">
+                                    Check YouTube for Live Status
+                                </span>
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- ================================= -->
+                        <!-- VIDEO PLAYER CONTAINER -->
+                        <!-- ================================= -->
+
+                        <div class="video-container" id="video-container">
+
+                            <!-- Default Player Placeholder -->
+
+                            <div class="video-placeholder" id="video-placeholder">
+
+                                <h3>
+                                    Body of Christ Church Live
+                                </h3>
+
+                                <p>
+                                    Visit our official YouTube
+                                    channel to watch available
+                                    live worship services.
+                                </p>
+
+                                <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089/live" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary">
+                                    Watch on YouTube
+                                </a>
+
+                            </div>
+
+
+                            <!-- Future Embedded Video Player -->
+
+                            <div class="embedded-player" id="embedded-player" hidden></div>
+
+
+                            <!--
+                                JavaScript will create the player
+                                from this template after a valid
+                                YouTube video ID is configured.
+                            -->
+
+                            <template id="youtube-player-template">
+
+                                <iframe title="Body of Christ Church Live Worship Service" width="960" height="540"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+                            </template>
+
+                        </div>
+
+
+                        <!-- BROADCAST INFORMATION -->
+
+                        <div class="broadcast-information">
+
+                            <h3 id="broadcast-title">
+                                Sunday Worship Service
+                            </h3>
+
+                            <p id="broadcast-description">
+                                Join us for praise, worship,
+                                prayer and biblical teaching.
+                            </p>
+
+                            <div class="broadcast-actions">
+
+                                <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089/live" target="_blank"
+                                    rel="noopener noreferrer" class="btn btn-primary">
+                                    Open YouTube Live
+                                </a>
+
+                                <button type="button" id="share-livestream" class="btn btn-secondary" hidden>
+                                    Share Service
+                                </button>
+
+                                <button type="button" id="refresh-stream" class="btn btn-secondary" hidden>
+                                    Refresh Player
+                                </button>
+
+                            </div>
+
+                            <p id="player-message" class="player-message" role="status" aria-live="polite"></p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================================= -->
+                    <!-- LIVESTREAM SIDEBAR -->
+                    <!-- ================================= -->
+
+                    <aside class="livestream-sidebar">
+
+
+                        <!-- SERVICE INFORMATION -->
+
+                        <section class="sidebar-card">
+
+                            <h3>Regular Sunday Worship</h3>
+
+                            <p>Every Sunday</p>
+
+                            <p class="service-time">
+
+                                <time datetime="13:00">
+                                    1:00 PM
+                                </time>
+
+                                –
+
+                                <time datetime="16:00">
+                                    4:00 PM
+                                </time>
+
+                            </p>
+
+                            <p>Central Time</p>
+
+                            <p>
+                                Livestream availability may
+                                vary depending on the service
+                                and technical conditions.
+                            </p>
+
+                            <a href="changes.html" class="text-link">
+                                Check Service Updates
+                            </a>
+
+                        </section>
+
+
+                        <!-- YOUTUBE CHANNEL -->
+
+                        <section class="sidebar-card">
+
+                            <h3>Subscribe to Our Channel</h3>
+
+                            <p>
+                                Stay connected with our church
+                                and receive notifications about
+                                available live broadcasts
+                                and new videos.
+                            </p>
+
+                            <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-secondary">
+                                Subscribe on YouTube
+                            </a>
+
+                        </section>
+
+
+                        <!-- PRAYER REQUEST -->
+
+                        <section class="sidebar-card">
+
+                            <h3>Need Prayer?</h3>
+
+                            <p>
+                                We would be honored to pray
+                                with you and your family.
+                            </p>
+
+                            <a href="contact.html#prayer-request" class="btn btn-secondary">
+                                Request Prayer
+                            </a>
+
+                        </section>
+
+
+                        <!-- ONLINE GIVING -->
+
+                        <section class="sidebar-card">
+
+                            <h3>Support Our Ministry</h3>
+
+                            <p>
+                                Your generosity helps support
+                                the work of our church.
+                            </p>
+
+                            <a href="donation.html" class="btn btn-secondary">
+                                Give Online
+                            </a>
+
+                        </section>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- UPCOMING BROADCAST SCHEDULE -->
+        <!-- ========================================= -->
+
+        <section class="broadcast-schedule-section" id="broadcast-schedule">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Stay Connected
+                    </p>
+
+                    <h2>Upcoming Services and Broadcasts</h2>
+
+                    <p>
+                        Find information about our regular
+                        services and upcoming online events.
+                    </p>
+
+                </div>
+
+                <div class="broadcast-schedule-grid">
+
+
+                    <!-- SUNDAY WORSHIP -->
+
+                    <article class="broadcast-card">
+
+                        <span class="broadcast-category">
+                            Weekly Worship
+                        </span>
+
+                        <h3>Sunday Worship Service</h3>
+
+                        <dl class="broadcast-details">
+
+                            <dt>Day</dt>
+                            <dd>Every Sunday</dd>
+
+                            <dt>Time</dt>
+
+                            <dd>
+                                <time datetime="13:00">
+                                    1:00 PM
+                                </time>
+                                – 4:00 PM Central Time
+                            </dd>
+
+                            <dt>Location</dt>
+                            <dd>In Person and Online When Available</dd>
+
+                        </dl>
+
+                        <p>
+                            Join us for worship, prayer,
+                            fellowship and the preaching
+                            of God's Word.
+                        </p>
+
+                        <a href="#live-stream" class="btn btn-primary">
+                            Watch Service
+                        </a>
+
+                    </article>
+
+
+                    <!-- BIBLE STUDY -->
+
+                    <article class="broadcast-card">
+
+                        <span class="broadcast-category">
+                            Spiritual Growth
+                        </span>
+
+                        <h3>Wednesday Bible Study</h3>
+
+                        <dl class="broadcast-details">
+
+                            <dt>Day</dt>
+                            <dd>Wednesday</dd>
+
+                            <dt>Time</dt>
+                            <dd>To Be Announced</dd>
+
+                            <dt>Online Availability</dt>
+                            <dd>To Be Confirmed</dd>
+
+                        </dl>
+
+                        <p>
+                            Explore Scripture and grow
+                            in your understanding of
+                            the Word of God.
+                        </p>
+
+                        <a href="changes.html" class="btn btn-secondary">
+                            Check Updates
+                        </a>
+
+                    </article>
+
+
+                    <!-- SPECIAL EVENTS -->
+
+                    <article class="broadcast-card">
+
+                        <span class="broadcast-category">
+                            Special Broadcasts
+                        </span>
+
+                        <h3>Special Church Events</h3>
+
+                        <dl class="broadcast-details">
+
+                            <dt>Date</dt>
+                            <dd>See Events Calendar</dd>
+
+                            <dt>Time</dt>
+                            <dd>Varies by Event</dd>
+
+                            <dt>Online Availability</dt>
+                            <dd>See Event Details</dd>
+
+                        </dl>
+
+                        <p>
+                            Stay informed about conferences,
+                            special worship services and
+                            other church gatherings.
+                        </p>
+
+                        <a href="upcoming_events_calendar.html" class="btn btn-secondary">
+                            View Events
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <p class="schedule-notice">
+
+                    All listed times are in Central Time
+                    (America/Chicago). Service schedules
+                    are subject to change.
+
+                </p>
+
+                <div class="section-actions">
+
+                    <a href="upcoming_events_calendar.html" class="btn btn-primary">
+                        View Full Events Calendar
+                    </a>
+
+                    <a href="changes.html" class="btn btn-secondary">
+                        Latest Announcements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- PREVIOUS SERVICES AND SERMONS -->
+        <!-- ========================================= -->
+
+        <section class="sermon-archive-section" id="sermon-archive">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Watch Again
+                    </p>
+
+                    <h2>Previous Services and Sermons</h2>
+
+                    <p>
+                        Missed a worship service?
+                        Explore available recorded services,
+                        sermons and biblical teachings
+                        on our YouTube channel.
+                    </p>
+
+                </div>
+
+
+                <!-- FUTURE DYNAMIC VIDEO GRID -->
+
+                <div class="sermon-grid" id="sermon-grid" hidden></div>
+
+
+                <!-- DEFAULT ARCHIVE LINKS -->
+
+                <div class="sermon-archive-options">
+
+                    <article class="archive-card">
+
+                        <h3>Recorded Worship Services</h3>
+
+                        <p>
+                            Watch available recordings of
+                            previous church broadcasts.
+                        </p>
+
+                        <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089/streams" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-primary">
+                            Browse Previous Livestreams
+                        </a>
+
+                    </article>
+
+                    <article class="archive-card">
+
+                        <h3>Church Videos and Sermons</h3>
+
+                        <p>
+                            Explore available sermons,
+                            teachings and church videos.
+                        </p>
+
+                        <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089/videos" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-secondary">
+                            Browse Church Videos
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- ONLINE WORSHIP INFORMATION -->
+        <!-- ========================================= -->
+
+        <section class="online-worship-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        One Body in Christ
+                    </p>
+
+                    <h2>Worship Together From Anywhere</h2>
+
+                </div>
+
+                <blockquote>
+
+                    <p>
+                        &ldquo;For where two or three are
+                        gathered together in my name,
+                        there am I in the midst of them.&rdquo;
+                    </p>
+
+                    <cite>Matthew 18:20 (KJV)</cite>
+
+                </blockquote>
+
+                <div class="online-worship-grid">
+
+                    <article class="worship-card">
+
+                        <h3>Prepare Your Heart</h3>
+
+                        <p>
+                            Set aside time for prayer,
+                            worship and spiritual reflection.
+                        </p>
+
+                    </article>
+
+                    <article class="worship-card">
+
+                        <h3>Follow Along With Scripture</h3>
+
+                        <p>
+                            Have your Bible ready as we
+                            study and reflect on God's Word.
+                        </p>
+
+                    </article>
+
+                    <article class="worship-card">
+
+                        <h3>Invite Others</h3>
+
+                        <p>
+                            Share our online services with
+                            family, friends and anyone
+                            seeking spiritual encouragement.
+                        </p>
+
+                    </article>
+
+                    <article class="worship-card">
+
+                        <h3>Stay Connected</h3>
+
+                        <p>
+                            Reach out to our church team
+                            for prayer, fellowship and
+                            spiritual guidance.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- TECHNICAL SUPPORT -->
+        <!-- ========================================= -->
+
+        <section class="stream-support-section" id="stream-support">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Need Assistance?
+                    </p>
+
+                    <h2>Having Trouble Watching?</h2>
+
+                    <p>
+                        If the livestream is unavailable
+                        or you experience playback issues,
+                        try the following steps.
+                    </p>
+
+                </div>
+
+                <div class="support-grid">
+
+                    <article class="support-card">
+
+                        <h3>Check Your Internet Connection</h3>
+
+                        <p>
+                            Make sure your device has a
+                            stable internet connection.
+                        </p>
+
+                    </article>
+
+                    <article class="support-card">
+
+                        <h3>Refresh the Page</h3>
+
+                        <p>
+                            Reload this page if the video
+                            player is not responding.
+                        </p>
+
+                    </article>
+
+                    <article class="support-card">
+
+                        <h3>Check Your Audio</h3>
+
+                        <p>
+                            Make sure your device and
+                            video player are not muted.
+                        </p>
+
+                    </article>
+
+                    <article class="support-card">
+
+                        <h3>Watch Directly on YouTube</h3>
+
+                        <p>
+                            If the embedded player is
+                            unavailable, visit our official
+                            YouTube channel.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="section-actions">
+
+                    <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-primary">
+                        Open YouTube
+                    </a>
+
+                    <a href="contact.html" class="btn btn-secondary">
+                        Contact Our Team
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- FREQUENTLY ASKED QUESTIONS -->
+        <!-- ========================================= -->
+
+        <section class="faq-section" id="faq">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="section-subtitle">
+                        Helpful Information
+                    </p>
+
+                    <h2>Frequently Asked Questions</h2>
+
+                </div>
+
+                <div class="faq-container">
+
+                    <details class="faq-item">
+
+                        <summary>
+                            What time does Sunday worship begin?
+                        </summary>
+
+                        <p>
+                            Our regular Sunday worship service
+                            begins at 1:00 PM and ends at
+                            4:00 PM Central Time.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How do I watch the livestream?
+                        </summary>
+
+                        <p>
+                            Visit this page or open our official
+                            YouTube channel to watch available
+                            live broadcasts.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Do I need to be a church member?
+                        </summary>
+
+                        <p>
+                            No. Everyone is welcome to join
+                            our online worship services.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Is there a fee to watch online?
+                        </summary>
+
+                        <p>
+                            Our publicly available online
+                            worship services are free to watch.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I watch a service I missed?
+                        </summary>
+
+                        <p>
+                            Available recordings can be found
+                            on our official YouTube channel.
+                        </p>
+
+                        <a href="#sermon-archive">
+                            Browse Previous Services
+                        </a>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            How can I receive livestream notifications?
+                        </summary>
+
+                        <p>
+                            Subscribe to our YouTube channel
+                            and enable available channel
+                            notifications.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Why is the livestream unavailable?
+                        </summary>
+
+                        <p>
+                            The church may not currently be
+                            broadcasting, or there may be
+                            a technical issue.
+                        </p>
+
+                        <p>
+                            Please check our YouTube channel
+                            and service announcements.
+                        </p>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I request prayer online?
+                        </summary>
+
+                        <p>
+                            Yes. Visit our contact page
+                            and select Prayer Request.
+                        </p>
+
+                        <a href="contact.html#prayer-request">
+                            Submit a Prayer Request
+                        </a>
+
+                    </details>
+
+                    <details class="faq-item">
+
+                        <summary>
+                            Can I support the church online?
+                        </summary>
+
+                        <p>
+                            Yes. Visit our giving page to
+                            learn about available donation
+                            options.
+                        </p>
+
+                        <a href="donation.html">
+                            Give Online
+                        </a>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================= -->
+        <!-- VISIT US IN PERSON -->
+        <!-- ========================================= -->
+
+        <section class="livestream-visit-section">
+
+            <div class="container">
+
+                <p class="section-subtitle">
+                    You Are Welcome Here
+                </p>
+
+                <h2>Join Us in Person</h2>
+
+                <p>
+                    We would love to welcome you to
+                    Body of Christ Church for worship,
+                    fellowship and spiritual growth.
+                </p>
+
+                <p>
+                    We meet at Oak Hills Baptist Church.
+                </p>
+
+                <address>
+
+                    6201 S Lyncrest Ave<br>
+                    Sioux Falls, SD 57108<br>
+                    United States
+
+                </address>
+
+                <p>
+                    Sundays: 1:00 PM – 4:00 PM Central Time
+                </p>
+
+                <div class="section-actions">
+
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6201+S+Lyncrest+Ave+Sioux+Falls+SD+57108"
+                        target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Get Directions
+                    </a>
+
+                    <a href="contact.html" class="btn btn-secondary">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+
+            <!-- CHURCH INFORMATION -->
+
+            <div class="footer-brand">
+
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="footer-logo"
+                    width="80" loading="lazy">
+
+                <h2>Body of Christ Church</h2>
+
+                <p>
+                    Growing in faith, serving with love
+                    and sharing the Gospel of Jesus Christ.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <nav class="footer-links" aria-label="Quick links">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="../index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="aboutus.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="../index.html#ministries">
+                            Ministries
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="membership.html">Membership</a>
+                    </li>
+
+                    <li>
+                        <a href="donation.html">Give</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact Us</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- EXPLORE -->
+
+            <nav class="footer-links" aria-label="Explore">
+
+                <h3>Explore</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="upcoming_events_calendar.html">
+                            Events Calendar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="livestream.html" aria-current="page">
+                            Livestream
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="gallery.html">Gallery</a>
+                    </li>
+
+                    <li>
+                        <a href="blog.html">Blog</a>
+                    </li>
+
+                    <li>
+                        <a href="resources.html">Resources</a>
+                    </li>
+
+                    <li>
+                        <a href="changes.html">Announcements</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="footer-contact">
+
+                <h3>Visit Us</h3>
+
+                <address>
+
+                    6201 S Lyncrest Ave<br>
+                    Sioux Falls, SD 57108<br>
+                    United States
+
+                </address>
+
+                <p>Sundays: 1:00 PM – 4:00 PM</p>
+
+                <p>
+                    <a href="mailto:bodyofchristchurch7@yahoo.com">
+                        bodyofchristchurch7@yahoo.com
+                    </a>
+                </p>
+
+                <div class="social-links">
+
+                    <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089" target="_blank"
+                        rel="noopener noreferrer">
+                        YouTube
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM FOOTER -->
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Body of Christ Church.
+                All rights reserved.
+            </p>
+
+            <a href="privacy-policy.html">
+                Privacy Policy
+            </a>
+
+            <p class="developer-credit">
+                Developed by MK
+            </p>
+
+            <a href="#top" class="back-to-top">
+                Back to Top
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
