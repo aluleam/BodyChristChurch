@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /BodyChristChurch/backend/
+Disallow: /BodyChristChurch/tests/
+
+Sitemap: https://aluleam.github.io/BodyChristChurch/sitemap.xml
