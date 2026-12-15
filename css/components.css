@@ -4286,7 +4286,7 @@ form button[type="submit"]:disabled {
     display: none;
 }
 
-.featured-event-card {
+.homepage-event-card {
     max-width: 850px;
     margin-inline: auto;
     padding: clamp(20px, 4vw, 32px);
@@ -4300,11 +4300,11 @@ form button[type="submit"]:disabled {
     text-align: center;
 }
 
-.featured-event-card .section-subtitle {
+.homepage-event-card .section-subtitle {
     color: #E8C78F;
 }
 
-.featured-event-card h2 {
+.homepage-event-card h2 {
     color: #FFFFFF;
     font-size: clamp(1.5rem, 4vw, 2.25rem);
     margin-bottom: 12px;
@@ -4329,14 +4329,14 @@ form button[type="submit"]:disabled {
     line-height: 1.6;
 }
 
-.featured-event-card .section-actions {
+.homepage-event-card .section-actions {
     margin-top: 16px;
 }
 
 
 /* Homepage featured event layout correction */
 
-#events.featured-event-section .featured-event-card {
+#events.featured-event-section .homepage-event-card {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4350,7 +4350,7 @@ form button[type="submit"]:disabled {
     box-sizing: border-box;
 }
 
-#events.featured-event-section .featured-event-card > * {
+#events.featured-event-section .homepage-event-card > * {
     width: 100%;
     min-width: 0;
     margin: 0;
@@ -4370,5 +4370,34 @@ form button[type="submit"]:disabled {
 #events.featured-event-section .section-actions .btn {
     width: auto;
     max-width: 100%;
+}
+
+
+/* Independent homepage event layout */
+
+#events .homepage-event-card {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin-inline: auto;
+    padding: clamp(20px, 4vw, 32px);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#events .homepage-event-card h2 {
+    margin: 12px 0;
+}
+
+#events .homepage-event-card p {
+    display: block;
+    width: auto;
+    margin: 8px auto;
+}
+
+#events .homepage-event-card .section-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
 }
 
