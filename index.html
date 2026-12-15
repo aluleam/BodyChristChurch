@@ -21,6 +21,7 @@
     <script src="js/hero.js" defer></script>
     <script src="js/navigation.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/homepage-events.js" defer></script>
 </head>
 
 <body id="home">
@@ -299,41 +300,38 @@
         <!-- UPCOMING EVENTS -->
         <!-- ========================================= -->
 
-        <section class="events-section" id="events">
+        <section class="events-section featured-event-section"
+                 id="events" hidden>
 
             <div class="container">
 
-                <div class="section-heading">
+                <article class="featured-event-card">
 
                     <p class="section-subtitle">
-                        Stay Connected
+                        Upcoming Special Event
                     </p>
 
-                    <h2>
-                        Upcoming Events
-                    </h2>
+                    <h2 id="featured-event-title"></h2>
 
-                    <p>
-                        Stay informed about upcoming worship
-                        services, conferences, fellowship
-                        gatherings and special events.
-                    </p>
+                    <p id="featured-event-date"
+                       class="featured-event-date"></p>
 
-                </div>
+                    <p id="featured-event-time"
+                       class="featured-event-time"></p>
 
-                <div class="events-content">
+                    <p id="featured-event-description"
+                       class="featured-event-description"></p>
 
-                    <a href="pages/upcoming_events_calendar.html"
-                        class="btn btn-primary">
-                        View Events Calendar
-                    </a>
+                    <div class="section-actions centered">
 
-                    <a href="pages/changes.html"
-                        class="btn btn-secondary">
-                        Church Announcements
-                    </a>
+                        <a href="pages/upcoming_events_calendar.html#upcoming-events"
+                           class="btn btn-primary">
+                            View Events Calendar
+                        </a>
 
-                </div>
+                    </div>
+
+                </article>
 
             </div>
 

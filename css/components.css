@@ -4277,3 +4277,59 @@ form button[type="submit"]:disabled {
     }
 
 }
+
+/* =========================================
+   HOMEPAGE FEATURED EVENT
+   ========================================= */
+
+.featured-event-section[hidden] {
+    display: none;
+}
+
+.featured-event-card {
+    max-width: 850px;
+    margin-inline: auto;
+    padding: clamp(20px, 4vw, 32px);
+
+    background: #282828;
+    color: #FFFFFF;
+
+    border-top: 4px solid #C08F4A;
+    border-radius: var(--radius-lg);
+
+    text-align: center;
+}
+
+.featured-event-card .section-subtitle {
+    color: #E8C78F;
+}
+
+.featured-event-card h2 {
+    color: #FFFFFF;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    margin-bottom: 12px;
+}
+
+.featured-event-date {
+    color: #E8C78F;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.featured-event-time {
+    color: #FFFFFF;
+    margin-bottom: 12px;
+}
+
+.featured-event-description {
+    max-width: 650px;
+    margin-inline: auto;
+    color: #EEEEEE;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.featured-event-card .section-actions {
+    margin-top: 16px;
+}
+
