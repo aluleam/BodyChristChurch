@@ -18,7 +18,7 @@
 
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="../css/components.css?v=fbcfc891cbdf">
+    <link rel="stylesheet" href="../css/components.css?v=251c28588012">
     <link rel="stylesheet" href="../css/responsive.css?v=06278118cf1c">
     <script src="../js/navigation.js?v=57a020819ad1" defer></script>
     <script src="../js/script.js?v=343c9bb73e09" defer></script>
@@ -44,12 +44,13 @@
 
     <!-- SEO METADATA END -->
 
+    <script src="../js/language.js?v=efb00db8608a" defer></script>
 </head>
 
 <body id="top" class="contact-page">
 
     <!-- Accessibility -->
-    <a href="#main-content" class="skip-link">
+    <a href="#main-content" class="skip-link" data-i18n="common.skip_content">
         Skip to main content
     </a>
 
@@ -65,7 +66,7 @@
             <!-- Church Logo -->
             <a href="../index.html" class="church-brand">
 
-                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="church-logo"
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
                     width="80">
 
                 <span class="church-name">
@@ -75,21 +76,21 @@
             </a>
 
             <!-- Main Navigation -->
-            <nav class="main-navigation" aria-label="Main navigation">
+            <nav class="main-navigation" aria-label="Main navigation" data-i18n-aria-label="common.main_navigation">
     <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html"><span data-i18n="nav.home">Home</span></a></li>
         <li class="nav-dropdown">
             <button type="button"
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-1">
-                About Us
+                <span data-i18n="nav.about">About Us</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-1">
-                <li><a href="aboutus.html">Our Church</a></li>
-                <li><a href="beliefs.html">Our Beliefs</a></li>
-                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="aboutus.html"><span data-i18n="nav.our_church">Our Church</span></a></li>
+                <li><a href="beliefs.html"><span data-i18n="nav.beliefs">Our Beliefs</span></a></li>
+                <li><a href="leadership.html"><span data-i18n="nav.leadership">Leadership</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -97,13 +98,13 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-2">
-                Get Involved
+                <span data-i18n="nav.get_involved">Get Involved</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-2">
-                <li><a href="ministries.html">Ministries</a></li>
-                <li><a href="membership.html">Membership</a></li>
-                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="ministries.html"><span data-i18n="nav.ministries">Ministries</span></a></li>
+                <li><a href="membership.html"><span data-i18n="nav.membership">Membership</span></a></li>
+                <li><a href="volunteer.html"><span data-i18n="nav.volunteer">Volunteer</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -111,16 +112,16 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-3">
-                Events & Media
+                <span data-i18n="nav.events_media">Events & Media</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-3">
-                <li><a href="upcoming_events_calendar.html">Events Calendar</a></li>
-                <li><a href="changes.html">Announcements</a></li>
-                <li><a href="livestream.html">Watch Live</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="resources.html">Resources</a></li>
+                <li><a href="upcoming_events_calendar.html"><span data-i18n="nav.calendar">Events Calendar</span></a></li>
+                <li><a href="changes.html"><span data-i18n="nav.announcements">Announcements</span></a></li>
+                <li><a href="livestream.html"><span data-i18n="nav.watch_live">Watch Live</span></a></li>
+                <li><a href="gallery.html"><span data-i18n="nav.gallery">Gallery</span></a></li>
+                <li><a href="blog.html"><span data-i18n="nav.blog">Blog</span></a></li>
+                <li><a href="resources.html"><span data-i18n="nav.resources">Resources</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -128,20 +129,29 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-4">
-                Contact & Visit
+                <span data-i18n="nav.contact_visit">Contact & Visit</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-4">
-                <li><a href="contact.html" aria-current="page">Contact Us</a></li>
-                <li><a href="plan-your-visit.html">Plan Your Visit</a></li>
+                <li><a href="contact.html" aria-current="page"><span data-i18n="nav.contact">Contact Us</span></a></li>
+                <li><a href="plan-your-visit.html"><span data-i18n="nav.plan_visit">Plan Your Visit</span></a></li>
             </ul>
         </li>
-    </ul>
+    <li>
+<select id="language-selector"
+        class="language-selector"
+        aria-label="Website language" data-i18n-aria-label="common.website_language">
+    <option value="en" lang="en">English</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="sw" lang="sw">Kiswahili</option>
+</select>
+</li>
+</ul>
 </nav>
 
             <!-- Give Button -->
             <a href="donation.html" class="btn btn-give">
-                Give
+                <span data-i18n="nav.give">Give</span>
             </a>
 
         </div>
@@ -1056,16 +1066,16 @@
                 Body of Christ Church
             </p>
 
-            <nav class="compact-footer-links" aria-label="Footer navigation">
-                <a href="contact.html">Contact</a>
-                <a href="plan-your-visit.html">Visit Us</a>
+            <nav class="compact-footer-links" aria-label="Footer navigation" data-i18n-aria-label="common.footer_navigation">
+                <a href="contact.html" data-i18n="footer.contact">Contact</a>
+                <a href="plan-your-visit.html" data-i18n="footer.visit">Visit Us</a>
                 <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089"
                    target="_blank" rel="noopener noreferrer">YouTube</a>
             </nav>
 
             <div class="compact-footer-legal">
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+                <a href="terms-of-use.html" data-i18n="footer.terms">Terms of Use</a>
             </div>
 
             <p class="compact-footer-copyright">

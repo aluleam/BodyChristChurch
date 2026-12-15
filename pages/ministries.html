@@ -15,7 +15,7 @@
     <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="../css/components.css?v=fbcfc891cbdf">
+    <link rel="stylesheet" href="../css/components.css?v=251c28588012">
     <link rel="stylesheet" href="../css/responsive.css?v=06278118cf1c">
     <script src="../js/navigation.js?v=57a020819ad1" defer></script>
     <script src="../js/script.js?v=343c9bb73e09" defer></script>
@@ -39,11 +39,12 @@
 
     <!-- SEO METADATA END -->
 
+    <script src="../js/language.js?v=efb00db8608a" defer></script>
 </head>
 
 <body id="top" class="ministries-page">
 
-    <a href="#main-content" class="skip-link">
+    <a href="#main-content" class="skip-link" data-i18n="common.skip_content">
         Skip to main content
     </a>
 
@@ -55,7 +56,7 @@
 
             <a href="../index.html" class="church-brand">
 
-                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="church-logo"
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
                     width="80">
 
                 <span class="church-name">
@@ -64,21 +65,21 @@
 
             </a>
 
-            <nav class="main-navigation" aria-label="Main navigation">
+            <nav class="main-navigation" aria-label="Main navigation" data-i18n-aria-label="common.main_navigation">
     <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html"><span data-i18n="nav.home">Home</span></a></li>
         <li class="nav-dropdown">
             <button type="button"
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-1">
-                About Us
+                <span data-i18n="nav.about">About Us</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-1">
-                <li><a href="aboutus.html">Our Church</a></li>
-                <li><a href="beliefs.html">Our Beliefs</a></li>
-                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="aboutus.html"><span data-i18n="nav.our_church">Our Church</span></a></li>
+                <li><a href="beliefs.html"><span data-i18n="nav.beliefs">Our Beliefs</span></a></li>
+                <li><a href="leadership.html"><span data-i18n="nav.leadership">Leadership</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -86,13 +87,13 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-2">
-                Get Involved
+                <span data-i18n="nav.get_involved">Get Involved</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-2">
-                <li><a href="ministries.html" aria-current="page">Ministries</a></li>
-                <li><a href="membership.html">Membership</a></li>
-                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="ministries.html" aria-current="page"><span data-i18n="nav.ministries">Ministries</span></a></li>
+                <li><a href="membership.html"><span data-i18n="nav.membership">Membership</span></a></li>
+                <li><a href="volunteer.html"><span data-i18n="nav.volunteer">Volunteer</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -100,16 +101,16 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-3">
-                Events & Media
+                <span data-i18n="nav.events_media">Events & Media</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-3">
-                <li><a href="upcoming_events_calendar.html">Events Calendar</a></li>
-                <li><a href="changes.html">Announcements</a></li>
-                <li><a href="livestream.html">Watch Live</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="resources.html">Resources</a></li>
+                <li><a href="upcoming_events_calendar.html"><span data-i18n="nav.calendar">Events Calendar</span></a></li>
+                <li><a href="changes.html"><span data-i18n="nav.announcements">Announcements</span></a></li>
+                <li><a href="livestream.html"><span data-i18n="nav.watch_live">Watch Live</span></a></li>
+                <li><a href="gallery.html"><span data-i18n="nav.gallery">Gallery</span></a></li>
+                <li><a href="blog.html"><span data-i18n="nav.blog">Blog</span></a></li>
+                <li><a href="resources.html"><span data-i18n="nav.resources">Resources</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -117,19 +118,28 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-4">
-                Contact & Visit
+                <span data-i18n="nav.contact_visit">Contact & Visit</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-4">
-                <li><a href="contact.html">Contact Us</a></li>
-                <li><a href="plan-your-visit.html">Plan Your Visit</a></li>
+                <li><a href="contact.html"><span data-i18n="nav.contact">Contact Us</span></a></li>
+                <li><a href="plan-your-visit.html"><span data-i18n="nav.plan_visit">Plan Your Visit</span></a></li>
             </ul>
         </li>
-    </ul>
+    <li>
+<select id="language-selector"
+        class="language-selector"
+        aria-label="Website language" data-i18n-aria-label="common.website_language">
+    <option value="en" lang="en">English</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="sw" lang="sw">Kiswahili</option>
+</select>
+</li>
+</ul>
 </nav>
 
             <a href="donation.html" class="btn btn-give">
-                Give
+                <span data-i18n="nav.give">Give</span>
             </a>
 
         </div>
@@ -146,13 +156,13 @@
 
             <div class="container page-hero-content">
 
-                <p class="page-subtitle">
+                <p class="page-subtitle" data-i18n="ministries.text_002">
                     Discover Your Gifts and Purpose
                 </p>
 
-                <h1>Our Church Ministries</h1>
+                <h1 data-i18n="ministries.text_003">Our Church Ministries</h1>
 
-                <p class="page-description">
+                <p class="page-description" data-i18n="ministries.text_004">
                     Grow in faith, build meaningful relationships
                     and discover opportunities to serve God
                     and our community.
@@ -160,21 +170,21 @@
 
                 <div class="section-actions">
 
-                    <a href="#ministry-directory" class="btn btn-primary">
+                    <a href="#ministry-directory" class="btn btn-primary" data-i18n="leadership.text_070">
                         Explore Ministries
                     </a>
 
-                    <a href="volunteer.html" class="btn btn-secondary">
+                    <a href="volunteer.html" class="btn btn-secondary" data-i18n="nav.get_involved">
                         Get Involved
                     </a>
 
                 </div>
 
-                <nav class="breadcrumb" aria-label="Breadcrumb">
+                <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="about.breadcrumb">
 
                     <ol>
-                        <li><a href="../index.html">Home</a></li>
-                        <li aria-current="page">Ministries</li>
+                        <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+                        <li aria-current="page" data-i18n="nav.ministries">Ministries</li>
                     </ol>
 
                 </nav>
@@ -191,19 +201,19 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="ministries.text_005">
                         Many Gifts, One Body
                     </p>
 
-                    <h2>Serving Together in Christ</h2>
+                    <h2 data-i18n="ministries.text_006">Serving Together in Christ</h2>
 
-                    <p>
+                    <p data-i18n="ministries.text_007">
                         Every believer has unique gifts and
                         opportunities to contribute to the
                         body of Christ.
                     </p>
 
-                    <p>
+                    <p data-i18n="ministries.text_008">
                         Through worship, fellowship, biblical
                         teaching and service, we encourage
                         individuals and families to grow
@@ -214,12 +224,12 @@
 
                 <blockquote>
 
-                    <p>
+                    <p data-i18n="ministries.text_009">
                         &ldquo;Now ye are the body of Christ,
                         and members in particular.&rdquo;
                     </p>
 
-                    <cite>1 Corinthians 12:27 (KJV)</cite>
+                    <cite data-i18n="ministries.text_010">1 Corinthians 12:27 (KJV)</cite>
 
                 </blockquote>
 
@@ -240,13 +250,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="ministries.text_011">
                         Find Your Place
                     </p>
 
-                    <h2>Explore Ministry Opportunities</h2>
+                    <h2 data-i18n="ministries.text_012">Explore Ministry Opportunities</h2>
 
-                    <p>
+                    <p data-i18n="ministries.text_013">
                         Contact our church team to learn which
                         ministry programs are currently available.
                     </p>
@@ -261,20 +271,20 @@
 
                         <div class="ministry-content">
 
-                            <h3>Worship and Music Ministry</h3>
+                            <h3 data-i18n="ministries.text_014">Worship and Music Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_015">
                                 Glorifying God through music,
                                 praise, worship and prayer.
                             </p>
 
                             <ul>
-                                <li>Choir and singing</li>
-                                <li>Musical instruments</li>
-                                <li>Worship service support</li>
+                                <li data-i18n="ministries.text_016">Choir and singing</li>
+                                <li data-i18n="ministries.text_017">Musical instruments</li>
+                                <li data-i18n="ministries.text_018">Worship service support</li>
                             </ul>
 
-                            <a href="contact.html?ministry=worship#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=worship#contact-form" class="btn btn-primary" data-i18n="ministries.text_019">
                                 Express Interest
                             </a>
 
@@ -288,22 +298,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Youth Ministry</h3>
+                            <h3 data-i18n="ministries.text_020">Youth Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_021">
                                 Encouraging young people to
                                 develop their faith, discover
                                 their purpose and grow in Christ.
                             </p>
 
                             <ul>
-                                <li>Youth fellowship</li>
-                                <li>Biblical teaching</li>
-                                <li>Leadership development</li>
-                                <li>Community service</li>
+                                <li data-i18n="ministries.text_022">Youth fellowship</li>
+                                <li data-i18n="ministries.text_023">Biblical teaching</li>
+                                <li data-i18n="ministries.text_024">Leadership development</li>
+                                <li data-i18n="ministries.text_025">Community service</li>
                             </ul>
 
-                            <a href="contact.html?ministry=youth#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=youth#contact-form" class="btn btn-primary" data-i18n="ministries.text_019">
                                 Express Interest
                             </a>
 
@@ -317,22 +327,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Children's Ministry</h3>
+                            <h3 data-i18n="ministries.text_026">Children's Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_027">
                                 Helping children learn about
                                 Jesus Christ through age-appropriate
                                 biblical teaching and activities.
                             </p>
 
                             <ul>
-                                <li>Bible lessons</li>
-                                <li>Christian songs</li>
-                                <li>Prayer and fellowship</li>
-                                <li>Family spiritual development</li>
+                                <li data-i18n="ministries.text_028">Bible lessons</li>
+                                <li data-i18n="ministries.text_029">Christian songs</li>
+                                <li data-i18n="ministries.text_030">Prayer and fellowship</li>
+                                <li data-i18n="ministries.text_031">Family spiritual development</li>
                             </ul>
 
-                            <a href="contact.html?ministry=children#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=children#contact-form" class="btn btn-primary" data-i18n="ministries.text_032">
                                 Learn More
                             </a>
 
@@ -346,21 +356,21 @@
 
                         <div class="ministry-content">
 
-                            <h3>Prayer Ministry</h3>
+                            <h3 data-i18n="ministries.text_033">Prayer Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_034">
                                 Encouraging believers to seek
                                 God through prayer, thanksgiving
                                 and spiritual fellowship.
                             </p>
 
                             <ul>
-                                <li>Corporate prayer</li>
-                                <li>Intercessory prayer</li>
-                                <li>Spiritual encouragement</li>
+                                <li data-i18n="ministries.text_035">Corporate prayer</li>
+                                <li data-i18n="ministries.text_036">Intercessory prayer</li>
+                                <li data-i18n="ministries.text_037">Spiritual encouragement</li>
                             </ul>
 
-                            <a href="contact.html#prayer-request" class="btn btn-primary">
+                            <a href="contact.html#prayer-request" class="btn btn-primary" data-i18n="leadership.text_058">
                                 Request Prayer
                             </a>
 
@@ -374,22 +384,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Bible Study and Discipleship</h3>
+                            <h3 data-i18n="ministries.text_038">Bible Study and Discipleship</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_039">
                                 Growing in biblical understanding
                                 and applying God's Word to
                                 everyday life.
                             </p>
 
                             <ul>
-                                <li>Scripture study</li>
-                                <li>Group discussions</li>
-                                <li>Christian discipleship</li>
-                                <li>Personal spiritual growth</li>
+                                <li data-i18n="ministries.text_040">Scripture study</li>
+                                <li data-i18n="ministries.text_041">Group discussions</li>
+                                <li data-i18n="ministries.text_042">Christian discipleship</li>
+                                <li data-i18n="ministries.text_043">Personal spiritual growth</li>
                             </ul>
 
-                            <a href="resources.html" class="btn btn-primary">
+                            <a href="resources.html" class="btn btn-primary" data-i18n="beliefs.text_062">
                                 Explore Resources
                             </a>
 
@@ -403,21 +413,21 @@
 
                         <div class="ministry-content">
 
-                            <h3>Women's Ministry</h3>
+                            <h3 data-i18n="ministries.text_044">Women's Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_045">
                                 Encouraging women through faith,
                                 fellowship, prayer and mutual
                                 spiritual support.
                             </p>
 
                             <ul>
-                                <li>Fellowship opportunities</li>
-                                <li>Spiritual encouragement</li>
-                                <li>Prayer and service</li>
+                                <li data-i18n="ministries.text_046">Fellowship opportunities</li>
+                                <li data-i18n="ministries.text_037">Spiritual encouragement</li>
+                                <li data-i18n="ministries.text_047">Prayer and service</li>
                             </ul>
 
-                            <a href="contact.html?ministry=women#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=women#contact-form" class="btn btn-primary" data-i18n="ministries.text_019">
                                 Express Interest
                             </a>
 
@@ -431,22 +441,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Men's Ministry</h3>
+                            <h3 data-i18n="ministries.text_048">Men's Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_049">
                                 Encouraging men to grow in faith,
                                 biblical responsibility, fellowship
                                 and Christian leadership.
                             </p>
 
                             <ul>
-                                <li>Bible study</li>
-                                <li>Brotherhood and fellowship</li>
-                                <li>Spiritual accountability</li>
-                                <li>Community service</li>
+                                <li data-i18n="ministries.text_050">Bible study</li>
+                                <li data-i18n="ministries.text_051">Brotherhood and fellowship</li>
+                                <li data-i18n="ministries.text_052">Spiritual accountability</li>
+                                <li data-i18n="ministries.text_025">Community service</li>
                             </ul>
 
-                            <a href="contact.html?ministry=men#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=men#contact-form" class="btn btn-primary" data-i18n="ministries.text_019">
                                 Express Interest
                             </a>
 
@@ -460,22 +470,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Community Outreach Ministry</h3>
+                            <h3 data-i18n="ministries.text_053">Community Outreach Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_054">
                                 Sharing the love of Jesus Christ
                                 through compassion, generosity
                                 and service to others.
                             </p>
 
                             <ul>
-                                <li>Community engagement</li>
-                                <li>Volunteer opportunities</li>
-                                <li>Supporting individuals and families</li>
-                                <li>Evangelism</li>
+                                <li data-i18n="ministries.text_055">Community engagement</li>
+                                <li data-i18n="ministries.text_056">Volunteer opportunities</li>
+                                <li data-i18n="ministries.text_057">Supporting individuals and families</li>
+                                <li data-i18n="beliefs.text_056">Evangelism</li>
                             </ul>
 
-                            <a href="volunteer.html" class="btn btn-primary">
+                            <a href="volunteer.html" class="btn btn-primary" data-i18n="nav.get_involved">
                                 Get Involved
                             </a>
 
@@ -489,22 +499,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Media and Technology Ministry</h3>
+                            <h3 data-i18n="ministries.text_058">Media and Technology Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_059">
                                 Supporting church communications
                                 and sharing the Gospel through
                                 digital technology.
                             </p>
 
                             <ul>
-                                <li>Livestream production</li>
-                                <li>Audio and video support</li>
-                                <li>Photography</li>
-                                <li>Website and digital communications</li>
+                                <li data-i18n="ministries.text_060">Livestream production</li>
+                                <li data-i18n="ministries.text_061">Audio and video support</li>
+                                <li data-i18n="ministries.text_062">Photography</li>
+                                <li data-i18n="ministries.text_063">Website and digital communications</li>
                             </ul>
 
-                            <a href="contact.html?ministry=media#contact-form" class="btn btn-primary">
+                            <a href="contact.html?ministry=media#contact-form" class="btn btn-primary" data-i18n="ministries.text_019">
                                 Express Interest
                             </a>
 
@@ -518,22 +528,22 @@
 
                         <div class="ministry-content">
 
-                            <h3>Hospitality Ministry</h3>
+                            <h3 data-i18n="ministries.text_064">Hospitality Ministry</h3>
 
-                            <p>
+                            <p data-i18n="ministries.text_065">
                                 Creating a welcoming environment
                                 for church members, visitors
                                 and families.
                             </p>
 
                             <ul>
-                                <li>Welcoming visitors</li>
-                                <li>Ushering</li>
-                                <li>Church event assistance</li>
-                                <li>Fellowship support</li>
+                                <li data-i18n="ministries.text_066">Welcoming visitors</li>
+                                <li data-i18n="ministries.text_067">Ushering</li>
+                                <li data-i18n="ministries.text_068">Church event assistance</li>
+                                <li data-i18n="ministries.text_069">Fellowship support</li>
                             </ul>
 
-                            <a href="volunteer.html" class="btn btn-primary">
+                            <a href="volunteer.html" class="btn btn-primary" data-i18n="nav.volunteer">
                                 Volunteer
                             </a>
 
@@ -543,7 +553,7 @@
 
                 </div>
 
-                <p class="ministry-availability-notice">
+                <p class="ministry-availability-notice" data-i18n="ministries.text_070">
                     Ministry availability, activities and
                     meeting schedules may vary. Please contact
                     our church team for current information.
@@ -561,11 +571,11 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="ministries.text_071">
                         Worship and Fellowship
                     </p>
 
-                    <h2>Ministry Activities and Schedules</h2>
+                    <h2 data-i18n="ministries.text_072">Ministry Activities and Schedules</h2>
 
                 </div>
 
@@ -573,19 +583,19 @@
 
                     <article class="schedule-card">
 
-                        <h3>Sunday Worship</h3>
+                        <h3 data-i18n="ministries.text_073">Sunday Worship</h3>
 
-                        <p>Every Sunday</p>
+                        <p data-i18n="ministries.text_074">Every Sunday</p>
 
                         <p class="service-time">
-                            <time datetime="13:00">1:00 PM</time>
+                            <time datetime="13:00" data-i18n="ministries.text_075">1:00 PM</time>
                             –
-                            <time datetime="16:00">4:00 PM</time>
+                            <time datetime="16:00" data-i18n="ministries.text_076">4:00 PM</time>
                         </p>
 
-                        <p>Central Time</p>
+                        <p data-i18n="ministries.text_077">Central Time</p>
 
-                        <a href="plan-your-visit.html" class="btn btn-secondary">
+                        <a href="plan-your-visit.html" class="btn btn-secondary" data-i18n="nav.plan_visit">
                             Plan Your Visit
                         </a>
 
@@ -593,14 +603,14 @@
 
                     <article class="schedule-card">
 
-                        <h3>Bible Study</h3>
+                        <h3 data-i18n="ministries.text_078">Bible Study</h3>
 
-                        <p>
+                        <p data-i18n="ministries.text_079">
                             Contact our church team to confirm
                             the current Bible study schedule.
                         </p>
 
-                        <a href="contact.html" class="btn btn-secondary">
+                        <a href="contact.html" class="btn btn-secondary" data-i18n="ministries.text_080">
                             Request Schedule
                         </a>
 
@@ -608,14 +618,14 @@
 
                     <article class="schedule-card">
 
-                        <h3>Prayer Meetings</h3>
+                        <h3 data-i18n="ministries.text_081">Prayer Meetings</h3>
 
-                        <p>
+                        <p data-i18n="ministries.text_082">
                             Check church announcements for
                             confirmed prayer meeting dates.
                         </p>
 
-                        <a href="changes.html" class="btn btn-secondary">
+                        <a href="changes.html" class="btn btn-secondary" data-i18n="ministries.text_083">
                             View Announcements
                         </a>
 
@@ -623,14 +633,14 @@
 
                     <article class="schedule-card">
 
-                        <h3>Special Ministry Events</h3>
+                        <h3 data-i18n="ministries.text_084">Special Ministry Events</h3>
 
-                        <p>
+                        <p data-i18n="ministries.text_085">
                             Explore upcoming church gatherings,
                             conferences and ministry activities.
                         </p>
 
-                        <a href="upcoming_events_calendar.html" class="btn btn-secondary">
+                        <a href="upcoming_events_calendar.html" class="btn btn-secondary" data-i18n="ministries.text_086">
                             View Calendar
                         </a>
 
@@ -650,43 +660,43 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="ministries.text_087">
                         Take the Next Step
                     </p>
 
-                    <h2>How to Get Involved</h2>
+                    <h2 data-i18n="ministries.text_088">How to Get Involved</h2>
 
                 </div>
 
                 <ol class="participation-steps">
 
                     <li>
-                        <h3>Explore Ministries</h3>
-                        <p>
+                        <h3 data-i18n="leadership.text_070">Explore Ministries</h3>
+                        <p data-i18n="ministries.text_089">
                             Discover opportunities that align
                             with your interests and abilities.
                         </p>
                     </li>
 
                     <li>
-                        <h3>Connect With Our Team</h3>
-                        <p>
+                        <h3 data-i18n="ministries.text_090">Connect With Our Team</h3>
+                        <p data-i18n="ministries.text_091">
                             Contact church leadership to discuss
                             your interests and availability.
                         </p>
                     </li>
 
                     <li>
-                        <h3>Complete Any Required Preparation</h3>
-                        <p>
+                        <h3 data-i18n="ministries.text_092">Complete Any Required Preparation</h3>
+                        <p data-i18n="ministries.text_093">
                             Participate in applicable orientation,
                             training or safeguarding requirements.
                         </p>
                     </li>
 
                     <li>
-                        <h3>Begin Serving</h3>
-                        <p>
+                        <h3 data-i18n="ministries.text_094">Begin Serving</h3>
+                        <p data-i18n="ministries.text_095">
                             Work with ministry leadership to
                             find an appropriate opportunity
                             to serve.
@@ -697,11 +707,11 @@
 
                 <div class="section-actions">
 
-                    <a href="volunteer.html" class="btn btn-primary">
+                    <a href="volunteer.html" class="btn btn-primary" data-i18n="ministries.text_096">
                         Volunteer With Us
                     </a>
 
-                    <a href="leadership.html" class="btn btn-secondary">
+                    <a href="leadership.html" class="btn btn-secondary" data-i18n="beliefs.text_065">
                         Connect With Leadership
                     </a>
 
@@ -717,25 +727,25 @@
 
             <div class="container">
 
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="ministries.text_097">
                     Serving With Love
                 </p>
 
-                <h2>Use Your Gifts for God's Glory</h2>
+                <h2 data-i18n="ministries.text_098">Use Your Gifts for God's Glory</h2>
 
                 <blockquote>
 
-                    <p>
+                    <p data-i18n="ministries.text_099">
                         &ldquo;And whatsoever ye do,
                         do it heartily, as to the Lord,
                         and not unto men.&rdquo;
                     </p>
 
-                    <cite>Colossians 3:23 (KJV)</cite>
+                    <cite data-i18n="ministries.text_100">Colossians 3:23 (KJV)</cite>
 
                 </blockquote>
 
-                <p>
+                <p data-i18n="ministries.text_101">
                     Every act of faithful service matters.
                     We encourage believers to discover their
                     gifts and use them to bless others.
@@ -753,7 +763,7 @@
 
                 <div class="section-heading">
 
-                    <h2>Frequently Asked Questions</h2>
+                    <h2 data-i18n="leadership.text_072">Frequently Asked Questions</h2>
 
                 </div>
 
@@ -761,11 +771,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_102">
                             How do I join a ministry?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_103">
                             Contact our church team to express
                             your interest and learn about
                             current opportunities.
@@ -775,17 +785,17 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_104">
                             Do I need to be a church member?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_105">
                             Participation requirements may
                             depend on the ministry and its
                             responsibilities.
                         </p>
 
-                        <a href="membership.html">
+                        <a href="membership.html" data-i18n="beliefs.text_079">
                             Membership Information
                         </a>
 
@@ -793,11 +803,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_106">
                             Do I need previous experience?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_107">
                             Experience requirements vary.
                             Contact ministry leadership to
                             discuss training and preparation.
@@ -807,11 +817,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_108">
                             Can my children participate?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_109">
                             Parents and guardians should contact
                             our church team about available
                             children's and youth programs.
@@ -821,11 +831,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_110">
                             Can I participate in multiple ministries?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_111">
                             Speak with church leadership about
                             your interests, availability and
                             ministry responsibilities.
@@ -835,16 +845,16 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="ministries.text_112">
                             Where can I find ministry updates?
                         </summary>
 
-                        <p>
+                        <p data-i18n="ministries.text_113">
                             Visit our church announcements
                             and events calendar.
                         </p>
 
-                        <a href="upcoming_events_calendar.html">
+                        <a href="upcoming_events_calendar.html" data-i18n="home.view_calendar">
                             View Events Calendar
                         </a>
 
@@ -862,13 +872,13 @@
 
             <div class="container">
 
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="ministries.text_114">
                     There Is a Place for You
                 </p>
 
-                <h2>Grow, Connect and Serve With Us</h2>
+                <h2 data-i18n="ministries.text_115">Grow, Connect and Serve With Us</h2>
 
-                <p>
+                <p data-i18n="ministries.text_116">
                     Discover opportunities to make meaningful
                     connections, strengthen your faith and
                     serve others through Christian fellowship.
@@ -876,15 +886,15 @@
 
                 <div class="section-actions">
 
-                    <a href="volunteer.html" class="btn btn-primary">
+                    <a href="volunteer.html" class="btn btn-primary" data-i18n="nav.get_involved">
                         Get Involved
                     </a>
 
-                    <a href="membership.html" class="btn btn-secondary">
+                    <a href="membership.html" class="btn btn-secondary" data-i18n="beliefs.text_084">
                         Become a Member
                     </a>
 
-                    <a href="contact.html" class="btn btn-secondary">
+                    <a href="contact.html" class="btn btn-secondary" data-i18n="nav.contact">
                         Contact Us
                     </a>
 
@@ -906,16 +916,16 @@
                 Body of Christ Church
             </p>
 
-            <nav class="compact-footer-links" aria-label="Footer navigation">
-                <a href="contact.html">Contact</a>
-                <a href="plan-your-visit.html">Visit Us</a>
+            <nav class="compact-footer-links" aria-label="Footer navigation" data-i18n-aria-label="common.footer_navigation">
+                <a href="contact.html" data-i18n="footer.contact">Contact</a>
+                <a href="plan-your-visit.html" data-i18n="footer.visit">Visit Us</a>
                 <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089"
                    target="_blank" rel="noopener noreferrer">YouTube</a>
             </nav>
 
             <div class="compact-footer-legal">
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+                <a href="terms-of-use.html" data-i18n="footer.terms">Terms of Use</a>
             </div>
 
             <p class="compact-footer-copyright">

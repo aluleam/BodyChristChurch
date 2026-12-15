@@ -18,7 +18,7 @@
 
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="../css/components.css?v=fbcfc891cbdf">
+    <link rel="stylesheet" href="../css/components.css?v=251c28588012">
     <link rel="stylesheet" href="../css/responsive.css?v=06278118cf1c">
     <script src="../js/navigation.js?v=57a020819ad1" defer></script>
     <script src="../js/script.js?v=343c9bb73e09" defer></script>
@@ -42,13 +42,14 @@
 
     <!-- SEO METADATA END -->
 
+    <script src="../js/language.js?v=efb00db8608a" defer></script>
 </head>
 
 <body id="top" class="leadership-page">
 
     <!-- ACCESSIBILITY -->
 
-    <a href="#main-content" class="skip-link">
+    <a href="#main-content" class="skip-link" data-i18n="common.skip_content">
         Skip to main content
     </a>
 
@@ -63,7 +64,7 @@
 
             <a href="../index.html" class="church-brand">
 
-                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" class="church-logo"
+                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
                     width="80">
 
                 <span class="church-name">
@@ -72,21 +73,21 @@
 
             </a>
 
-            <nav class="main-navigation" aria-label="Main navigation">
+            <nav class="main-navigation" aria-label="Main navigation" data-i18n-aria-label="common.main_navigation">
     <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html"><span data-i18n="nav.home">Home</span></a></li>
         <li class="nav-dropdown">
             <button type="button"
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-1">
-                About Us
+                <span data-i18n="nav.about">About Us</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-1">
-                <li><a href="aboutus.html">Our Church</a></li>
-                <li><a href="beliefs.html">Our Beliefs</a></li>
-                <li><a href="leadership.html" aria-current="page">Leadership</a></li>
+                <li><a href="aboutus.html"><span data-i18n="nav.our_church">Our Church</span></a></li>
+                <li><a href="beliefs.html"><span data-i18n="nav.beliefs">Our Beliefs</span></a></li>
+                <li><a href="leadership.html" aria-current="page"><span data-i18n="nav.leadership">Leadership</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -94,13 +95,13 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-2">
-                Get Involved
+                <span data-i18n="nav.get_involved">Get Involved</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-2">
-                <li><a href="ministries.html">Ministries</a></li>
-                <li><a href="membership.html">Membership</a></li>
-                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="ministries.html"><span data-i18n="nav.ministries">Ministries</span></a></li>
+                <li><a href="membership.html"><span data-i18n="nav.membership">Membership</span></a></li>
+                <li><a href="volunteer.html"><span data-i18n="nav.volunteer">Volunteer</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -108,16 +109,16 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-3">
-                Events & Media
+                <span data-i18n="nav.events_media">Events & Media</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-3">
-                <li><a href="upcoming_events_calendar.html">Events Calendar</a></li>
-                <li><a href="changes.html">Announcements</a></li>
-                <li><a href="livestream.html">Watch Live</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="resources.html">Resources</a></li>
+                <li><a href="upcoming_events_calendar.html"><span data-i18n="nav.calendar">Events Calendar</span></a></li>
+                <li><a href="changes.html"><span data-i18n="nav.announcements">Announcements</span></a></li>
+                <li><a href="livestream.html"><span data-i18n="nav.watch_live">Watch Live</span></a></li>
+                <li><a href="gallery.html"><span data-i18n="nav.gallery">Gallery</span></a></li>
+                <li><a href="blog.html"><span data-i18n="nav.blog">Blog</span></a></li>
+                <li><a href="resources.html"><span data-i18n="nav.resources">Resources</span></a></li>
             </ul>
         </li>
         <li class="nav-dropdown">
@@ -125,19 +126,28 @@
                     class="nav-dropdown-toggle"
                     aria-expanded="false"
                     aria-controls="nav-submenu-4">
-                Contact & Visit
+                <span data-i18n="nav.contact_visit">Contact & Visit</span>
                 <span class="nav-chevron" aria-hidden="true">▾</span>
             </button>
             <ul class="nav-submenu" id="nav-submenu-4">
-                <li><a href="contact.html">Contact Us</a></li>
-                <li><a href="plan-your-visit.html">Plan Your Visit</a></li>
+                <li><a href="contact.html"><span data-i18n="nav.contact">Contact Us</span></a></li>
+                <li><a href="plan-your-visit.html"><span data-i18n="nav.plan_visit">Plan Your Visit</span></a></li>
             </ul>
         </li>
-    </ul>
+    <li>
+<select id="language-selector"
+        class="language-selector"
+        aria-label="Website language" data-i18n-aria-label="common.website_language">
+    <option value="en" lang="en">English</option>
+    <option value="fr" lang="fr">Français</option>
+    <option value="sw" lang="sw">Kiswahili</option>
+</select>
+</li>
+</ul>
 </nav>
 
             <a href="donation.html" class="btn btn-give">
-                Give
+                <span data-i18n="nav.give">Give</span>
             </a>
 
         </div>
@@ -160,13 +170,13 @@
 
             <div class="container page-hero-content">
 
-                <p class="page-subtitle">
+                <p class="page-subtitle" data-i18n="leadership.text_002">
                     Faithful Service and Spiritual Guidance
                 </p>
 
-                <h1>Our Church Leadership</h1>
+                <h1 data-i18n="leadership.text_003">Our Church Leadership</h1>
 
-                <p class="page-description">
+                <p class="page-description" data-i18n="leadership.text_004">
                     Serving God, guiding believers and
                     strengthening our church community
                     through faith, humility and love.
@@ -174,29 +184,29 @@
 
                 <div class="section-actions">
 
-                    <a href="#leadership-team" class="btn btn-primary">
+                    <a href="#leadership-team" class="btn btn-primary" data-i18n="leadership.text_005">
                         Meet Our Leadership
                     </a>
 
-                    <a href="contact.html" class="btn btn-secondary">
+                    <a href="contact.html" class="btn btn-secondary" data-i18n="leadership.text_006">
                         Connect With Us
                     </a>
 
                 </div>
 
-                <nav class="breadcrumb" aria-label="Breadcrumb">
+                <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="about.breadcrumb">
 
                     <ol>
 
                         <li>
-                            <a href="../index.html">Home</a>
+                            <a href="../index.html" data-i18n="nav.home">Home</a>
                         </li>
 
                         <li>
-                            <a href="aboutus.html">About Us</a>
+                            <a href="aboutus.html" data-i18n="nav.about">About Us</a>
                         </li>
 
-                        <li aria-current="page">
+                        <li aria-current="page" data-i18n="beliefs.text_067">
                             Church Leadership
                         </li>
 
@@ -219,20 +229,20 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_007">
                         Called to Serve
                     </p>
 
-                    <h2>Leading With Faith and Humility</h2>
+                    <h2 data-i18n="leadership.text_008">Leading With Faith and Humility</h2>
 
-                    <p>
+                    <p data-i18n="leadership.text_009">
                         Christian leadership is a calling
                         to serve others, demonstrate the
                         love of Jesus Christ and encourage
                         spiritual growth.
                     </p>
 
-                    <p>
+                    <p data-i18n="leadership.text_010">
                         At Body of Christ Church, we recognize
                         the importance of biblical teaching,
                         prayer, fellowship and responsible
@@ -243,13 +253,13 @@
 
                 <blockquote>
 
-                    <p>
+                    <p data-i18n="leadership.text_011">
                         &ldquo;And whosoever of you will be
                         the chiefest, shall be servant
                         of all.&rdquo;
                     </p>
 
-                    <cite>Mark 10:44 (KJV)</cite>
+                    <cite data-i18n="leadership.text_012">Mark 10:44 (KJV)</cite>
 
                 </blockquote>
 
@@ -268,13 +278,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_013">
                         Serving the Body of Christ
                     </p>
 
-                    <h2>Meet Our Leadership Team</h2>
+                    <h2 data-i18n="leadership.text_014">Meet Our Leadership Team</h2>
 
-                    <p>
+                    <p data-i18n="leadership.text_015">
                         Learn about the individuals who
                         provide spiritual guidance and
                         serve our church community.
@@ -300,15 +310,15 @@
 
                     <div class="leadership-empty-state">
 
-                        <h3>Leadership Information</h3>
+                        <h3 data-i18n="leadership.text_016">Leadership Information</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_017">
                             Please contact our church team
                             for information about our pastors
                             and ministry leadership.
                         </p>
 
-                        <a href="contact.html" class="btn btn-secondary">
+                        <a href="contact.html" class="btn btn-secondary" data-i18n="leadership.text_018">
                             Contact Our Church
                         </a>
 
@@ -398,13 +408,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_019">
                         Biblical Foundations
                     </p>
 
-                    <h2>Principles of Christian Leadership</h2>
+                    <h2 data-i18n="leadership.text_020">Principles of Christian Leadership</h2>
 
-                    <p>
+                    <p data-i18n="leadership.text_021">
                         Christian leadership is rooted
                         in Scripture and demonstrated
                         through faithful service.
@@ -416,9 +426,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Biblical Teaching</h3>
+                        <h3 data-i18n="leadership.text_022">Biblical Teaching</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_023">
                             Encouraging believers to grow
                             in their understanding of Scripture
                             and apply God's Word in daily life.
@@ -428,9 +438,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Servant Leadership</h3>
+                        <h3 data-i18n="leadership.text_024">Servant Leadership</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_025">
                             Following the example of Jesus
                             Christ by serving others with
                             humility, compassion and love.
@@ -440,9 +450,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Prayer and Spiritual Guidance</h3>
+                        <h3 data-i18n="leadership.text_026">Prayer and Spiritual Guidance</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_027">
                             Encouraging prayer, spiritual
                             development and dependence
                             on God's wisdom.
@@ -452,9 +462,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Integrity and Accountability</h3>
+                        <h3 data-i18n="leadership.text_028">Integrity and Accountability</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_029">
                             Recognizing the importance of
                             honesty, responsibility and
                             accountability in leadership.
@@ -464,9 +474,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Unity and Fellowship</h3>
+                        <h3 data-i18n="leadership.text_030">Unity and Fellowship</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_031">
                             Encouraging believers to work
                             together in peace, mutual respect
                             and Christian fellowship.
@@ -476,9 +486,9 @@
 
                     <article class="leadership-value-card">
 
-                        <h3>Compassion and Care</h3>
+                        <h3 data-i18n="leadership.text_032">Compassion and Care</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_033">
                             Demonstrating kindness and
                             supporting individuals and
                             families through life's challenges.
@@ -503,13 +513,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_034">
                         Working Together in Faith
                     </p>
 
-                    <h2>Areas of Leadership and Service</h2>
+                    <h2 data-i18n="leadership.text_035">Areas of Leadership and Service</h2>
 
-                    <p>
+                    <p data-i18n="leadership.text_036">
                         Church leadership can involve
                         different areas of responsibility,
                         spiritual care and ministry service.
@@ -521,9 +531,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Pastoral Leadership</h3>
+                        <h3 data-i18n="leadership.text_037">Pastoral Leadership</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_038">
                             Providing biblical teaching,
                             spiritual encouragement and
                             pastoral guidance to believers.
@@ -533,9 +543,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Ministry Leadership</h3>
+                        <h3 data-i18n="leadership.text_039">Ministry Leadership</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_040">
                             Helping coordinate ministry
                             activities and encouraging
                             participation in church life.
@@ -545,9 +555,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Worship Leadership</h3>
+                        <h3 data-i18n="leadership.text_041">Worship Leadership</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_042">
                             Encouraging congregational
                             worship through music, prayer
                             and praise.
@@ -557,9 +567,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Church Administration</h3>
+                        <h3 data-i18n="leadership.text_043">Church Administration</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_044">
                             Supporting the organization
                             and coordination of church
                             activities and communications.
@@ -569,9 +579,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Youth and Family Support</h3>
+                        <h3 data-i18n="leadership.text_045">Youth and Family Support</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_046">
                             Encouraging spiritual growth
                             among children, young people
                             and families.
@@ -581,9 +591,9 @@
 
                     <article class="leadership-role-card">
 
-                        <h3>Community Service</h3>
+                        <h3 data-i18n="leadership.text_047">Community Service</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_048">
                             Encouraging believers to share
                             God's love through compassion
                             and service to others.
@@ -593,7 +603,7 @@
 
                 </div>
 
-                <p class="leadership-notice">
+                <p class="leadership-notice" data-i18n="leadership.text_049">
                     Contact our church team for information
                     about current leadership positions
                     and ministry responsibilities.
@@ -614,13 +624,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_050">
                         We Are Here to Help
                     </p>
 
-                    <h2>Pastoral Guidance and Support</h2>
+                    <h2 data-i18n="leadership.text_051">Pastoral Guidance and Support</h2>
 
-                    <p>
+                    <p data-i18n="leadership.text_052">
                         Whether you are seeking spiritual
                         encouragement, prayer or guidance,
                         we invite you to connect with
@@ -633,15 +643,15 @@
 
                     <article class="pastoral-support-card">
 
-                        <h3>Speak With a Pastor</h3>
+                        <h3 data-i18n="leadership.text_053">Speak With a Pastor</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_054">
                             Request an appointment to
                             discuss spiritual questions
                             or personal concerns.
                         </p>
 
-                        <a href="contact.html#contact-form" class="btn btn-primary">
+                        <a href="contact.html#contact-form" class="btn btn-primary" data-i18n="leadership.text_055">
                             Request an Appointment
                         </a>
 
@@ -649,15 +659,15 @@
 
                     <article class="pastoral-support-card">
 
-                        <h3>Prayer Requests</h3>
+                        <h3 data-i18n="leadership.text_056">Prayer Requests</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_057">
                             Connect with our church team
                             to request prayer and
                             spiritual encouragement.
                         </p>
 
-                        <a href="contact.html#prayer-request" class="btn btn-primary">
+                        <a href="contact.html#prayer-request" class="btn btn-primary" data-i18n="leadership.text_058">
                             Request Prayer
                         </a>
 
@@ -665,15 +675,15 @@
 
                     <article class="pastoral-support-card">
 
-                        <h3>Membership Guidance</h3>
+                        <h3 data-i18n="leadership.text_059">Membership Guidance</h3>
 
-                        <p>
+                        <p data-i18n="leadership.text_060">
                             Learn about becoming a member
                             and participating in the life
                             of our church.
                         </p>
 
-                        <a href="membership.html" class="btn btn-primary">
+                        <a href="membership.html" class="btn btn-primary" data-i18n="leadership.text_061">
                             Learn About Membership
                         </a>
 
@@ -681,7 +691,7 @@
 
                 </div>
 
-                <p class="pastoral-support-notice">
+                <p class="pastoral-support-notice" data-i18n="leadership.text_062">
                     Appointment requests are subject to
                     confirmation. Please avoid sharing
                     sensitive personal information through
@@ -701,19 +711,19 @@
 
             <div class="container">
 
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="leadership.text_063">
                     Discover Your Calling
                 </p>
 
-                <h2>Interested in Serving?</h2>
+                <h2 data-i18n="leadership.text_064">Interested in Serving?</h2>
 
-                <p>
+                <p data-i18n="leadership.text_065">
                     Every believer has opportunities
                     to use their gifts, talents and
                     abilities to serve God and others.
                 </p>
 
-                <p>
+                <p data-i18n="leadership.text_066">
                     If you are interested in ministry,
                     volunteering or developing your
                     leadership abilities, contact our
@@ -722,7 +732,7 @@
 
                 <blockquote>
 
-                    <p>
+                    <p data-i18n="leadership.text_067">
                         &ldquo;As every man hath received
                         the gift, even so minister the
                         same one to another, as good
@@ -730,17 +740,17 @@
                         of God.&rdquo;
                     </p>
 
-                    <cite>1 Peter 4:10 (KJV)</cite>
+                    <cite data-i18n="leadership.text_068">1 Peter 4:10 (KJV)</cite>
 
                 </blockquote>
 
                 <div class="section-actions">
 
-                    <a href="volunteer.html" class="btn btn-primary">
+                    <a href="volunteer.html" class="btn btn-primary" data-i18n="leadership.text_069">
                         Volunteer Opportunities
                     </a>
 
-                    <a href="ministries.html" class="btn btn-secondary">
+                    <a href="ministries.html" class="btn btn-secondary" data-i18n="leadership.text_070">
                         Explore Ministries
                     </a>
 
@@ -761,11 +771,11 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="leadership.text_071">
                         Helpful Information
                     </p>
 
-                    <h2>Frequently Asked Questions</h2>
+                    <h2 data-i18n="leadership.text_072">Frequently Asked Questions</h2>
 
                 </div>
 
@@ -773,17 +783,17 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_073">
                             How can I contact church leadership?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_074">
                             Visit our contact page or email
                             our church team to request
                             assistance.
                         </p>
 
-                        <a href="contact.html">
+                        <a href="contact.html" data-i18n="leadership.text_018">
                             Contact Our Church
                         </a>
 
@@ -791,11 +801,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_075">
                             Can I schedule a meeting with a pastor?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_076">
                             You may submit a pastoral appointment
                             request through our contact form.
                             Our church team can provide additional
@@ -806,12 +816,12 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_077">
                             Do I need to be a church member
                             to speak with a pastor?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_078">
                             Visitors are welcome to contact
                             our church team to inquire about
                             pastoral guidance.
@@ -821,17 +831,17 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_079">
                             How can I become involved in ministry?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_080">
                             Contact our church team to discuss
                             your interests and learn about
                             available opportunities to serve.
                         </p>
 
-                        <a href="volunteer.html">
+                        <a href="volunteer.html" data-i18n="leadership.text_069">
                             Volunteer Opportunities
                         </a>
 
@@ -839,17 +849,17 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_081">
                             How can I learn about the church's beliefs?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_082">
                             Visit our beliefs page or speak
                             with our church leadership
                             for additional information.
                         </p>
 
-                        <a href="beliefs.html">
+                        <a href="beliefs.html" data-i18n="nav.beliefs">
                             Our Beliefs
                         </a>
 
@@ -857,17 +867,17 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="leadership.text_083">
                             When can I visit the church?
                         </summary>
 
-                        <p>
+                        <p data-i18n="leadership.text_084">
                             Our regular Sunday worship service
                             takes place from 1:00 PM to 4:00 PM
                             Central Time.
                         </p>
 
-                        <a href="changes.html">
+                        <a href="changes.html" data-i18n="leadership.text_085">
                             Check Service Updates
                         </a>
 
@@ -888,13 +898,13 @@
 
             <div class="container">
 
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="leadership.text_086">
                     Growing Together in Christ
                 </p>
 
-                <h2>Connect With Our Church Family</h2>
+                <h2 data-i18n="leadership.text_087">Connect With Our Church Family</h2>
 
-                <p>
+                <p data-i18n="leadership.text_088">
                     We look forward to welcoming you
                     and helping you learn more about
                     Body of Christ Church.
@@ -902,11 +912,11 @@
 
                 <div class="section-actions">
 
-                    <a href="plan-your-visit.html" class="btn btn-primary">
+                    <a href="plan-your-visit.html" class="btn btn-primary" data-i18n="nav.plan_visit">
                         Plan Your Visit
                     </a>
 
-                    <a href="contact.html" class="btn btn-secondary">
+                    <a href="contact.html" class="btn btn-secondary" data-i18n="nav.contact">
                         Contact Us
                     </a>
 
@@ -931,16 +941,16 @@
                 Body of Christ Church
             </p>
 
-            <nav class="compact-footer-links" aria-label="Footer navigation">
-                <a href="contact.html">Contact</a>
-                <a href="plan-your-visit.html">Visit Us</a>
+            <nav class="compact-footer-links" aria-label="Footer navigation" data-i18n-aria-label="common.footer_navigation">
+                <a href="contact.html" data-i18n="footer.contact">Contact</a>
+                <a href="plan-your-visit.html" data-i18n="footer.visit">Visit Us</a>
                 <a href="https://www.youtube.com/@bodyofchristchurchkanisala8089"
                    target="_blank" rel="noopener noreferrer">YouTube</a>
             </nav>
 
             <div class="compact-footer-legal">
-                <a href="privacy-policy.html">Privacy Policy</a>
-                <a href="terms-of-use.html">Terms of Use</a>
+                <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+                <a href="terms-of-use.html" data-i18n="footer.terms">Terms of Use</a>
             </div>
 
             <p class="compact-footer-copyright">

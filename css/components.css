@@ -4401,3 +4401,28 @@ form button[type="submit"]:disabled {
     margin-top: 16px;
 }
 
+
+/* Website language selector */
+
+.language-selector {
+    background-color: #282828;
+    color: #E8C78F;
+    border: 1px solid #C08F4A;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    max-width: 100%;
+}
+
+.language-selector:focus-visible {
+    outline: 2px solid #E8C78F;
+    outline-offset: 3px;
+}
+
+.language-selector option {
+    background-color: #282828;
+    color: #FFFFFF;
+}
+

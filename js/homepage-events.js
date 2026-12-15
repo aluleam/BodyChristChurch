@@ -56,13 +56,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     /* Format event date */
 
-    function formatDate(value) {
+    function formatDate(value, locale) {
 
         const eventDate = new Date(
             `${value}T12:00:00Z`
         );
 
-        return new Intl.DateTimeFormat("en-US", {
+        return new Intl.DateTimeFormat(locale, {
             weekday: "long",
             month: "long",
             day: "numeric",
@@ -74,19 +74,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     /* Format event time */
 
-    function formatTime(value) {
+    function formatTime(value, locale) {
 
-        const [hours, minutes] = value
-            .split(":")
-            .map(Number);
-
-        const period = hours >= 12 ? "PM" : "AM";
-
-        const displayHour = hours % 12 || 12;
-
-        return (
-            `${displayHour}:` +
-            `${String(minutes).padStart(2, "0")} ${period}`
+        return new Intl.DateTimeFormat(locale, {
+            hour: "numeric",
+            minute: "2-digit",
+            timeZone: "UTC"
+        }).format(
+            new Date(`2000-01-01T${value}:00Z`)
         );
     }
 
@@ -150,21 +145,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const event = events[0];
 
-            title.textContent = event.title;
+            const language = document.documentElement.lang || "en";
 
-            date.textContent = formatDate(event.date);
+            const locales = {
+                en: "en-US",
+                fr: "fr-FR",
+                sw: "sw-KE"
+            };
+
+            const locale = locales[language] || "en-US";
+
+            const translated = event.translations?.[language] || {};
+
+            title.textContent = translated.title || event.title;
+
+            date.textContent = formatDate(event.date, locale);
 
             time.textContent = (
-                `${formatTime(event.startTime)} – ` +
-                `${formatTime(event.endTime)}` +
+                `${formatTime(event.startTime, locale)} – ` +
+                `${formatTime(event.endTime, locale)}` +
                 (
                     timezone === "America/Chicago"
-                        ? " Central Time"
+                        ? ({
+                            en: " Central Time",
+                            fr: ", heure du Centre des États-Unis",
+                            sw: ", saa za eneo la Kati la Marekani"
+                        }[language] || " Central Time")
                         : ` (${timezone})`
                 )
             );
 
-            description.textContent = event.description || "";
+            description.textContent =
+                translated.description || event.description || "";
 
             section.hidden = false;
         }
@@ -173,6 +185,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Recheck expiration every minute.
         setInterval(renderFeaturedEvent, 60000);
+
+        document.addEventListener(
+            "church-language-changed",
+            renderFeaturedEvent
+        );
 
     } catch (error) {
 
