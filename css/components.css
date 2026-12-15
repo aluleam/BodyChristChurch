@@ -4333,3 +4333,42 @@ form button[type="submit"]:disabled {
     margin-top: 16px;
 }
 
+
+/* Homepage featured event layout correction */
+
+#events.featured-event-section .featured-event-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 850px;
+    margin-inline: auto;
+    padding: clamp(20px, 4vw, 32px);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#events.featured-event-section .featured-event-card > * {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+#events.featured-event-section .featured-event-description {
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+#events.featured-event-section .section-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+#events.featured-event-section .section-actions .btn {
+    width: auto;
+    max-width: 100%;
+}
+
