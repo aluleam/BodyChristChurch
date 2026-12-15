@@ -271,7 +271,7 @@
 .page-hero {
     position: relative;
 
-    padding-block: clamp(64px, 10vw, 120px);
+    padding-block: clamp(28px, 5vw, 56px);
 
     background:
         linear-gradient(135deg,
@@ -865,7 +865,7 @@ input[type="radio"] {
 }
 
 .faq-item {
-    margin-bottom: var(--space-md);
+    margin-bottom: 10px;
 
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
@@ -877,7 +877,7 @@ input[type="radio"] {
 .faq-item summary {
     position: relative;
 
-    padding: var(--space-lg);
+    padding: 14px;
     padding-right: 55px;
 
     font-weight: 600;
@@ -2518,12 +2518,12 @@ img.about-image {
 }
 
 .sidebar-card {
-    margin-bottom: 24px;
-    padding: 24px;
+    margin-bottom: 16px;
+    padding: 16px;
 }
 
 .sidebar-card h3 {
-    padding-bottom: 12px;
+    padding-bottom: 8px;
     border-bottom: 2px solid var(--primary-color);
     font-size: 1.125rem;
 }
@@ -2793,7 +2793,7 @@ img.featured-image {
 .no-results {
     grid-column: 1 / -1;
 
-    padding: 32px;
+    padding: 20px;
 
     background-color: var(--surface-color);
     border: 1px dashed var(--border-color);
@@ -2960,7 +2960,7 @@ img.featured-image {
     align-items: center;
     justify-content: center;
 
-    min-height: clamp(480px, 80vh, 850px);
+    min-height: clamp(360px, 60vh, 550px);
     width: 100%;
 
     overflow: hidden;
@@ -3041,7 +3041,7 @@ img.featured-image {
 
     max-width: 1000px;
     margin-inline: auto;
-    padding: 40px 24px;
+    padding: 24px 20px;
 
     text-align: center;
 }
@@ -3049,7 +3049,7 @@ img.featured-image {
 .hero-slideshow h1 {
     color: white;
 
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2rem, 5vw, 3.5rem);
     line-height: 1.15;
 
     text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
@@ -3100,11 +3100,11 @@ img.featured-image {
 @media (max-width: 768px) {
 
     .hero-slideshow {
-        min-height: 580px;
+        min-height: 360px;
     }
 
     .hero-slideshow h1 {
-        font-size: 2.5rem;
+        font-size: clamp(1.875rem, 6vw, 2.25rem);
     }
 
     .hero-slideshow .hero-description {
@@ -3112,7 +3112,7 @@ img.featured-image {
     }
 
     .hero-slideshow .hero-content {
-        padding: 24px 20px 70px;
+        padding: 16px 16px 64px;
     }
 
     .slideshow-controls {
@@ -3940,7 +3940,7 @@ form button[type="submit"]:disabled {
 }
 
 .blog-page .no-results {
-    padding: 40px 24px;
+    padding: 24px 16px;
 
     background-color: var(--surface-color);
 

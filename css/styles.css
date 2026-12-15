@@ -88,9 +88,9 @@
     /* LAYOUT */
 
     --container-width: 1280px;
-    --container-padding: 24px;
-    --header-height: 90px;
-    --section-spacing: clamp(48px, 7vw, 80px);
+    --container-padding: clamp(16px, 3vw, 24px);
+    --header-height: 76px;
+    --section-spacing: clamp(24px, 4vw, 48px);
 
     /* TRANSITIONS */
 
@@ -360,7 +360,7 @@ main>section {
 .section-heading {
     max-width: 850px;
 
-    margin: 0 auto var(--space-2xl);
+    margin: 0 auto 20px;
 
     text-align: center;
 }
@@ -397,8 +397,8 @@ main>section {
     flex-wrap: wrap;
     align-items: center;
 
-    gap: var(--space-md);
-    margin-top: var(--space-xl);
+    gap: 12px;
+    margin-top: 16px;
 }
 
 .section-actions.centered {
@@ -452,14 +452,14 @@ main>section {
 
 .grid {
     display: grid;
-    gap: var(--space-xl);
+    gap: 20px;
 }
 
 .grid-2,
 .grid-3,
 .grid-4 {
     display: grid;
-    gap: var(--space-xl);
+    gap: 20px;
 }
 
 .grid-2 {
@@ -480,7 +480,7 @@ main>section {
     grid-template-columns:
         repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 
-    gap: var(--space-xl);
+    gap: 20px;
 }
 
 
@@ -655,9 +655,9 @@ main>section {
 blockquote {
     max-width: 900px;
 
-    margin: var(--space-xl) auto;
+    margin: 20px auto;
 
-    padding: var(--space-xl);
+    padding: 20px;
 
     background-color: var(--surface-color);
 
