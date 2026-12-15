@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Shared Navigation
@@ -11,10 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!header || !navigation) return;
 
-
-    /* =====================================
-       1. MOBILE MENU BUTTON
-       ===================================== */
+    const dropdowns = navigation.querySelectorAll(".nav-dropdown");
 
     let menuToggle = header.querySelector(
         ".menu-toggle, .mobile-menu-toggle, .nav-toggle"
@@ -23,33 +19,63 @@ document.addEventListener("DOMContentLoaded", () => {
     navigation.id = navigation.id || "main-navigation";
 
     if (!menuToggle) {
-
         menuToggle = document.createElement("button");
-
         menuToggle.type = "button";
         menuToggle.className = "menu-toggle";
 
         navigation.before(menuToggle);
     }
 
-    menuToggle.setAttribute(
-        "aria-controls",
-        navigation.id
-    );
+    menuToggle.setAttribute("aria-controls", navigation.id);
 
 
-    /* =====================================
-       2. OPEN AND CLOSE MENU
-       ===================================== */
+    /* Dropdown controls */
+
+    function setDropdown(dropdown, open) {
+
+        dropdown.classList.toggle("is-open", open);
+
+        const button = dropdown.querySelector(".nav-dropdown-toggle");
+
+        button.setAttribute("aria-expanded", String(open));
+    }
+
+    function closeDropdowns(except = null) {
+
+        dropdowns.forEach(dropdown => {
+
+            if (dropdown !== except) {
+                setDropdown(dropdown, false);
+            }
+
+        });
+    }
+
+    dropdowns.forEach(dropdown => {
+
+        const button = dropdown.querySelector(".nav-dropdown-toggle");
+
+        setDropdown(dropdown, false);
+
+        button.addEventListener("click", () => {
+
+            const open = dropdown.classList.contains("is-open");
+
+            closeDropdowns(dropdown);
+            setDropdown(dropdown, !open);
+
+        });
+
+    });
+
+
+    /* Mobile menu */
 
     function setMenu(open) {
 
         navigation.classList.toggle("is-open", open);
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(open)
-        );
+        menuToggle.setAttribute("aria-expanded", String(open));
 
         menuToggle.setAttribute(
             "aria-label",
@@ -57,100 +83,102 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         menuToggle.textContent = open ? "✕" : "☰";
+
+        if (!open) {
+            closeDropdowns();
+        }
     }
 
     setMenu(false);
 
     menuToggle.addEventListener("click", () => {
 
-        const isOpen = navigation.classList.contains(
-            "is-open"
-        );
+        setMenu(!navigation.classList.contains("is-open"));
 
-        setMenu(!isOpen);
     });
 
 
-    /* =====================================
-       3. CLOSE WHEN SELECTING A LINK
-       ===================================== */
+    /* Close after selecting a link */
 
     const links = navigation.querySelectorAll("a");
 
     links.forEach(link => {
 
         link.addEventListener("click", () => {
-
             setMenu(false);
-
         });
+
     });
 
 
-    /* =====================================
-       4. CLOSE WHEN CLICKING OUTSIDE
-       ===================================== */
+    /* Outside click */
 
     document.addEventListener("click", event => {
 
         if (!header.contains(event.target)) {
             setMenu(false);
+        } else if (!event.target.closest(".nav-dropdown")) {
+            closeDropdowns();
         }
 
     });
 
 
-    /* =====================================
-       5. ESCAPE KEY SUPPORT
-       ===================================== */
+    /* Keyboard accessibility */
 
     document.addEventListener("keydown", event => {
 
-        if (
-            event.key === "Escape" &&
-            navigation.classList.contains("is-open")
-        ) {
+        if (event.key !== "Escape") return;
+
+        const openDropdown = navigation.querySelector(
+            ".nav-dropdown.is-open"
+        );
+
+        if (openDropdown) {
+
+            setDropdown(openDropdown, false);
+
+            openDropdown.querySelector(
+                ".nav-dropdown-toggle"
+            ).focus();
+
+        } else if (navigation.classList.contains("is-open")) {
 
             setMenu(false);
-
             menuToggle.focus();
+
         }
 
     });
 
 
-    /* =====================================
-       6. HIGHLIGHT CURRENT PAGE
-       ===================================== */
+    /* Highlight current page */
 
     function normalizePath(path) {
-
         return path.replace(/\/index\.html$/, "/");
-
     }
 
-    const currentPath = normalizePath(
-        window.location.pathname
-    );
+    const currentPath = normalizePath(window.location.pathname);
 
     links.forEach(link => {
 
-        const destination = new URL(
-            link.href,
-            window.location.href
-        );
+        const destination = new URL(link.href, window.location.href);
 
-        const destinationPath = normalizePath(
-            destination.pathname
-        );
-
-        if (
+        const isCurrent = (
             destination.origin === window.location.origin &&
-            destinationPath === currentPath &&
+            normalizePath(destination.pathname) === currentPath &&
             !destination.hash
-        ) {
+        );
+
+        if (isCurrent) {
 
             link.setAttribute("aria-current", "page");
+
+            const dropdown = link.closest(".nav-dropdown");
+
+            if (dropdown) {
+                dropdown.classList.add("has-current-page");
+            }
 
         } else {
 
@@ -160,22 +188,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+
+    /* Reset when switching screen sizes */
+
+    let previousMobile = (
+        window.getComputedStyle(menuToggle).display !== "none"
+    );
+
     window.addEventListener("resize", () => {
 
-        const toggleStyle = window.getComputedStyle(
-            menuToggle
+        const mobile = (
+            window.getComputedStyle(menuToggle).display !== "none"
         );
 
-        if (toggleStyle.display === "none") {
+        if (mobile !== previousMobile) {
 
             setMenu(false);
+            previousMobile = mobile;
 
         }
 
     });
 
-    document.documentElement.classList.add(
-        "navigation-ready"
-    );
+    document.documentElement.classList.add("navigation-ready");
 
 });

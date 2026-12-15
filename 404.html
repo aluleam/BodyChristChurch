@@ -46,19 +46,68 @@
             </a>
 
             <nav class="main-navigation" aria-label="Main navigation">
-
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="pages/aboutus.html">About Us</a></li>
-                    <li><a href="pages/ministries.html">Ministries</a></li>
-                    <li><a href="pages/upcoming_events_calendar.html">Events</a></li>
-                    <li><a href="pages/livestream.html">Watch Live</a></li>
-                    <li><a href="pages/gallery.html">Gallery</a></li>
-                    <li><a href="pages/resources.html">Resources</a></li>
-                    <li><a href="pages/contact.html">Contact</a></li>
-                </ul>
-
-            </nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="nav-dropdown">
+            <button type="button"
+                    class="nav-dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-submenu-1">
+                About Us
+                <span class="nav-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-submenu" id="nav-submenu-1">
+                <li><a href="pages/aboutus.html">Our Church</a></li>
+                <li><a href="pages/beliefs.html">Our Beliefs</a></li>
+                <li><a href="pages/leadership.html">Leadership</a></li>
+            </ul>
+        </li>
+        <li class="nav-dropdown">
+            <button type="button"
+                    class="nav-dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-submenu-2">
+                Get Involved
+                <span class="nav-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-submenu" id="nav-submenu-2">
+                <li><a href="pages/ministries.html">Ministries</a></li>
+                <li><a href="pages/membership.html">Membership</a></li>
+                <li><a href="pages/volunteer.html">Volunteer</a></li>
+            </ul>
+        </li>
+        <li class="nav-dropdown">
+            <button type="button"
+                    class="nav-dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-submenu-3">
+                Events & Media
+                <span class="nav-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-submenu" id="nav-submenu-3">
+                <li><a href="pages/upcoming_events_calendar.html">Events Calendar</a></li>
+                <li><a href="pages/changes.html">Announcements</a></li>
+                <li><a href="pages/livestream.html">Watch Live</a></li>
+                <li><a href="pages/gallery.html">Gallery</a></li>
+                <li><a href="pages/blog.html">Blog</a></li>
+                <li><a href="pages/resources.html">Resources</a></li>
+            </ul>
+        </li>
+        <li class="nav-dropdown">
+            <button type="button"
+                    class="nav-dropdown-toggle"
+                    aria-expanded="false"
+                    aria-controls="nav-submenu-4">
+                Contact & Visit
+                <span class="nav-chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="nav-submenu" id="nav-submenu-4">
+                <li><a href="pages/contact.html">Contact Us</a></li>
+                <li><a href="pages/plan-your-visit.html">Plan Your Visit</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
 
             <a href="pages/donation.html" class="btn btn-give">
                 Give

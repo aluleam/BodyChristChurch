@@ -1154,3 +1154,68 @@
     }
 
 }
+/* =========================================
+   MOBILE GROUPED NAVIGATION
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+    .main-navigation.is-open {
+        max-height: 75vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .main-navigation .nav-dropdown {
+        width: 100%;
+    }
+
+    .main-navigation .nav-dropdown-toggle {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 16px;
+        text-align: left;
+    }
+
+    .main-navigation .nav-submenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        padding: 4px 8px 4px 20px;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .main-navigation .nav-submenu a {
+        padding: 12px 16px;
+    }
+
+}
+
+/* Navigation dropdown visibility fix */
+
+.main-navigation .nav-dropdown {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+.main-navigation .nav-dropdown-toggle {
+    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
+    color: #E8C78F;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+    .main-navigation .nav-dropdown-toggle {
+        display: flex;
+        width: 100%;
+    }
+}
+
