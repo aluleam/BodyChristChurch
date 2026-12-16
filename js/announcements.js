@@ -40,6 +40,21 @@ document.addEventListener("DOMContentLoaded", async () => {
        1. HELPER FUNCTIONS
        ===================================== */
 
+    // Automatic expiration: compare wall-clock times in the church timezone.
+    function churchNow(timezone, instant = new Date()) {
+        const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+            timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        }).formatToParts(instant).map(part => [part.type, part.value]));
+        return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+    }
+
+    function validDeadline(value) {
+        if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return false;
+        const date = new Date(`${value}:00Z`);
+        return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 16) === value;
+    }
+
     function createElement(tag, className, text) {
 
         const element = document.createElement(tag);
@@ -128,7 +143,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         card.append(header, title, description);
         document.addEventListener("church-language-changed", () => {
-            badge.textContent = announcement.important ? t("important_update", "Important Update") : formatCategory(announcement.category);
+            badge.textContent = announcement.important && card.dataset.status !== "archived" ? t("important_update", "Important Update") : formatCategory(announcement.category);
+            const archivedLabel = card.querySelector(".auto-archive-footer .announcement-status");
+            if (archivedLabel) archivedLabel.textContent = t("expiration_archived", "Archived");
             date.textContent = formatDate(announcement.date);
             title.textContent = localized(announcement, "title");
             description.textContent = localized(announcement, "description");
@@ -151,7 +168,7 @@ document.addEventListener("DOMContentLoaded", async () => {
        3. CATEGORY FILTERING
        ===================================== */
 
-    function initializeFilters(container, label, before, labelKey) {
+    function initializeFilters(container, label, before, labelKey, initialCategory = "all") {
 
         const cards = Array.from(
 
@@ -258,14 +275,22 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         before.before(controls, status);
 
-        filterAnnouncements("all");
-        document.addEventListener("church-language-changed", () => {
+        filterAnnouncements(categories.includes(initialCategory) ? initialCategory : "all");
+        const updateLanguage = () => {
             controls.setAttribute("aria-label", t(labelKey, label));
             controls.querySelectorAll("button").forEach(button => {
                 button.textContent = button.dataset.filter === "all" ? t("all_announcements", "All Announcements") : formatCategory(button.dataset.filter);
             });
             filterAnnouncements(activeCategory);
-        });
+        };
+        document.addEventListener("church-language-changed", updateLanguage);
+        return () => {
+            document.removeEventListener("church-language-changed", updateLanguage);
+            controls.remove();
+            status.remove();
+            cards.forEach(card => { card.hidden = false; });
+            return activeCategory;
+        };
 
     }
 
@@ -274,30 +299,6 @@ document.addEventListener("DOMContentLoaded", async () => {
        4. ARCHIVED ANNOUNCEMENTS
        ===================================== */
 
-    if (archive) {
-
-        const firstCard = archive.querySelector(
-            ".announcement-card"
-        );
-
-        if (firstCard) {
-
-            const content = archive.querySelector(
-                ".archive-container"
-            );
-
-            initializeFilters(
-                archive,
-                "Filter archived announcements",
-                content || firstCard,
-                "filter_archive"
-            );
-
-        }
-
-    }
-
-
     /* =====================================
        5. LOAD CURRENT ANNOUNCEMENTS
        ===================================== */
@@ -305,7 +306,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
 
         const response = await fetch(
-            "../data/announcements.json"
+            "../data/announcements.json", { cache: "no-store" }
         );
 
         if (!response.ok) {
@@ -345,50 +346,95 @@ document.addEventListener("DOMContentLoaded", async () => {
            6. DISPLAY ANNOUNCEMENTS
            ================================= */
 
-        announcements.forEach(announcement => {
-
-            const card = createAnnouncement(
-                announcement
-            );
-
-            if (announcement.important === true) {
-
-                alertsContainer.appendChild(card);
-
-            } else {
-
-                announcementsList.appendChild(card);
-
+        // Linked announcements expire with the special event, unless an explicit
+        // expiresAt overrides it. Missing or invalid deadlines stay active.
+        let eventConfig = null;
+        if (announcements.some(item => item.eventId && !item.expiresAt)) {
+            try {
+                const response = await fetch("../data/events.json", { cache: "no-store" });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                eventConfig = await response.json();
+            } catch (error) {
+                console.warn("Unable to load linked event deadlines:", error);
             }
+        }
+        const timezone = eventConfig?.timezone || "America/Chicago";
 
+        function deadline(item) {
+            if (item.expiresAt != null) return validDeadline(item.expiresAt) ? item.expiresAt : null;
+            const event = eventConfig?.specialEvents?.find(event => event.id === item.eventId);
+            const value = event && `${event.date}T${event.endTime}`;
+            return validDeadline(value) ? value : null;
+        }
+
+        const archiveContainer = archive?.querySelector(".archive-container");
+        const records = announcements.map(item => ({
+            item, card: createAnnouncement(item), expiresAt: deadline(item), state: null
+        }));
+        let cleanCurrent = null;
+        let cleanArchive = null;
+
+        function archiveDestination(year) {
+            const groups = Array.from(archiveContainer.querySelectorAll(":scope > details"));
+            const groupYear = group => group.dataset.autoYear || group.querySelector(".announcement-card[data-date]")?.dataset.date?.slice(0, 4);
+            let group = groups.find(group => groupYear(group) === year);
+            if (!group) {
+                group = createElement("details", "archive-year");
+                group.dataset.autoYear = year;
+                const summary = createElement("summary", "", fill(t("expiration_year", "{year} Announcements"), {year}));
+                group.append(summary, createElement("div", "archive-content"));
+                const next = groups.find(group => groupYear(group) && groupYear(group) < year);
+                archiveContainer.insertBefore(group, next || null);
+                document.addEventListener("church-language-changed", () => {
+                    summary.textContent = fill(t("expiration_year", "{year} Announcements"), {year});
+                });
+            }
+            return group.querySelector(".archive-content") || group;
+        }
+
+        function refreshAnnouncements() {
+            const now = churchNow(timezone);
+            let changed = false;
+            records.forEach(record => {
+                const expired = Boolean(record.expiresAt && record.expiresAt <= now);
+                const state = expired && archiveContainer ? "archived" : record.item.important === true ? "alert" : "current";
+                if (state === record.state) return;
+                changed = true;
+                record.state = state;
+                const {card, item} = record;
+                card.dataset.status = state === "archived" ? "archived" : "active";
+                card.classList.toggle("announcement-archived", state === "archived");
+                card.classList.toggle("announcement-important", state === "alert");
+                card.querySelector(".announcement-badge").textContent = state === "alert" ? t("important_update", "Important Update") : formatCategory(item.category);
+                card.hidden = false;
+                const oldFooter = card.querySelector(".auto-archive-footer");
+                if (oldFooter) oldFooter.remove();
+                if (state === "archived") {
+                    const footer = createElement("footer", "announcement-footer auto-archive-footer");
+                    footer.appendChild(createElement("span", "announcement-status", t("expiration_archived", "Archived")));
+                    card.appendChild(footer);
+                    archiveDestination(item.date.slice(0, 4)).appendChild(card);
+                } else {
+                    (state === "alert" ? alertsContainer : announcementsList).appendChild(card);
+                }
+            });
+            if (!changed && cleanArchive !== null) return;
+            if (noAlerts) noAlerts.hidden = Boolean(alertsContainer.querySelector(".announcement-card"));
+            if (noAnnouncements) noAnnouncements.hidden = Boolean(announcementsList.querySelector(".announcement-card"));
+
+            // Rebuild filters only when cards move, and remove old listeners.
+            const currentCategory = cleanCurrent?.() || "all";
+            const archiveCategory = cleanArchive?.() || "all";
+            cleanCurrent = initializeFilters(announcementsList, "Filter current announcements", announcementsList, "filter_current", currentCategory) || (() => "all");
+            cleanArchive = archive && archiveContainer ? initializeFilters(archive, "Filter archived announcements", archiveContainer, "filter_archive", archiveCategory) || (() => "all") : (() => "all");
+        }
+
+        refreshAnnouncements();
+        setInterval(refreshAnnouncements, 60000);
+        window.addEventListener("focus", refreshAnnouncements);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) refreshAnnouncements();
         });
-
-        if (noAlerts) {
-
-            noAlerts.hidden = Boolean(
-                alertsContainer.querySelector(
-                    ".announcement-card"
-                )
-            );
-
-        }
-
-        if (noAnnouncements) {
-
-            noAnnouncements.hidden = Boolean(
-                announcementsList.querySelector(
-                    ".announcement-card"
-                )
-            );
-
-        }
-
-        initializeFilters(
-            announcementsList,
-            "Filter current announcements",
-            announcementsList,
-            "filter_current"
-        );
 
     } catch (error) {
 

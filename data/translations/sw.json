@@ -1067,7 +1067,9 @@
         "share_link": "Shiriki kiungo hiki: {url}",
         "share_text": "Jiunge nasi kwa ibada ya Jumapili.",
         "player_title": "Ibada Mubashara ya Kanisa Mwili wa Kristo",
-        "category_special-event": "Tukio Maalum"
+        "category_special-event": "Tukio Maalum",
+        "expiration_year": "Matangazo ya {year}",
+        "expiration_archived": "Limehifadhiwa"
     },
     "library_ui": {
         "blog_category_all": "Makala Zote",

@@ -1067,7 +1067,9 @@
         "share_link": "Partagez ce lien : {url}",
         "share_text": "Rejoignez-nous pour le culte du dimanche.",
         "player_title": "Culte en direct de l’Église du Corps du Christ",
-        "category_special-event": "Événement spécial"
+        "category_special-event": "Événement spécial",
+        "expiration_year": "Annonces de {year}",
+        "expiration_archived": "Archivée"
     },
     "library_ui": {
         "blog_category_all": "Tous les articles",

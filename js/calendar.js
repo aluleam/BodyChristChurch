@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     try {
 
-        const response = await fetch("../data/events.json");
+        const response = await fetch("../data/events.json", { cache: "no-store" });
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -78,6 +78,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     /* =====================================
        2. DATE AND TIME UTILITIES
        ===================================== */
+
+    // Automatic expiration: compare wall-clock times in the church timezone.
+    function churchNow(timezone, instant = new Date()) {
+        const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+            timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        }).formatToParts(instant).map(part => [part.type, part.value]));
+        return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+    }
+
+    function validDeadline(value) {
+        if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)) return false;
+        const date = new Date(`${value}:00Z`);
+        return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 16) === value;
+    }
 
     function getToday() {
 
@@ -440,7 +455,9 @@ document.addEventListener("DOMContentLoaded", async () => {
        7. UPCOMING EVENTS
        ===================================== */
 
-    function renderUpcomingEvents() {
+    let upcomingSignature = null;
+
+    function renderUpcomingEvents(force = true) {
 
         const container = document.getElementById(
             "upcoming-events-list"
@@ -453,7 +470,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         end.setUTCDate(end.getUTCDate() + 90);
 
-        const events = getEvents(start, end).slice(0, 6);
+        const now = churchNow(timezone);
+        const events = getEvents(start, end).filter(event => {
+            const deadline = `${event.date}T${event.endTime}`;
+            return validDeadline(deadline) && deadline > now;
+        }).slice(0, 6);
+        const signature = JSON.stringify(events.map(event => [event.id, event.date, event.startTime, event.endTime]));
+        if (!force && signature === upcomingSignature) return;
+        upcomingSignature = signature;
 
         container.replaceChildren();
 
@@ -825,6 +849,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCalendar();
 
     renderUpcomingEvents();
+    setInterval(() => renderUpcomingEvents(false), 60000);
+    window.addEventListener("focus", () => renderUpcomingEvents(false));
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) renderUpcomingEvents(false);
+    });
 
     document.addEventListener("church-language-changed", () => {
         renderCalendar();

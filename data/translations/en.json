@@ -1067,7 +1067,9 @@
         "share_link": "Share this link: {url}",
         "share_text": "Join us for Sunday worship.",
         "player_title": "Body of Christ Church Live Worship Service",
-        "category_special-event": "Special Event"
+        "category_special-event": "Special Event",
+        "expiration_year": "{year} Announcements",
+        "expiration_archived": "Archived"
     },
     "library_ui": {
         "blog_category_all": "All Articles",
