@@ -3,6 +3,29 @@
 
 <head>
 
+    <script>
+
+        document.documentElement.classList.add("navigation-ready");
+
+        function restoreNavigation() {
+            if (!document.documentElement.classList.contains(
+                "navigation-initialized"
+            )) {
+                document.documentElement.classList.remove(
+                    "navigation-ready"
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(restoreNavigation, 0);
+        });
+
+        setTimeout(restoreNavigation, 5000);
+
+    </script>
+
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,13 +37,13 @@
 
     <title data-i18n="batch3_ui.text_88831ad81f48eab17ca7">Photo Gallery | Body of Christ Church</title>
 
-    <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
+    <link rel="icon" href="../images/bodyofchristlogo.webp" type="image/jpeg">
 
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="../css/components.css?v=de3715be334f">
+    <link rel="stylesheet" href="../css/components.css?v=3400df6d14d4">
     <link rel="stylesheet" href="../css/responsive.css?v=84f767210e57">
-    <script src="../js/navigation.js?v=4fd3951c05e8" defer></script>
+    <script src="../js/navigation.js?v=60d01e55bdb8" defer></script>
     <script src="../js/script.js?v=e3b360dc8d17" defer></script>
     <script src="../js/gallery.js?v=b69cf3edcb95" defer></script>
 
@@ -33,13 +56,13 @@
     <meta property="og:title" content="Photo Gallery | Body of Christ Church">
     <meta property="og:description" content="Explore photographs of worship, fellowship, church events, ministries and special celebrations at Body of Christ Church in Sioux Falls, South Dakota.">
     <meta property="og:url" content="https://aluleam.github.io/BodyChristChurch/pages/gallery.html">
-    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Photo Gallery | Body of Christ Church">
     <meta name="twitter:description" content="Explore photographs of worship, fellowship, church events, ministries and special celebrations at Body of Christ Church in Sioux Falls, South Dakota.">
-    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
 
     <!-- SEO METADATA END -->
 
@@ -65,7 +88,7 @@
 
             <a href="../index.html" class="church-brand">
 
-                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
+                <img src="../images/bodyofchristlogo.webp" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
                     width="80">
 
                 <span class="church-name" data-i18n="common.church_name">
@@ -345,11 +368,11 @@
                             data-category="worship"
                             id="glory-choir-visitor">
 
-                        <a href="../images/gallery/IMG_3661.png"
+                        <a href="../images/gallery/IMG_3661.webp"
                            class="gallery-image-link"
                            data-lightbox="church-gallery">
 
-                            <img src="../images/gallery/IMG_3661.png"
+                            <img src="../images/gallery/IMG_3661-thumb.webp"
                                  alt="Glory Choir and visiting church leader"
                                  data-i18n-alt="choir.visitor_title"
                                  class="gallery-image"
@@ -379,10 +402,10 @@
 
 
                     <figure class="gallery-item" data-category="worship" id="glory-choir-photo">
-                        <a href="../images/gallery/IMG_3662.png"
+                        <a href="../images/gallery/IMG_3662.webp"
                            class="gallery-image-link"
                            data-lightbox="church-gallery">
-                            <img src="../images/gallery/IMG_3662.png"
+                            <img src="../images/gallery/IMG_3662-thumb.webp"
                                  alt="Glory Choir"
                                  class="gallery-image"
                                  loading="lazy" decoding="async">
@@ -401,7 +424,7 @@
 
                     <figure class="gallery-item church-group-gallery" data-category="fellowship" id="church-group-photo">
                         <a href="../images/gallery/church-moments-together.webp" class="gallery-image-link" data-lightbox="church-gallery">
-                            <img src="../images/gallery/church-moments-together.webp" alt="Group photograph of our church community" data-i18n-alt="church_photos.group_alt" class="gallery-image" width="1536" height="864" loading="lazy" decoding="async">
+                            <img src="../images/gallery/church-moments-together-thumb.webp" alt="Group photograph of our church community" data-i18n-alt="church_photos.group_alt" class="gallery-image" width="1536" height="864" loading="lazy" decoding="async">
                         </a>
                         <figcaption class="gallery-caption">
                             <span class="gallery-category" data-i18n="church_photos.fellowship">Fellowship</span>
@@ -421,7 +444,7 @@
                         <a href="../images/pexels-photo-6897138.webp" class="gallery-image-link"
                             data-lightbox="church-gallery">
 
-                            <img src="../images/pexels-photo-6897138.webp" alt="Guitar representing music and worship"
+                            <img src="../images/pexels-photo-6897138-thumb.webp" alt="Guitar representing music and worship"
                                 class="gallery-image" loading="lazy" decoding="async" data-i18n-alt="batch3_ui.text_968ad61b1796503490ba">
 
                         </a>
@@ -452,10 +475,10 @@
 
                     <figure class="gallery-item" data-category="bible-study">
 
-                        <a href="../images/pexels-pixabay-372326.jpg" class="gallery-image-link"
+                        <a href="../images/pexels-pixabay-372326.webp" class="gallery-image-link"
                             data-lightbox="church-gallery">
 
-                            <img src="../images/pexels-pixabay-372326.jpg" alt="Image representing Bible study"
+                            <img src="../images/pexels-pixabay-372326-thumb.webp" alt="Image representing Bible study"
                                 class="gallery-image" loading="lazy" decoding="async" data-i18n-alt="batch3_ui.text_232dd56a71208acb2b55">
 
                         </a>
@@ -486,9 +509,9 @@
 
                     <figure class="gallery-item" data-category="special-events">
 
-                        <a href="../images/IMG_E1541.JPG" class="gallery-image-link" data-lightbox="church-gallery">
+                        <a href="../images/IMG_E1541.webp" class="gallery-image-link" data-lightbox="church-gallery">
 
-                            <img src="../images/IMG_E1541.JPG" alt="Christmas celebration" class="gallery-image"
+                            <img src="../images/IMG_E1541-thumb.webp" alt="Christmas celebration" class="gallery-image"
                                 loading="lazy" decoding="async" data-i18n-alt="batch3_ui.text_a08bb63cf736da0a9bab">
 
                         </a>

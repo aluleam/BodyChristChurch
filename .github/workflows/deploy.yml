@@ -47,6 +47,48 @@ jobs:
             node --check "$file" || exit 1
           done
 
+      - name: Validate website security
+        run: python3 tests/test_security.py
+
+      - name: Install test dependencies
+        if: github.event_name != 'schedule'
+        run: npm ci
+
+      - name: Audit npm dependencies
+        if: github.event_name != 'schedule'
+        run: npm audit --audit-level=high
+
+      - name: Install test browsers
+        if: github.event_name != 'schedule'
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run browser tests
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/church-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+
+          curl -fsS http://127.0.0.1:8000/ > /dev/null
+
+          node tests/test_navigation.cjs
+          node tests/test_navigation_fallback.cjs
+          node tests/test_calendar.cjs
+          node tests/test_gallery.cjs
+          node tests/test_search.cjs
+          node tests/test_expiration.cjs
+          node tests/test_forms.cjs
+          node tests/test_livestream.cjs
+          node tests/test_responsive.cjs --quick
+          node tests/test_accessibility.cjs
+
       - name: Verify asset versions
         run: |
           python3 tests/version_assets.py

@@ -2,6 +2,29 @@
 <html lang="en">
 
 <head>
+
+    <script>
+
+        document.documentElement.classList.add("navigation-ready");
+
+        function restoreNavigation() {
+            if (!document.documentElement.classList.contains(
+                "navigation-initialized"
+            )) {
+                document.documentElement.classList.remove(
+                    "navigation-ready"
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(restoreNavigation, 0);
+        });
+
+        setTimeout(restoreNavigation, 5000);
+
+    </script>
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,13 +36,13 @@
 
     <title data-i18n="home.page_title">Body of Christ Church | Sioux Falls, SD</title>
 
-    <link rel="icon" href="images/bodyofchristlogo.JPG" type="image/jpeg">
+    <link rel="icon" href="images/bodyofchristlogo.webp" type="image/jpeg">
 
     <link rel="stylesheet" href="css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="css/components.css?v=de3715be334f">
+    <link rel="stylesheet" href="css/components.css?v=3400df6d14d4">
     <link rel="stylesheet" href="css/responsive.css?v=84f767210e57">
     <script src="js/hero.js?v=9a9d93db1e2c" defer></script>
-    <script src="js/navigation.js?v=4fd3951c05e8" defer></script>
+    <script src="js/navigation.js?v=60d01e55bdb8" defer></script>
     <script src="js/script.js?v=e3b360dc8d17" defer></script>
     <script src="js/homepage-events.js?v=4d67a39868df" defer></script>
 
@@ -32,13 +55,13 @@
     <meta property="og:title" content="Body of Christ Church | Sioux Falls, SD">
     <meta property="og:description" content="Welcome to Body of Christ Church in Sioux Falls, South Dakota. Join us for worship, fellowship, prayer and spiritual growth.">
     <meta property="og:url" content="https://aluleam.github.io/BodyChristChurch/">
-    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Body of Christ Church | Sioux Falls, SD">
     <meta name="twitter:description" content="Welcome to Body of Christ Church in Sioux Falls, South Dakota. Join us for worship, fellowship, prayer and spiritual growth.">
-    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
 
     <script type="application/ld+json">
 {
@@ -46,8 +69,8 @@
     "@type": "Organization",
     "name": "Body of Christ Church",
     "url": "https://aluleam.github.io/BodyChristChurch/",
-    "logo": "https://aluleam.github.io/BodyChristChurch/images/bodyofchristlogo.JPG",
-    "image": "https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG",
+    "logo": "https://aluleam.github.io/BodyChristChurch/images/bodyofchristlogo.webp",
+    "image": "https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp",
     "sameAs": [
         "https://www.youtube.com/@bodyofchristchurchkanisala8089"
     ]
@@ -80,7 +103,7 @@
             <a href="index.html" class="church-brand">
 
                 <img
-                    src="images/bodyofchristlogo.JPG"
+                    src="images/bodyofchristlogo.webp"
                     alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo"
                     class="church-logo"
                     width="80"
@@ -187,20 +210,20 @@
         <!-- HERO SECTION -->
         <!-- ========================================= -->
 
-        <section class="hero" id="hero">
+        <section class="hero hero-slideshow" id="hero">
 
             <div class="hero-images">
 
                 <img
-                    src="images/IMG_E1543.JPG"
+                    src="images/IMG_E1543.webp"
                     alt="Body of Christ Church community" data-i18n-alt="home.community_image"
-                    class="hero-image"
+                    class="hero-image hero-slide is-active" fetchpriority="high"
                 >
 
                 <img
-                    src="images/IMG_E1541.JPG"
+                    src="images/IMG_E1541.webp"
                     alt="Church fellowship" data-i18n-alt="home.fellowship_image"
-                    class="hero-image"
+                    class="hero-image hero-slide" fetchpriority="low"
                 >
 
             </div>
@@ -281,7 +304,7 @@
                 <div class="about-image">
 
                     <img
-                        src="images/IMG_E1541.JPG"
+                        src="images/IMG_E1541.webp"
                         alt="Body of Christ Church congregation" data-i18n-alt="home.congregation_image"
                         loading="lazy"
                     >

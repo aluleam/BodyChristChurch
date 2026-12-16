@@ -17,3 +17,8 @@ htmlcov/
 *.bak
 .vscode/
 .idea/css_audit.txt
+performance-reports/
+playwright-report/
+test-results/
+responsive-report.json
+accessibility-report.json

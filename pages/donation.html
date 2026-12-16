@@ -3,6 +3,29 @@
 
 <head>
 
+    <script>
+
+        document.documentElement.classList.add("navigation-ready");
+
+        function restoreNavigation() {
+            if (!document.documentElement.classList.contains(
+                "navigation-initialized"
+            )) {
+                document.documentElement.classList.remove(
+                    "navigation-ready"
+                );
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(restoreNavigation, 0);
+        });
+
+        setTimeout(restoreNavigation, 5000);
+
+    </script>
+
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,13 +37,13 @@
 
     <title data-i18n="batch3_ui.text_2103e6a173a6fc385a73">Giving & Donations | Body of Christ Church</title>
 
-    <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
+    <link rel="icon" href="../images/bodyofchristlogo.webp" type="image/jpeg">
 
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
-    <link rel="stylesheet" href="../css/components.css?v=de3715be334f">
+    <link rel="stylesheet" href="../css/components.css?v=3400df6d14d4">
     <link rel="stylesheet" href="../css/responsive.css?v=84f767210e57">
-    <script src="../js/navigation.js?v=4fd3951c05e8" defer></script>
+    <script src="../js/navigation.js?v=60d01e55bdb8" defer></script>
     <script src="../js/script.js?v=e3b360dc8d17" defer></script>
 
     <!-- SEO METADATA START -->
@@ -32,13 +55,13 @@
     <meta property="og:title" content="Giving &amp; Donations | Body of Christ Church">
     <meta property="og:description" content="Support Body of Christ Church in Sioux Falls, South Dakota, through online giving, tithes and offerings.">
     <meta property="og:url" content="https://aluleam.github.io/BodyChristChurch/pages/donation.html">
-    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta property="og:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
     <meta property="og:locale" content="en_US">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Giving &amp; Donations | Body of Christ Church">
     <meta name="twitter:description" content="Support Body of Christ Church in Sioux Falls, South Dakota, through online giving, tithes and offerings.">
-    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.JPG">
+    <meta name="twitter:image" content="https://aluleam.github.io/BodyChristChurch/images/IMG_E1543.webp">
 
     <!-- SEO METADATA END -->
 
@@ -64,7 +87,7 @@
 
             <a href="../index.html" class="church-brand">
 
-                <img src="../images/bodyofchristlogo.JPG" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
+                <img src="../images/bodyofchristlogo.webp" alt="Body of Christ Church Logo" data-i18n-alt="common.church_logo" class="church-logo"
                     width="80">
 
                 <span class="church-name" data-i18n="common.church_name">

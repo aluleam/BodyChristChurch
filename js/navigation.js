@@ -218,5 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.documentElement.classList.add("navigation-ready");
+    document.documentElement.classList.add("navigation-initialized");
 
 });

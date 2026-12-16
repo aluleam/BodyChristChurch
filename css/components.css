@@ -4478,3 +4478,12 @@ form button[type="submit"]:disabled {
     }
 }
 /* END CHURCH PHOTO FEATURES */
+
+
+/* CONTACT SOCIAL LINK ACCESSIBILITY FIX */
+.contact-page .contact-sidebar .social-links a,
+.contact-page .contact-sidebar .social-links a:visited,
+.contact-page .contact-sidebar .social-links a:hover,
+.contact-page .contact-sidebar .social-links a:focus-visible {
+    color: #F2D19B;
+}
