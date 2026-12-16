@@ -65,7 +65,8 @@
         "footer_navigation": "Footer navigation",
         "main_navigation": "Main navigation",
         "website_language": "Website language",
-        "skip_content": "Skip to main content"
+        "skip_content": "Skip to main content",
+        "church_name": "Body of Christ Church"
     },
     "home": {
         "community_image": "Body of Christ Church community",
@@ -1760,5 +1761,9 @@
         "text_6d6efc33bb28e325f2ad": "If you believe you have encountered a broken link or website issue, please let us know.",
         "text_d592ab320d1952062d33": "When reporting an issue, include the page address and a brief description of the problem. Do not include sensitive personal information.",
         "text_4b56592c642fc997ab6a": "Report a Website Issue"
+    },
+    "church_names": {
+        "name_3a2efc2c567928ad862c": "Church Leadership | Body of Christ Church",
+        "name_e5891648783f4511af47": "Our Ministries | Body of Christ Church"
     }
 }

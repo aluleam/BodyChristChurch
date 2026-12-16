@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const shareData = {
 
-            title: "Body of Christ Church",
+            title: window.churchI18n?.t("common.church_name", "Body of Christ Church") ?? "Body of Christ Church",
 
             text: t("share_text", "Join us for Sunday worship."),
 
