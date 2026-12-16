@@ -22,7 +22,6 @@ https://aluleam.github.io/BodyChristChurch/
 ```text
 BODY_OF_CHRIST_CHURCH/
 ├── assets/
-├── backend/
 ├── css/
 ├── data/
 │   ├── announcements.json
@@ -31,10 +30,20 @@ BODY_OF_CHRIST_CHURCH/
 ├── images/
 ├── js/
 ├── pages/
-├── tests/
-│   ├── test_website.py
+├── scripts/
+│   ├── audit_images.py
 │   ├── generate_sitemap.py
-│   └── update_seo.py
+│   ├── optimize_gallery.py
+│   ├── optimize_images.py
+│   ├── setup_translation_models.py
+│   ├── sync_youtube.py
+│   ├── update_seo.py
+│   └── version_assets.py
+├── tests/
+├── translation/
+├── manage.py
+├── image_manager.py
+├── MANAGEMENT.md
 ├── index.html
 ├── 404.html
 ├── robots.txt
@@ -110,14 +119,33 @@ git diff --check
 Regenerate page metadata:
 
 ```bash
-python3 tests/update_seo.py
+python3 scripts/update_seo.py
 ```
 
 Regenerate the sitemap:
 
 ```bash
-python3 tests/generate_sitemap.py
+python3 scripts/generate_sitemap.py
 ```
+
+## Website Management
+
+Launch the local management application:
+
+    source .venv/bin/activate
+    python manage.py
+
+The management application supports:
+
+- Events and announcements.
+- Gallery photographs, blog articles and resources.
+- Automatic English, French and Swahili translation.
+- Image auditing and WebP optimization.
+- Image archiving and restoration.
+- Website validation, backups and publishing.
+
+See MANAGEMENT.md for management instructions.
+See translation/README.md for translation engine setup.
 
 ## Deployment
 
@@ -127,7 +155,7 @@ Changes pushed to the main branch trigger deployment.
 
 Test all changes locally before merging into main.
 
-The Python backend is reserved for future development.
+The previous experimental backend has been archived.
 GitHub Pages hosts the static website only.
 
 ## Development Guidelines

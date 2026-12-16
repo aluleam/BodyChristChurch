@@ -28,6 +28,7 @@ From the website project directory:
 9. Publish staged website changes
 10. Create website backup
 11. Restore files from a backup
+12. Manage website images
 0. Exit
 
 ### Content Management
@@ -40,6 +41,37 @@ From the website project directory:
 - Gallery, blog and resource management supports
   entries created through the management application.
 - Saving changes locally does not publish them.
+
+### Image Management
+
+Select option 12 to:
+
+1. Audit website images.
+2. View image storage statistics.
+3. Optimize new images.
+4. Archive potentially unused images.
+5. List archived images.
+6. Restore archived images.
+
+Gallery uploads are optimized automatically.
+
+Standalone optimization creates WebP images without
+automatically adding them to website pages.
+
+Review potentially unused images before archiving.
+Original images are stored outside the repository.
+Restoration preserves the archived copy.
+
+### Automatic Translation
+
+Content can be entered manually in all three languages
+or automatically translated from English, French or Swahili.
+
+The translation engine runs locally using Argos Translate.
+
+Review generated translations before approving them.
+
+See translation/README.md for installation instructions.
 
 ### Local Preview
 

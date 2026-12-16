@@ -16,13 +16,20 @@ total_before = 0
 total_after = 0
 
 for filename, max_size in images.items():
-    source = Path(filename)
+    original = Path(filename)
+    source = original
+
+    if not source.exists():
+        archive = Path.cwd().parent / (
+            Path.cwd().name + "-image-archive"
+        )
+        source = archive / original
 
     if not source.exists():
         print(f"SKIP: {source} not found")
         continue
 
-    destination = source.with_suffix(".webp")
+    destination = original.with_suffix(".webp")
 
     with Image.open(source) as image:
         image = ImageOps.exif_transpose(image)
@@ -49,7 +56,7 @@ for filename, max_size in images.items():
     total_before += before
     total_after += after
 
-    replacements[source.as_posix()] = destination.as_posix()
+    replacements[original.as_posix()] = destination.as_posix()
 
     savings = (1 - after / before) * 100
 

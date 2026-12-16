@@ -8,8 +8,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 BASE_URL = "https://aluleam.github.io/BodyChristChurch/"
 
-LOGO_URL = BASE_URL + "images/bodyofchristlogo.JPG"
-IMAGE_URL = BASE_URL + "images/IMG_E1543.JPG"
+LOGO_URL = BASE_URL + "images/bodyofchristlogo.webp"
+IMAGE_URL = BASE_URL + "images/IMG_E1543.webp"
 
 CHURCH_NAME = "Body of Christ Church"
 

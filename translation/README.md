@@ -22,7 +22,7 @@ Run from the project root:
     python3.12 -m venv .venv-translate
     source .venv-translate/bin/activate
     python -m pip install -r translation/requirements.txt
-    python tests/setup_translation_models.py
+    python scripts/setup_translation_models.py
 
 ## Usage
 

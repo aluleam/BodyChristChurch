@@ -603,6 +603,12 @@ def preview():
     run(sys.executable, '-m', 'http.server', '8000', '--bind', '127.0.0.1')
 
 
+
+def image_management():
+    from image_manager import main as image_menu
+    image_menu()
+
+
 def main():
     if not (ROOT / 'data/events.json').is_file() or not (ROOT / 'pages/gallery.html').is_file():
         raise SystemExit('Place manage.py in the church website project root.')
@@ -618,6 +624,7 @@ def main():
         ('Publish staged website changes', publish),
         ('Create website backup', backup_all),
         ('Restore files from a backup', restore_backup),
+        ('Manage website images', image_management),
     ]
     while True:
         print('\n' + '=' * 55 + '\nBODY OF CHRIST CHURCH | Website Manager v1.0\n' + '=' * 55)

@@ -60,6 +60,7 @@ jobs:
           python3 -m py_compile manage.py
           python3 tests/test_management.py
           python3 tests/test_translation_integration.py
+          python3 tests/test_image_manager.py
 
       - name: Install test dependencies
         if: github.event_name != 'schedule'
@@ -102,7 +103,7 @@ jobs:
 
       - name: Verify asset versions
         run: |
-          python3 tests/version_assets.py
+          python3 scripts/version_assets.py
           git diff --exit-code
 
   deploy:
