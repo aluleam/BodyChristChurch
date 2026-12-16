@@ -1772,5 +1772,22 @@
         "live": "Live broadcast detected on YouTube",
         "video": "YouTube video",
         "watch": "Watch on YouTube"
+    },
+    "church_photos": {
+        "pastor_role": "Senior Pastor & Co-founder",
+        "pastor_alt": "Portrait of Senior Pastor Mikumba Alimasi",
+        "pastor_bio": "Senior Pastor Mikumba Alimasi founded Body of Christ Church in 2011 alongside other church leaders.",
+        "group_heading": "Together in Fellowship",
+        "group_alt": "Group photograph of our church community",
+        "group_title": "Moments Together",
+        "group_description": "A moment shared by members of our church community.",
+        "fellowship": "Fellowship",
+        "view_gallery": "Explore Our Gallery"
+    },
+    "choir": {
+        "category": "Worship and Music",
+        "description": "Serving God through praise, worship and music.",
+        "visitor_title": "Glory Choir and Visiting Church Leader",
+        "visitor_description": "A special moment of fellowship with Glory Choir and a visiting church leader during a church gathering."
     }
 }

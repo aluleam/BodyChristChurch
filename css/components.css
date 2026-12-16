@@ -4426,3 +4426,55 @@ form button[type="submit"]:disabled {
     color: #FFFFFF;
 }
 
+/* BEGIN CHURCH PHOTO FEATURES */
+.leadership-page .senior-pastor-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    align-items: center;
+    max-width: 900px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 0;
+    text-align: left;
+}
+.leadership-page .senior-pastor-card .leader-image-container {
+    aspect-ratio: 4 / 5;
+    align-self: center;
+}
+.leadership-page .senior-pastor-card .leader-image {
+    display: block;
+    object-fit: contain;
+}
+.leadership-page .senior-pastor-card .leader-information {
+    min-width: 0;
+    padding: clamp(20px, 4vw, 40px);
+}
+.church-group-feature { padding-block: var(--space-2xl); }
+.church-group-feature .church-group-figure {
+    margin: 0 auto var(--space-lg);
+    max-width: 960px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--surface-color);
+    box-shadow: var(--shadow-sm);
+}
+.church-group-feature .church-group-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.church-group-feature figcaption { padding: var(--space-md); text-align: center; }
+.church-group-feature .section-actions { justify-content: center; }
+.gallery-page .church-group-gallery .gallery-image {
+    object-fit: contain;
+    background-color: var(--surface-alt);
+}
+.gallery-page .church-group-gallery:hover .gallery-image { transform: none; }
+@media (max-width: 640px) {
+    .leadership-page .senior-pastor-card { grid-template-columns: minmax(0, 1fr); }
+    .leadership-page .senior-pastor-card .leader-image-container {
+        width: 100%; max-width: 320px; justify-self: center;
+    }
+}
+/* END CHURCH PHOTO FEATURES */

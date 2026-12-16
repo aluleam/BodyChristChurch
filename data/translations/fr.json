@@ -1772,5 +1772,22 @@
         "live": "Diffusion en direct détectée sur YouTube",
         "video": "Vidéo YouTube",
         "watch": "Regarder sur YouTube"
+    },
+    "church_photos": {
+        "pastor_role": "Pasteur principal et cofondateur",
+        "pastor_alt": "Portrait du pasteur principal Mikumba Alimasi",
+        "pastor_bio": "Le pasteur principal Mikumba Alimasi a fondé l’Église du Corps du Christ en 2011 avec d’autres responsables de l’église.",
+        "group_heading": "Ensemble dans la communion fraternelle",
+        "group_alt": "Photo de groupe de notre communauté ecclésiale",
+        "group_title": "Moments partagés",
+        "group_description": "Un moment partagé par les membres de notre communauté ecclésiale.",
+        "fellowship": "Communion fraternelle",
+        "view_gallery": "Découvrir notre galerie"
+    },
+    "choir": {
+        "category": "Adoration et musique",
+        "description": "Servir Dieu par la louange, l'adoration et la musique.",
+        "visitor_title": "Glory Choir et un responsable d'église invité",
+        "visitor_description": "Un moment spécial de communion fraternelle avec Glory Choir et un responsable d'église invité lors d'un rassemblement."
     }
 }

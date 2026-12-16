@@ -1772,5 +1772,22 @@
         "live": "Matangazo ya moja kwa moja yamegunduliwa kwenye YouTube",
         "video": "Video ya YouTube",
         "watch": "Tazama kwenye YouTube"
+    },
+    "church_photos": {
+        "pastor_role": "Mchungaji Mkuu na Mwanzilishi Mwenza",
+        "pastor_alt": "Picha ya Mchungaji Mkuu Mikumba Alimasi",
+        "pastor_bio": "Mchungaji Mkuu Mikumba Alimasi alianzisha Kanisa Mwili wa Kristo mwaka 2011 pamoja na viongozi wengine wa kanisa.",
+        "group_heading": "Pamoja katika Ushirika",
+        "group_alt": "Picha ya pamoja ya jumuiya ya kanisa letu",
+        "group_title": "Nyakati za Pamoja",
+        "group_description": "Wakati ulioshirikiwa na washiriki wa jumuiya ya kanisa letu.",
+        "fellowship": "Ushirika",
+        "view_gallery": "Tazama Matunzio Yetu"
+    },
+    "choir": {
+        "category": "Ibada na Muziki",
+        "description": "Kumtumikia Mungu kupitia sifa, ibada na muziki.",
+        "visitor_title": "Glory Choir na Kiongozi Mgeni wa Kanisa",
+        "visitor_description": "Wakati maalum wa ushirika pamoja na Glory Choir na kiongozi mgeni wa kanisa wakati wa mkutano wa kanisa."
     }
 }
