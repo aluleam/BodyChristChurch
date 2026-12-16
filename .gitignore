@@ -22,3 +22,4 @@ playwright-report/
 test-results/
 responsive-report.json
 accessibility-report.json
+.venv-translate/

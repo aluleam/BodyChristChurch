@@ -15,6 +15,14 @@ spec.loader.exec_module(manager)
 
 class ManagementTests(unittest.TestCase):
     def setUp(self):
+        from unittest.mock import patch
+        self.translation_mode = patch(
+            "sys.stdin.isatty",
+            return_value=False
+        )
+        self.translation_mode.start()
+        self.addCleanup(self.translation_mode.stop)
+
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / 'website'

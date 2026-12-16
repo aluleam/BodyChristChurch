@@ -59,6 +59,7 @@ jobs:
         run: |
           python3 -m py_compile manage.py
           python3 tests/test_management.py
+          python3 tests/test_translation_integration.py
 
       - name: Install test dependencies
         if: github.event_name != 'schedule'

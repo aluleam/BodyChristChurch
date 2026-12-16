@@ -1,0 +1,51 @@
+{
+    "languages": {
+        "en": "English",
+        "fr": "French",
+        "sw": "Swahili"
+    },
+    "terms": [
+        {
+            "en": "Body of Christ Church",
+            "fr": "Église du Corps du Christ",
+            "sw": "Kanisa Mwili wa Kristo"
+        },
+        {
+            "en": "Glory Choir",
+            "fr": "Chorale Glory",
+            "sw": "Kwaya ya Glory"
+        },
+        {
+            "en": "Agape Choir",
+            "fr": "Chorale Agape",
+            "sw": "Kwaya ya Agape"
+        },
+        {
+            "en": "Kids Choir",
+            "fr": "Chorale des enfants",
+            "sw": "Kwaya ya Watoto"
+        }
+    ],
+    "phrases": [
+        {
+            "en": "Welcome to Body of Christ Church.",
+            "fr": "Bienvenue à l'Église du Corps du Christ.",
+            "sw": "Karibu katika Kanisa Mwili wa Kristo."
+        },
+        {
+            "en": "God bless you.",
+            "fr": "Que Dieu vous bénisse.",
+            "sw": "Mungu akubariki."
+        },
+        {
+            "en": "Join us every Sunday.",
+            "fr": "Rejoignez-nous chaque dimanche.",
+            "sw": "Jiunge nasi kila Jumapili."
+        },
+        {
+            "en": "Worship, prayer and fellowship.",
+            "fr": "Culte, prière et communion fraternelle.",
+            "sw": "Ibada, maombi na ushirika."
+        }
+    ]
+}

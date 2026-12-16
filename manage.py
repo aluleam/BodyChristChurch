@@ -88,13 +88,103 @@ def slug(prefix):
     return prefix + '-' + uuid.uuid4().hex[:12]
 
 
-def language_fields(fields, old=None):
+def manual_language_fields(fields, old=None):
     old = old or {}
     result = {}
-    print('Enter actual English, French and Swahili text; translations are not automatic.')
+
     for lang in LANGS:
-        result[lang] = {field: ask(f'{lang.upper()} {field}', old.get(lang, {}).get(field)) for field in fields}
+        result[lang] = {
+            field: ask(
+                f'{lang.upper()} {field}',
+                old.get(lang, {}).get(field)
+            )
+            for field in fields
+        }
+
     return result
+
+
+def language_fields(fields, old=None):
+    old = old or {}
+
+    # Preserve manual behavior in automated tests
+    # and non-interactive environments.
+    if not sys.stdin.isatty():
+        return manual_language_fields(fields, old)
+
+    print("\nTRANSLATION OPTIONS")
+    print("1. Enter all languages manually")
+    print("2. Automatically translate from English")
+    print("3. Automatically translate from French")
+    print("4. Automatically translate from Swahili")
+
+    options = {
+        "2": "en",
+        "3": "fr",
+        "4": "sw"
+    }
+
+    while True:
+        choice = ask("Select an option", "1")
+
+        if choice == "1":
+            return manual_language_fields(fields, old)
+
+        if choice in options:
+            break
+
+        print("Invalid option.")
+
+    source = options[choice]
+
+    source_fields = {
+        field: ask(
+            f'{source.upper()} {field}',
+            old.get(source, {}).get(field)
+        )
+        for field in fields
+    }
+
+    result = {
+        lang: dict(old.get(lang, {}))
+        for lang in LANGS
+    }
+
+    result[source].update(source_fields)
+
+    try:
+        from translation import translate_all
+
+        for field, text in source_fields.items():
+            print(f"Translating {field}...")
+
+            translations = translate_all(text, source)
+
+            for lang in LANGS:
+                value = translations[lang]
+
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError("Empty or invalid translation")
+
+                result[lang][field] = (
+                    text if lang == source else value
+                )
+
+    except Exception as error:
+        print(f"Automatic translation failed: {error}")
+        print("Switching to manual translation.")
+
+        return manual_language_fields(fields, result)
+
+    print("\nREVIEW GENERATED TRANSLATIONS")
+    print("Press Enter to accept or type a correction.")
+
+    reviewed = manual_language_fields(fields, result)
+
+    if not yes("Approve these translations?"):
+        raise ValueError("Translation approval cancelled.")
+
+    return reviewed
 
 
 def localized_old(record):
