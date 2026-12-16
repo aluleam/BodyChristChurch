@@ -50,6 +50,16 @@ jobs:
       - name: Validate website security
         run: python3 tests/test_security.py
 
+      - name: Install Python management dependencies
+        if: github.event_name != 'schedule'
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Test website management system
+        if: github.event_name != 'schedule'
+        run: |
+          python3 -m py_compile manage.py
+          python3 tests/test_management.py
+
       - name: Install test dependencies
         if: github.event_name != 'schedule'
         run: npm ci
