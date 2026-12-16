@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Resource Library
@@ -7,6 +6,14 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    function t(key, fallback, values = {}) {
+        const text = window.churchI18n?.t("library_ui." + key, fallback) ?? fallback;
+        return text.replace(/\{(\w+)\}/g, (match, name) =>
+            Object.hasOwn(values, name) ? String(values[name]) : match
+        );
+    }
+
 
     const grid = document.getElementById("resource-grid");
 
@@ -118,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             status.textContent =
 
-                `Showing ${visibleCount} of ${cards.length} resources.`;
+                t("resource_count", "Showing {count} of {total} resources.", {count: visibleCount, total: cards.length});
 
         }
 
@@ -229,5 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
     filters.hidden = false;
 
     filterResources();
+
+    document.addEventListener("church-language-changed", filterResources);
 
 });

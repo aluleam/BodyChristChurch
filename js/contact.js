@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Contact Form
@@ -15,6 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
         buttonId: "submit-button",
 
         statusId: "form-status",
+
+        loadingKey: "forms.contact_loading",
+        successKey: "forms.contact_success",
 
         loadingText: "Sending Message...",
 

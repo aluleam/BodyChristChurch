@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Interactive Photo Gallery
@@ -7,6 +6,14 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    function t(key, fallback, values = {}) {
+        const text = window.churchI18n?.t("library_ui." + key, fallback) ?? fallback;
+        return text.replace(/\{(\w+)\}/g, (match, name) =>
+            Object.hasOwn(values, name) ? String(values[name]) : match
+        );
+    }
+
 
     const grid = document.getElementById("gallery-grid");
 
@@ -34,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let visibleItems = [...items];
     let currentIndex = 0;
+    let selectedCategory = "all";
 
 
     /* =====================================
@@ -41,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================== */
 
     function filterGallery(category) {
+        selectedCategory = category;
 
         visibleItems = [];
 
@@ -82,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
             status.hidden = false;
 
             status.textContent =
-                `Showing ${count} of ${items.length} photographs.`;
+                t("gallery_count", "Showing {count} of {total} photographs.", {count, total: items.length});
 
         }
 
@@ -111,6 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     filterGallery("all");
+    document.addEventListener("church-language-changed", () => filterGallery(selectedCategory));
 
 
     /* =====================================
@@ -307,6 +317,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         lastFocusedElement?.focus();
 
+    });
+
+    document.addEventListener("church-language-changed", () => {
+        if (dialog.open) showPhoto(currentIndex);
     });
 
 });

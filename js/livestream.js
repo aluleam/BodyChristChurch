@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Livestream and Worship Schedule
@@ -20,6 +19,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = document.getElementById("player-message");
 
     if (!status || !statusText) return;
+
+    // Multilingual UI: keep data identifiers and time calculations unchanged.
+    const language = () => window.churchI18n?.language || "en";
+    const locale = () => ({en: "en-US", fr: "fr-FR", sw: "sw-KE"}[language()] || "en-US");
+    const t = (key, fallback) => window.churchI18n?.t(`media_ui.${key}`, fallback) ?? fallback;
+    const localized = (record, field) => record.translations?.[language()]?.[field] ?? record[field] ?? "";
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
+    let playerFeedback = null;
+    function showFeedback(key, fallback, values = {}) {
+        playerFeedback = {key, fallback, values};
+        if (message) message.textContent = fill(t(key, fallback), values);
+    }
 
 
     /* =====================================
@@ -210,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
             status.dataset.status = "service-time";
 
             statusText.textContent =
-                "Scheduled worship hours — check YouTube for live availability.";
+                t("service_hours", "Scheduled worship hours — check YouTube for live availability.");
 
             return;
 
@@ -242,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         statusText.textContent =
 
-            `Next Sunday worship in ${days}d ${hours}h ${minutes}m`;
+            fill(t("countdown", "Next Sunday worship in {days}d {hours}h {minutes}m"), {days, hours, minutes});
 
     }
 
@@ -276,6 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const iframe = content.querySelector("iframe");
 
         if (!iframe) return;
+        iframe.title = t("player_title", "Body of Christ Church Live Worship Service");
 
         iframe.src =
             `https://www.youtube.com/embed/${config.videoId}`;
@@ -296,8 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
         loadPlayer();
 
         if (message) {
-            message.textContent =
-                "Player refreshed. If playback is unavailable, open YouTube directly.";
+            showFeedback("player_refreshed", "Player refreshed. If playback is unavailable, open YouTube directly.");
         }
 
     });
@@ -313,7 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             title: "Body of Christ Church",
 
-            text: "Join us for Sunday worship.",
+            text: t("share_text", "Join us for Sunday worship."),
 
             url: liveURL
 
@@ -330,8 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 await navigator.clipboard.writeText(liveURL);
 
                 if (message) {
-                    message.textContent =
-                        "Livestream link copied to clipboard.";
+                    showFeedback("link_copied", "Livestream link copied to clipboard.");
                 }
 
             } else {
@@ -345,8 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (error.name === "AbortError") return;
 
             if (message) {
-                message.textContent =
-                    `Share this link: ${liveURL}`;
+                showFeedback("share_link", "Share this link: {url}", {url: liveURL});
             }
 
         }
@@ -370,6 +380,13 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================== */
 
     updateServiceStatus();
+
+    document.addEventListener("church-language-changed", () => {
+        updateServiceStatus();
+        if (playerFeedback) showFeedback(playerFeedback.key, playerFeedback.fallback, playerFeedback.values);
+        const iframe = player?.querySelector("iframe");
+        if (iframe) iframe.title = t("player_title", "Body of Christ Church Live Worship Service");
+    });
 
     setInterval(updateServiceStatus, 1000);
 

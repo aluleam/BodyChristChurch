@@ -10,16 +10,16 @@
 
     <meta name="author" content="Body of Christ Church">
 
-    <title>Events Calendar | Body of Christ Church</title>
+    <title data-i18n="batch_ui.text_cbac1c8a41ade47c9e96">Events Calendar | Body of Christ Church</title>
 
     <link rel="icon" href="../images/bodyofchristlogo.JPG" type="image/jpeg">
 
     <link rel="stylesheet" href="../css/styles.css?v=0834936a7635">
     <link rel="stylesheet" href="../css/components.css?v=251c28588012">
     <link rel="stylesheet" href="../css/responsive.css?v=06278118cf1c">
-    <script src="../js/navigation.js?v=57a020819ad1" defer></script>
-    <script src="../js/script.js?v=343c9bb73e09" defer></script>
-    <script src="../js/calendar.js?v=2b2bbdf913d7" defer></script>
+    <script src="../js/navigation.js?v=4fd3951c05e8" defer></script>
+    <script src="../js/script.js?v=e3b360dc8d17" defer></script>
+    <script src="../js/calendar.js?v=8b530ef47cf7" defer></script>
 
     <!-- SEO METADATA START -->
 
@@ -40,7 +40,7 @@
 
     <!-- SEO METADATA END -->
 
-    <script src="../js/language.js?v=efb00db8608a" defer></script>
+    <script src="../js/language.js?v=ede4bbaa566a" defer></script>
 </head>
 
 <body id="top" class="calendar-page">
@@ -157,13 +157,13 @@
 
             <div class="container page-hero-content">
 
-                <p class="page-subtitle">
+                <p class="page-subtitle" data-i18n="batch_ui.text_71a2084cdd5fe2e0d231">
                     Worship, Fellowship and Community
                 </p>
 
-                <h1>Church Events Calendar</h1>
+                <h1 data-i18n="batch_ui.text_6efda9966375a95fc78f">Church Events Calendar</h1>
 
-                <p class="page-description">
+                <p class="page-description" data-i18n="batch_ui.text_bdce3fb567f32dc1c377">
                     Stay connected with worship services,
                     ministry activities, church gatherings
                     and upcoming special events.
@@ -171,21 +171,21 @@
 
                 <div class="section-actions">
 
-                    <a href="#events-calendar" class="btn btn-primary">
+                    <a href="#events-calendar" class="btn btn-primary" data-i18n="ministries.text_086">
                         View Calendar
                     </a>
 
-                    <a href="plan-your-visit.html" class="btn btn-secondary">
+                    <a href="plan-your-visit.html" class="btn btn-secondary" data-i18n="nav.plan_visit">
                         Plan Your Visit
                     </a>
 
                 </div>
 
-                <nav class="breadcrumb" aria-label="Breadcrumb">
+                <nav class="breadcrumb" aria-label="Breadcrumb" data-i18n-aria-label="about.breadcrumb">
 
                     <ol>
-                        <li><a href="../index.html">Home</a></li>
-                        <li aria-current="page">Events Calendar</li>
+                        <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+                        <li aria-current="page" data-i18n="nav.calendar">Events Calendar</li>
                     </ol>
 
                 </nav>
@@ -205,13 +205,13 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="batch_ui.text_f87cf450fcee4b4459cc">
                         Stay Connected
                     </p>
 
-                    <h2>Explore Our Calendar</h2>
+                    <h2 data-i18n="batch_ui.text_0ecb8cab50c9082bd54b">Explore Our Calendar</h2>
 
-                    <p>
+                    <p data-i18n="batch_ui.text_b268ce3b0e25fcb18ef9">
                         Browse church events and select
                         an event to view additional information.
                         All event times are Central Time.
@@ -230,31 +230,31 @@
                         <div class="calendar-navigation">
 
                             <button type="button" id="calendar-prev" class="btn btn-secondary"
-                                aria-label="Previous month">
+                                aria-label="Previous month" data-i18n-aria-label="batch_ui.text_6a2769502a5dda78a083">
                                 &#10094;
                             </button>
 
-                            <button type="button" id="calendar-today" class="btn btn-secondary">
+                            <button type="button" id="calendar-today" class="btn btn-secondary" data-i18n="batch_ui.text_2b065c7c9ce466e5ebca">
                                 Today
                             </button>
 
-                            <button type="button" id="calendar-next" class="btn btn-secondary" aria-label="Next month">
+                            <button type="button" id="calendar-next" class="btn btn-secondary" aria-label="Next month" data-i18n-aria-label="batch_ui.text_74e53211fef4b4d4d93f">
                                 &#10095;
                             </button>
 
                         </div>
 
-                        <h3 id="calendar-title" aria-live="polite">
+                        <h3 id="calendar-title" aria-live="polite" data-i18n="nav.calendar">
                             Events Calendar
                         </h3>
 
                         <div class="calendar-view-controls">
 
-                            <button type="button" id="month-view" class="btn btn-secondary" aria-pressed="true">
+                            <button type="button" id="month-view" class="btn btn-secondary" aria-pressed="true" data-i18n="batch_ui.text_310ca503ef36f177ddbc">
                                 Month
                             </button>
 
-                            <button type="button" id="list-view" class="btn btn-secondary" aria-pressed="false">
+                            <button type="button" id="list-view" class="btn btn-secondary" aria-pressed="false" data-i18n="batch_ui.text_6f202f54a7b2d8fe42aa">
                                 List
                             </button>
 
@@ -266,19 +266,19 @@
 
                     <div class="calendar-filters">
 
-                        <label for="event-category">
+                        <label for="event-category" data-i18n="batch_ui.text_e1b75740e36be1fcf3d0">
                             Event Category
                         </label>
 
                         <select id="event-category">
 
-                            <option value="all">All Events</option>
-                            <option value="worship">Worship Services</option>
-                            <option value="prayer">Prayer Meetings</option>
-                            <option value="bible-study">Bible Study</option>
-                            <option value="youth">Youth Activities</option>
-                            <option value="outreach">Community Outreach</option>
-                            <option value="special">Special Events</option>
+                            <option value="all" data-i18n="batch_ui.text_6e72499aa0e14caab436">All Events</option>
+                            <option value="worship" data-i18n="batch_ui.text_da505aec698466332705">Worship Services</option>
+                            <option value="prayer" data-i18n="ministries.text_081">Prayer Meetings</option>
+                            <option value="bible-study" data-i18n="membership.text_099">Bible Study</option>
+                            <option value="youth" data-i18n="batch_ui.text_95942c159d35ec1893f6">Youth Activities</option>
+                            <option value="outreach" data-i18n="membership.text_097">Community Outreach</option>
+                            <option value="special" data-i18n="batch_ui.text_b52799ebdce8c444b4a8">Special Events</option>
 
                         </select>
 
@@ -290,32 +290,32 @@
 
                         <li>
                             <span class="legend-color worship"></span>
-                            Worship
+                            <span data-i18n="beliefs.text_046">Worship</span>
                         </li>
 
                         <li>
                             <span class="legend-color prayer"></span>
-                            Prayer
+                            <span data-i18n="beliefs.text_029">Prayer</span>
                         </li>
 
                         <li>
                             <span class="legend-color bible-study"></span>
-                            Bible Study
+                            <span data-i18n="membership.text_099">Bible Study</span>
                         </li>
 
                         <li>
                             <span class="legend-color youth"></span>
-                            Youth
+                            <span data-i18n="batch_ui.text_ca14b7c00b29cabc7d12">Youth</span>
                         </li>
 
                         <li>
                             <span class="legend-color outreach"></span>
-                            Outreach
+                            <span data-i18n="batch_ui.text_a5803fdf10e57e66fbcc">Outreach</span>
                         </li>
 
                         <li>
                             <span class="legend-color special"></span>
-                            Special Events
+                            <span data-i18n="batch_ui.text_b52799ebdce8c444b4a8">Special Events</span>
                         </li>
 
                     </ul>
@@ -325,7 +325,7 @@
                     <div id="calendar-status" role="status" aria-live="polite">
                     </div>
 
-                    <div class="calendar-grid" id="calendar" aria-label="Monthly events calendar">
+                    <div class="calendar-grid" id="calendar" aria-label="Monthly events calendar" data-i18n-aria-label="batch_ui.text_3645c24a949a52390d89">
                     </div>
 
                     <div class="calendar-list" id="calendar-list" hidden>
@@ -337,20 +337,20 @@
 
                 <div id="calendar-fallback" class="calendar-notice">
 
-                    <h3>Church Event Information</h3>
+                    <h3 data-i18n="batch_ui.text_fe0ec4cbd257af00f028">Church Event Information</h3>
 
-                    <p>
+                    <p data-i18n="batch_ui.text_16802c9eb74105f73d9b">
                         Our regular worship service takes place
                         every Sunday from 1:00 PM to 4:00 PM
                         Central Time.
                     </p>
 
-                    <p>
+                    <p data-i18n="batch_ui.text_38418596c850f14889b9">
                         Check our announcements or contact us
                         for confirmed special event dates.
                     </p>
 
-                    <a href="changes.html" class="btn btn-secondary">
+                    <a href="changes.html" class="btn btn-secondary" data-i18n="ministries.text_083">
                         View Announcements
                     </a>
 
@@ -368,7 +368,7 @@
 
                 <form method="dialog">
 
-                    <button type="submit" class="dialog-close" aria-label="Close event details">
+                    <button type="submit" class="dialog-close" aria-label="Close event details" data-i18n-aria-label="batch_ui.text_162a95b13f187f9bbbdc">
                         &times;
                     </button>
 
@@ -377,7 +377,7 @@
                 <p id="event-dialog-category" class="event-category">
                 </p>
 
-                <h2 id="event-dialog-title">
+                <h2 id="event-dialog-title" data-i18n="batch_ui.text_1e4fa81b78935436e865">
                     Event Details
                 </h2>
 
@@ -391,11 +391,11 @@
 
                 <div class="section-actions">
 
-                    <button type="button" id="add-to-calendar" class="btn btn-primary">
+                    <button type="button" id="add-to-calendar" class="btn btn-primary" data-i18n="batch_ui.text_dfc43f0da85b3694f24e">
                         Add to My Calendar
                     </button>
 
-                    <a href="contact.html" class="btn btn-secondary">
+                    <a href="contact.html" class="btn btn-secondary" data-i18n="nav.contact">
                         Contact Us
                     </a>
 
@@ -413,11 +413,11 @@
 
                 <div class="section-heading">
 
-                    <p class="section-subtitle">
+                    <p class="section-subtitle" data-i18n="batch_ui.text_bc75611b9cfeb3ef232e">
                         Save the Date
                     </p>
 
-                    <h2>Upcoming Events</h2>
+                    <h2 data-i18n="batch_ui.text_e938bbbbbeabc9e80097">Upcoming Events</h2>
 
                 </div>
 
@@ -425,14 +425,14 @@
 
                     <article class="event-empty-state">
 
-                        <h3>Special Event Updates</h3>
+                        <h3 data-i18n="batch_ui.text_d739c0bee53988772125">Special Event Updates</h3>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_ebd371f532a6fa12c81c">
                             Confirmed special events will
                             be published here when available.
                         </p>
 
-                        <a href="changes.html" class="btn btn-secondary">
+                        <a href="changes.html" class="btn btn-secondary" data-i18n="batch_ui.text_6dc32641f14ceb507ab2">
                             View Church Announcements
                         </a>
 
@@ -452,9 +452,9 @@
 
                 <div class="section-heading">
 
-                    <h2>Church Activities</h2>
+                    <h2 data-i18n="membership.text_019">Church Activities</h2>
 
-                    <p>
+                    <p data-i18n="batch_ui.text_2873960f179d34966081">
                         Contact our church team for current
                         ministry availability and schedules.
                     </p>
@@ -465,13 +465,13 @@
 
                     <article class="activity-card">
 
-                        <h3>Sunday Worship</h3>
+                        <h3 data-i18n="ministries.text_073">Sunday Worship</h3>
 
-                        <p>Every Sunday</p>
+                        <p data-i18n="ministries.text_074">Every Sunday</p>
 
-                        <p>1:00 PM – 4:00 PM Central Time</p>
+                        <p data-i18n="batch_ui.text_19247fa6a845c359c0e8">1:00 PM – 4:00 PM Central Time</p>
 
-                        <a href="plan-your-visit.html">
+                        <a href="plan-your-visit.html" data-i18n="ministries.text_032">
                             Learn More
                         </a>
 
@@ -479,13 +479,13 @@
 
                     <article class="activity-card">
 
-                        <h3>Bible Study</h3>
+                        <h3 data-i18n="membership.text_099">Bible Study</h3>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_1e8d127011e5a81bc903">
                             Contact us for the current schedule.
                         </p>
 
-                        <a href="resources.html">
+                        <a href="resources.html" data-i18n="batch_ui.text_bb590cd609a79353a468">
                             Bible Study Resources
                         </a>
 
@@ -493,14 +493,14 @@
 
                     <article class="activity-card">
 
-                        <h3>Prayer Meetings</h3>
+                        <h3 data-i18n="ministries.text_081">Prayer Meetings</h3>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_49850d7c066299f878ec">
                             Contact our church team for
                             confirmed meeting dates.
                         </p>
 
-                        <a href="contact.html">
+                        <a href="contact.html" data-i18n="batch_ui.text_57ac5af2c86a2546b42e">
                             Request Information
                         </a>
 
@@ -508,14 +508,14 @@
 
                     <article class="activity-card">
 
-                        <h3>Ministry Activities</h3>
+                        <h3 data-i18n="batch_ui.text_0ed2fbe9268f85dd4533">Ministry Activities</h3>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_c7574cd599e25bb4dce3">
                             Explore opportunities for
                             fellowship and service.
                         </p>
 
-                        <a href="ministries.html">
+                        <a href="ministries.html" data-i18n="leadership.text_070">
                             Explore Ministries
                         </a>
 
@@ -537,18 +537,18 @@
             <div class="container">
 
                 <div class="section-heading">
-                    <h2>Frequently Asked Questions</h2>
+                    <h2 data-i18n="beliefs.text_068">Frequently Asked Questions</h2>
                 </div>
 
                 <div class="faq-container">
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="batch_ui.text_b5855d1876c13184462e">
                             When are Sunday worship services?
                         </summary>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_96e4bea4d372c50d8e9a">
                             Every Sunday from 1:00 PM to
                             4:00 PM Central Time.
                         </p>
@@ -557,11 +557,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="batch_ui.text_9b15dfebb456fa9e7de7">
                             Are visitors welcome?
                         </summary>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_5190f2b616179f8dc5ba">
                             Visitors are welcome to attend
                             our regular worship services.
                         </p>
@@ -570,11 +570,11 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="batch_ui.text_7431375fafd596210e86">
                             Do special events require registration?
                         </summary>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_34f14ef41a4c0dcc9dd3">
                             Registration requirements may vary
                             depending on the event.
                         </p>
@@ -583,16 +583,16 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="batch_ui.text_0eb89db4f600d769ab61">
                             Where can I find schedule changes?
                         </summary>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_a75278f3e36141dc067d">
                             Visit our church announcements
                             page for available updates.
                         </p>
 
-                        <a href="changes.html">
+                        <a href="changes.html" data-i18n="ministries.text_083">
                             View Announcements
                         </a>
 
@@ -600,16 +600,16 @@
 
                     <details class="faq-item">
 
-                        <summary>
+                        <summary data-i18n="batch_ui.text_8c1abeca92ac85821c6f">
                             Can I watch church services online?
                         </summary>
 
-                        <p>
+                        <p data-i18n="batch_ui.text_3868a6ba98d05021cb76">
                             Visit our livestream page for
                             available online services.
                         </p>
 
-                        <a href="livestream.html">
+                        <a href="livestream.html" data-i18n="batch_ui.text_2afac062a42d03a44c6b">
                             Watch Online
                         </a>
 
@@ -627,28 +627,28 @@
 
             <div class="container">
 
-                <p class="section-subtitle">
+                <p class="section-subtitle" data-i18n="batch_ui.text_e2f00cd1eb295e3ccf50">
                     Worship With Us
                 </p>
 
-                <h2>We Look Forward to Seeing You</h2>
+                <h2 data-i18n="batch_ui.text_189d22731ecd101016c4">We Look Forward to Seeing You</h2>
 
-                <p>
+                <p data-i18n="batch_ui.text_5ac02b83e1e45f2d9fd3">
                     Join us as we grow in faith,
                     worship together and serve our community.
                 </p>
 
                 <div class="section-actions">
 
-                    <a href="plan-your-visit.html" class="btn btn-primary">
+                    <a href="plan-your-visit.html" class="btn btn-primary" data-i18n="nav.plan_visit">
                         Plan Your Visit
                     </a>
 
-                    <a href="contact.html" class="btn btn-secondary">
+                    <a href="contact.html" class="btn btn-secondary" data-i18n="nav.contact">
                         Contact Us
                     </a>
 
-                    <a href="volunteer.html" class="btn btn-secondary">
+                    <a href="volunteer.html" class="btn btn-secondary" data-i18n="nav.volunteer">
                         Volunteer
                     </a>
 

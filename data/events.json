@@ -9,7 +9,17 @@
             "startTime": "13:00",
             "endTime": "16:00",
             "location": "Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108",
-            "description": "Join us for worship, prayer, fellowship and the Word of God."
+            "description": "Join us for worship, prayer, fellowship and the Word of God.",
+            "translations": {
+                "fr": {
+                    "title": "Culte du dimanche",
+                    "description": "Rejoignez-nous pour le culte, la prière, la communion fraternelle et la Parole de Dieu."
+                },
+                "sw": {
+                    "title": "Ibada ya Jumapili",
+                    "description": "Jiunge nasi kwa ibada, maombi, ushirika na Neno la Mungu."
+                }
+            }
         }
     ],
     "specialEvents": [

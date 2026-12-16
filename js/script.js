@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Shared Website Functionality
@@ -37,6 +36,7 @@ function initializeBackToTop() {
         "Back to top"
     );
 
+    button.dataset.i18nAriaLabel = "shared_ui.back_to_top";
     document.body.appendChild(button);
 
     function updateVisibility() {

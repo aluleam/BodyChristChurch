@@ -71,16 +71,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* Mobile menu */
 
+    function updateMenuLabel(open) {
+        const key = open ? "shared_ui.close_navigation" : "shared_ui.open_navigation";
+        const fallback = open ? "Close navigation" : "Open navigation";
+        menuToggle.setAttribute("aria-label", window.churchI18n?.t(key, fallback) ?? fallback);
+    }
+
+    document.addEventListener("church-language-changed", () => {
+        updateMenuLabel(navigation.classList.contains("is-open"));
+    });
+
     function setMenu(open) {
 
         navigation.classList.toggle("is-open", open);
 
         menuToggle.setAttribute("aria-expanded", String(open));
 
-        menuToggle.setAttribute(
-            "aria-label",
-            open ? "Close navigation" : "Open navigation"
-        );
+        updateMenuLabel(open);
 
         menuToggle.textContent = open ? "✕" : "☰";
 

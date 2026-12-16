@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Membership Application
@@ -15,6 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
         buttonId: "submit-membership",
 
         statusId: "membership-form-status",
+
+        loadingKey: "forms.membership_loading",
+
+        successKey: "forms.membership_success",
 
         loadingText: "Submitting Application...",
 

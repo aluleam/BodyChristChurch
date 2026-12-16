@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Homepage Image Slideshow
@@ -77,16 +76,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Create slideshow controls.
 
+    function setPauseLabel(playing) {
+        const key = playing ? "shared_ui.pause" : "shared_ui.play";
+        const fallback = playing ? "Pause" : "Play";
+        pauseButton.dataset.i18n = key;
+        pauseButton.textContent = window.churchI18n?.t(key, fallback) ?? fallback;
+    }
+
     const controls = document.createElement("div");
     controls.className = "slideshow-controls";
 
     const pauseButton = document.createElement("button");
     pauseButton.type = "button";
-    pauseButton.textContent = "Pause";
+    setPauseLabel(true);
 
     const nextButton = document.createElement("button");
     nextButton.type = "button";
     nextButton.textContent = "Next";
+    nextButton.dataset.i18n = "shared_ui.next";
 
     controls.append(pauseButton, nextButton);
     hero.appendChild(controls);
@@ -95,10 +102,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (timer !== null) {
             stopSlideshow();
-            pauseButton.textContent = "Play";
+            setPauseLabel(false);
         } else {
             startSlideshow();
-            pauseButton.textContent = "Pause";
+            setPauseLabel(true);
         }
     });
 
@@ -111,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!reducedMotion.matches) {
         startSlideshow();
     } else {
-        pauseButton.textContent = "Play";
+        setPauseLabel(false);
     }
 
 });

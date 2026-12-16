@@ -1,4 +1,3 @@
-
 {
     "announcements": [
         {
@@ -7,7 +6,17 @@
             "category": "special-event",
             "date": "2026-12-13",
             "description": "Body of Christ Church invites you to join us for our Christmas Celebration and Choir Fellowship on Friday, December 25, 2026, from 12:30 PM to 4:00 PM Central Time at Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108.\n\nWe look forward to welcoming invited churches and their choirs as we come together in unity to celebrate the birth of Jesus Christ through praise, worship, music and Christian fellowship.",
-            "important": true
+            "important": true,
+            "translations": {
+                "fr": {
+                    "title": "Célébration de Noël et rencontre des chorales 2026",
+                    "description": "Body of Christ Church vous invite à sa célébration de Noël et rencontre des chorales le vendredi 25 décembre 2026, de 12 h 30 à 16 h, heure du Centre des États-Unis, à Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108. Nous sommes heureux d'accueillir les églises invitées et leurs chorales pour célébrer ensemble la naissance de Jésus-Christ dans la louange, l'adoration, la musique et la communion fraternelle."
+                },
+                "sw": {
+                    "title": "Sherehe ya Krismasi na Ushirika wa Kwaya 2026",
+                    "description": "Body of Christ Church inakualika katika sherehe ya Krismasi na ushirika wa kwaya siku ya Ijumaa, tarehe 25 Desemba 2026, kuanzia 12:30 hadi 16:00 kwa saa za eneo la Kati la Marekani, katika Oak Hills Baptist Church, 6201 S Lyncrest Ave, Sioux Falls, SD 57108. Tunatarajia kuyakaribisha makanisa yaliyoalikwa pamoja na kwaya zao ili kusherehekea kuzaliwa kwa Yesu Kristo kwa umoja kupitia sifa, ibada, muziki na ushirika wa Kikristo."
+                }
+            }
         }
     ]
 }

@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Interactive Events Calendar
@@ -11,6 +10,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     const app = document.getElementById("calendar-app");
 
     if (!app) return;
+
+    // Multilingual UI: keep data identifiers and time calculations unchanged.
+    const language = () => window.churchI18n?.language || "en";
+    const locale = () => ({en: "en-US", fr: "fr-FR", sw: "sw-KE"}[language()] || "en-US");
+    const t = (key, fallback) => window.churchI18n?.t(`media_ui.${key}`, fallback) ?? fallback;
+    const localized = (record, field) => record.translations?.[language()]?.[field] ?? record[field] ?? "";
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
 
     const grid = document.getElementById("calendar");
     const list = document.getElementById("calendar-list");
@@ -102,7 +109,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function formatDate(date) {
 
-        return new Intl.DateTimeFormat("en-US", {
+        return new Intl.DateTimeFormat(locale(), {
             weekday: "long",
             month: "long",
             day: "numeric",
@@ -116,13 +123,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const [hour, minute] = time.split(":").map(Number);
 
-        return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "PM" : "AM"}`;
+        return new Intl.DateTimeFormat(locale(), {hour: "numeric", minute: "2-digit", timeZone: "UTC", hour12: language() === "en"}).format(new Date(Date.UTC(2000, 0, 1, hour, minute)));
 
     }
 
     function eventTime(event) {
 
-        return `${formatTime(event.startTime)} – ${formatTime(event.endTime)} CT`;
+        return `${formatTime(event.startTime)} – ${formatTime(event.endTime)} ${t("central_short", "CT")}`;
 
     }
 
@@ -214,17 +221,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         const button = createElement(
             "button",
             `calendar-event ${event.category}`,
-            event.title
+            localized(event, "title")
         );
 
         button.type = "button";
 
         button.setAttribute(
             "aria-label",
-            `${event.title}, ${formatDate(event.date)}, ${eventTime(event)}`
+            `${localized(event, "title")}, ${formatDate(event.date)}, ${eventTime(event)}`
         );
 
-        button.title = `${event.title} — ${eventTime(event)}`;
+        button.title = `${localized(event, "title")} — ${eventTime(event)}`;
 
         button.addEventListener("click", () => {
 
@@ -276,10 +283,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             getEvents(startDate, endDate)
         );
 
-        const weekdays = [
-            "Sun", "Mon", "Tue", "Wed",
-            "Thu", "Fri", "Sat"
-        ];
+        const weekdays = Array.from({length: 7}, (_, i) => new Intl.DateTimeFormat(locale(), {weekday: "short", timeZone: "UTC"}).format(new Date(Date.UTC(2023, 0, 1 + i))));
 
         weekdays.forEach(day => {
 
@@ -362,9 +366,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             createElement(
                 "span",
                 "event-category",
-                categories[event.category] || event.category
+                t(`category_${event.category}`, categories[event.category] || event.category)
             ),
-            createElement("h3", "", event.title),
+            createElement("h3", "", localized(event, "title")),
             createElement("p", "", formatDate(event.date)),
             createElement("p", "", eventTime(event)),
             createElement("p", "", event.location)
@@ -373,7 +377,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const button = createElement(
             "button",
             "btn btn-secondary",
-            "View Details"
+            t("details", "View Details")
         );
 
         button.type = "button";
@@ -415,7 +419,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 createElement(
                     "p",
                     "calendar-notice",
-                    "No events are scheduled for this category."
+                    t("empty_category", "No events are scheduled for this category.")
                 )
             );
 
@@ -459,7 +463,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 createElement(
                     "p",
                     "calendar-notice",
-                    "No upcoming events are scheduled."
+                    t("empty_upcoming", "No upcoming events are scheduled.")
                 )
             );
 
@@ -488,9 +492,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const details = {
             "event-dialog-category":
-                categories[event.category] || event.category,
+                t(`category_${event.category}`, categories[event.category] || event.category),
 
-            "event-dialog-title": event.title,
+            "event-dialog-title": localized(event, "title"),
 
             "event-dialog-date": formatDate(event.date),
 
@@ -498,7 +502,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             "event-dialog-location": event.location,
 
-            "event-dialog-description": event.description || ""
+            "event-dialog-description": localized(event, "description")
         };
 
         Object.entries(details).forEach(([id, value]) => {
@@ -647,11 +651,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             `DTEND:${churchTimeToUTC(event.date, event.endTime)}`,
 
-            `SUMMARY:${escapeICS(event.title)}`,
+            `SUMMARY:${escapeICS(localized(event, "title"))}`,
 
             `LOCATION:${escapeICS(event.location)}`,
 
-            `DESCRIPTION:${escapeICS(event.description || "")}`,
+            `DESCRIPTION:${escapeICS(localized(event, "description"))}`,
 
             "END:VEVENT",
             "END:VCALENDAR"
@@ -691,7 +695,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     function renderCalendar() {
 
         title.textContent = new Intl.DateTimeFormat(
-            "en-US",
+            locale(),
             {
                 month: "long",
                 year: "numeric",
@@ -742,7 +746,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ));
 
         status.textContent =
-            `${events.length} scheduled events this month. All times are Central Time.`;
+            fill(t("month_count", "Scheduled events this month: {count}. All times are Central Time."), {count: events.length});
 
     }
 
@@ -821,6 +825,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderCalendar();
 
     renderUpcomingEvents();
+
+    document.addEventListener("church-language-changed", () => {
+        renderCalendar();
+        renderUpcomingEvents();
+        if (dialog.open && selectedEvent) openEvent(selectedEvent);
+    });
 
     app.hidden = false;
 

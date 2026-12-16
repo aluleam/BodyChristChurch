@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Interactive Church Blog
@@ -7,6 +6,14 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+
+    function t(key, fallback, values = {}) {
+        const text = window.churchI18n?.t("library_ui." + key, fallback) ?? fallback;
+        return text.replace(/\{(\w+)\}/g, (match, name) =>
+            Object.hasOwn(values, name) ? String(values[name]) : match
+        );
+    }
+
 
     const controls = document.getElementById("blog-controls");
     const searchInput = document.getElementById("search-input");
@@ -70,8 +77,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     filters.setAttribute(
         "aria-label",
-        "Filter articles by category"
+        t("blog_filter_label", "Filter articles by category")
     );
+
+    function categoryLabel(category) {
+        const fallback = category === "all" ? "All Articles" :
+            category.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase());
+        return t("blog_category_" + category, fallback);
+    }
 
     categories.forEach(category => {
 
@@ -83,10 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.dataset.filter = category;
 
-        button.textContent = category === "all"
-            ? "All Articles"
-            : category.replace(/-/g, " ")
-                .replace(/\b\w/g, letter => letter.toUpperCase());
+        button.textContent = categoryLabel(category);
 
         button.addEventListener("click", () => {
 
@@ -203,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
         /* UPDATE RESULTS */
 
         status.textContent =
-            `Showing ${visibleCount} of ${posts.length} articles.`;
+            t("blog_count", "Showing {count} of {total} articles.", {count: visibleCount, total: posts.length});
 
         if (noResults) {
 
@@ -239,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     resetButton.className = "btn btn-secondary";
 
-    resetButton.textContent = "Reset Filters";
+    resetButton.textContent = t("reset_filters", "Reset Filters");
 
     resetButton.addEventListener("click", () => {
 
@@ -299,5 +309,14 @@ document.addEventListener("DOMContentLoaded", () => {
     filterPosts();
 
     revealLinkedArticle();
+
+    document.addEventListener("church-language-changed", () => {
+        filters.setAttribute("aria-label", t("blog_filter_label", "Filter articles by category"));
+        filters.querySelectorAll("[data-filter]").forEach(button => {
+            button.textContent = categoryLabel(button.dataset.filter);
+        });
+        resetButton.textContent = t("reset_filters", "Reset Filters");
+        filterPosts();
+    });
 
 });

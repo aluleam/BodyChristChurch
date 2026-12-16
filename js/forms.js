@@ -1,7 +1,6 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
-   Shared Form Handler
+   Multilingual Shared Form Handler
    ========================================= */
 
 "use strict";
@@ -11,7 +10,9 @@ function initializeChurchForm({
     buttonId,
     statusId,
     loadingText,
-    successText
+    successText,
+    loadingKey,
+    successKey
 }) {
 
     const form = document.getElementById(formId);
@@ -21,20 +22,28 @@ function initializeChurchForm({
     if (!form || !button || !status) return;
 
     const originalButtonText = button.textContent.trim();
+    const originalButtonKey = button.dataset.i18n;
 
     let submitting = false;
+    let currentStatus = null;
 
     form.noValidate = false;
+
+    function t(key, fallback) {
+        return window.churchI18n?.t(key, fallback) ?? fallback;
+    }
 
 
     /* =====================================
        1. STATUS MESSAGES
        ===================================== */
 
-    function showStatus(message, type) {
+    function showStatus(key, fallback, type) {
+
+        currentStatus = { key, fallback, type };
 
         status.hidden = false;
-        status.textContent = message;
+        status.textContent = t(key, fallback);
 
         status.classList.remove(
             "is-loading",
@@ -43,7 +52,6 @@ function initializeChurchForm({
         );
 
         status.classList.add(`is-${type}`);
-
     }
 
 
@@ -77,47 +85,139 @@ function initializeChurchForm({
         );
 
         phone.setCustomValidity(
-            valid ? "" : "Please enter a valid phone number."
+            valid ? "" : t(
+                "forms.invalid_phone",
+                "Please enter a valid phone number."
+            )
         );
-
     }
 
-    phone?.addEventListener("input", validatePhone);
 
-    form.querySelectorAll(
-        '[name="contact_method"]'
-    ).forEach(input => {
+    /* =====================================
+       3. FIELD VALIDATION
+       ===================================== */
 
-        input.addEventListener("change", validatePhone);
+    function validateField(field) {
 
+        if (!field.willValidate) return;
+
+        field.setCustomValidity("");
+
+        if (field === phone) {
+            validatePhone();
+
+            if (field.validity.customError) return;
+        }
+
+        if (field.validity.valueMissing) {
+
+            field.setCustomValidity(t(
+                "forms.required",
+                "Please complete this required field."
+            ));
+
+        } else if (
+            field.type === "email" &&
+            field.validity.typeMismatch
+        ) {
+
+            field.setCustomValidity(t(
+                "forms.invalid_email",
+                "Please enter a valid email address."
+            ));
+
+        } else if (!field.validity.valid) {
+
+            field.setCustomValidity(t(
+                "forms.invalid_field",
+                "Please check this field."
+            ));
+
+        }
+    }
+
+    function validateAllFields() {
+
+        Array.from(form.elements).forEach(field => {
+            if (field.willValidate) {
+                validateField(field);
+            }
+        });
+    }
+
+    form.addEventListener("input", event => {
+        validateField(event.target);
     });
+
+    form.addEventListener("change", event => {
+
+        validateField(event.target);
+
+        if (event.target.name === "contact_method") {
+            if (phone) validateField(phone);
+        }
+    });
+
+    form.addEventListener("invalid", event => {
+        validateField(event.target);
+    }, true);
 
     validatePhone();
 
 
     /* =====================================
-       3. LOADING STATE
+       4. LOADING STATE
        ===================================== */
+
+    function updateButton() {
+
+        button.textContent = submitting
+            ? t(
+                loadingKey || "forms.submitting",
+                loadingText
+            )
+            : originalButtonKey
+                ? t(originalButtonKey, originalButtonText)
+                : originalButtonText;
+    }
 
     function setLoading(loading) {
 
         submitting = loading;
         button.disabled = loading;
 
-        button.textContent = loading
-            ? loadingText
-            : originalButtonText;
+        updateButton();
 
         form.setAttribute(
             "aria-busy",
             String(loading)
         );
-
     }
 
 
     /* =====================================
-       4. FORM SUBMISSION
+       5. LANGUAGE CHANGES
+       ===================================== */
+
+    document.addEventListener(
+        "church-language-changed",
+        () => {
+
+            updateButton();
+            validateAllFields();
+
+            if (currentStatus) {
+
+                const { key, fallback, type } = currentStatus;
+
+                showStatus(key, fallback, type);
+            }
+        }
+    );
+
+
+    /* =====================================
+       6. FORM SUBMISSION
        ===================================== */
 
     form.addEventListener("submit", async event => {
@@ -126,7 +226,7 @@ function initializeChurchForm({
 
         if (submitting) return;
 
-        validatePhone();
+        validateAllFields();
 
         if (!form.reportValidity()) return;
 
@@ -135,6 +235,7 @@ function initializeChurchForm({
         setLoading(true);
 
         showStatus(
+            "forms.submitting",
             "Submitting your information...",
             "loading"
         );
@@ -152,12 +253,10 @@ function initializeChurchForm({
                 headers: {
                     "Accept": "application/json"
                 }
-
             });
 
             const result = await response.json()
                 .catch(() => null);
-
 
             /* SUCCESS */
 
@@ -171,14 +270,17 @@ function initializeChurchForm({
 
                 successful = true;
 
-                showStatus(successText, "success");
+                showStatus(
+                    successKey || "forms.success",
+                    successText,
+                    "success"
+                );
 
                 form.reset();
 
                 window.location.assign("thank-you.html");
 
                 return;
-
             }
 
 
@@ -187,12 +289,12 @@ function initializeChurchForm({
             if (response.status === 429) {
 
                 showStatus(
+                    "forms.rate_limit",
                     "Too many submissions. Please try again later.",
                     "error"
                 );
 
                 return;
-
             }
 
 
@@ -200,28 +302,29 @@ function initializeChurchForm({
 
             if (Array.isArray(result?.errors)) {
 
-                const message = result.errors
-                    .map(error => error.message)
-                    .filter(Boolean)
-                    .join(" ");
+                console.warn(
+                    "Form validation failed."
+                );
 
                 showStatus(
-                    message || "Please review your information.",
+                    "forms.review_information",
+                    "Please review your information.",
                     "error"
                 );
 
             } else {
 
                 showStatus(
+                    "forms.submission_error",
                     "We could not confirm your submission. Please contact the church if the problem continues.",
                     "error"
                 );
-
             }
 
         } catch (error) {
 
             showStatus(
+                "forms.connection_error",
                 "We could not confirm your submission. Please check your connection before trying again.",
                 "error"
             );
@@ -231,9 +334,6 @@ function initializeChurchForm({
             if (!successful) {
                 setLoading(false);
             }
-
         }
-
     });
-
 }

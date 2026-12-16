@@ -11,7 +11,22 @@ document.addEventListener("DOMContentLoaded", () => {
         script.src
     );
 
+
     let currentLanguage = defaultLanguage;
+    let activeTranslations = {};
+    let requestId = 0;
+
+    window.churchI18n = {
+        get language() {
+            return currentLanguage;
+        },
+
+        t(key, fallback = key) {
+            const text = getTranslation(activeTranslations, key);
+            return typeof text === "string" ? text : fallback;
+        }
+    };
+
 
     function getTranslation(translations, key) {
         return key.split(".").reduce(
@@ -21,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function setLanguage(language) {
+        const currentRequest = ++requestId;
         if (!supportedLanguages.includes(language)) {
             language = defaultLanguage;
         }
@@ -40,6 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const translations = await response.json();
+
+            if (currentRequest !== requestId) return;
+
+            activeTranslations = translations;
 
             document.querySelectorAll("[data-i18n]")
                 .forEach(element => {

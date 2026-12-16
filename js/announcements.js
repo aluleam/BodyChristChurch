@@ -1,4 +1,3 @@
-
 /* =========================================
    BODY OF CHRIST CHURCH
    Church Announcements and Updates
@@ -28,6 +27,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!announcementsList || !alertsContainer) return;
 
+    // Multilingual UI: keep data identifiers and time calculations unchanged.
+    const language = () => window.churchI18n?.language || "en";
+    const locale = () => ({en: "en-US", fr: "fr-FR", sw: "sw-KE"}[language()] || "en-US");
+    const t = (key, fallback) => window.churchI18n?.t(`media_ui.${key}`, fallback) ?? fallback;
+    const localized = (record, field) => record.translations?.[language()]?.[field] ?? record[field] ?? "";
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
+
+
 
     /* =====================================
        1. HELPER FUNCTIONS
@@ -51,14 +58,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     function formatCategory(category) {
 
-        return category.replace(/-/g, " ")
-            .replace(/\b\w/g, letter => letter.toUpperCase());
+        return t(`category_${category}`, category.replace(/-/g, " ").replace(/\b\w/g, letter => letter.toUpperCase()));
 
     }
 
     function formatDate(date) {
 
-        return new Intl.DateTimeFormat("en-US", {
+        return new Intl.DateTimeFormat(locale(), {
 
             month: "long",
             day: "numeric",
@@ -94,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             "span",
             "announcement-badge",
             announcement.important
-                ? "Important Update"
+                ? t("important_update", "Important Update")
                 : formatCategory(announcement.category)
         );
 
@@ -111,16 +117,22 @@ document.addEventListener("DOMContentLoaded", async () => {
         const title = createElement(
             "h3",
             "announcement-title",
-            announcement.title
+            localized(announcement, "title")
         );
 
         const description = createElement(
             "p",
             "announcement-description",
-            announcement.description
+            localized(announcement, "description")
         );
 
         card.append(header, title, description);
+        document.addEventListener("church-language-changed", () => {
+            badge.textContent = announcement.important ? t("important_update", "Important Update") : formatCategory(announcement.category);
+            date.textContent = formatDate(announcement.date);
+            title.textContent = localized(announcement, "title");
+            description.textContent = localized(announcement, "description");
+        });
 
         if (announcement.important) {
 
@@ -139,7 +151,7 @@ document.addEventListener("DOMContentLoaded", async () => {
        3. CATEGORY FILTERING
        ===================================== */
 
-    function initializeFilters(container, label, before) {
+    function initializeFilters(container, label, before, labelKey) {
 
         const cards = Array.from(
 
@@ -165,7 +177,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         controls.setAttribute("role", "group");
 
-        controls.setAttribute("aria-label", label);
+        controls.setAttribute("aria-label", t(labelKey, label));
+        let activeCategory = "all";
 
         const status = createElement(
             "p",
@@ -176,6 +189,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
         function filterAnnouncements(category) {
+            activeCategory = category;
 
             let visibleCount = 0;
 
@@ -213,7 +227,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 });
 
             status.textContent =
-                `Showing ${visibleCount} of ${cards.length} announcements.`;
+                fill(t("filter_count", "Showing {visible} of {total} announcements."), {visible: visibleCount, total: cards.length});
 
         }
 
@@ -224,7 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 "button",
                 "filter-button",
                 category === "all"
-                    ? "All Announcements"
+                    ? t("all_announcements", "All Announcements")
                     : formatCategory(category)
             );
 
@@ -245,6 +259,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         before.before(controls, status);
 
         filterAnnouncements("all");
+        document.addEventListener("church-language-changed", () => {
+            controls.setAttribute("aria-label", t(labelKey, label));
+            controls.querySelectorAll("button").forEach(button => {
+                button.textContent = button.dataset.filter === "all" ? t("all_announcements", "All Announcements") : formatCategory(button.dataset.filter);
+            });
+            filterAnnouncements(activeCategory);
+        });
 
     }
 
@@ -268,7 +289,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             initializeFilters(
                 archive,
                 "Filter archived announcements",
-                content || firstCard
+                content || firstCard,
+                "filter_archive"
             );
 
         }
@@ -364,7 +386,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         initializeFilters(
             announcementsList,
             "Filter current announcements",
-            announcementsList
+            announcementsList,
+            "filter_current"
         );
 
     } catch (error) {
@@ -382,15 +405,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             noAlerts.hidden = true;
         }
 
-        announcementsList.appendChild(
-
-            createElement(
+        const loadError = createElement(
                 "p",
                 "announcement-load-error",
-                "Church updates are temporarily unavailable. Please check back later."
-            )
-
-        );
+                t("announcement_error", "Church updates are temporarily unavailable. Please check back later.")
+            );
+        announcementsList.appendChild(loadError);
+        document.addEventListener("church-language-changed", () => { loadError.textContent = t("announcement_error", "Church updates are temporarily unavailable. Please check back later."); });
 
     }
 
