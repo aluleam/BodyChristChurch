@@ -1767,5 +1767,10 @@
     "church_names": {
         "name_3a2efc2c567928ad862c": "Church Leadership | Église du Corps du Christ",
         "name_e5891648783f4511af47": "Our Ministries | Église du Corps du Christ"
+    },
+    "youtube": {
+        "live": "Diffusion en direct détectée sur YouTube",
+        "video": "Vidéo YouTube",
+        "watch": "Regarder sur YouTube"
     }
 }

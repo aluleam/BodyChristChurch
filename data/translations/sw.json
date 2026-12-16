@@ -1767,5 +1767,10 @@
     "church_names": {
         "name_3a2efc2c567928ad862c": "Church Leadership | Kanisa Mwili wa Kristo",
         "name_e5891648783f4511af47": "Our Ministries | Kanisa Mwili wa Kristo"
+    },
+    "youtube": {
+        "live": "Matangazo ya moja kwa moja yamegunduliwa kwenye YouTube",
+        "video": "Video ya YouTube",
+        "watch": "Tazama kwenye YouTube"
     }
 }

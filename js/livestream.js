@@ -58,6 +58,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const liveURL = `${config.channelURL}/live`;
 
+    /* Automatic YouTube snapshot (public metadata only). */
+    let youtubeSnapshot = null;
+    let renderedVideo = "";
+    let youtubeRequest = 0;
+    const yt = (key, fallback) => window.churchI18n?.t(`youtube.${key}`, fallback) ?? fallback;
+    const videoIdValid = value => typeof value === "string" && /^[A-Za-z0-9_-]{11}$/.test(value);
+    function freshSnapshot() {
+        const age = Date.now() - Date.parse(youtubeSnapshot?.updatedAt);
+        return youtubeSnapshot?.available === true && age >= -300000 && age < 90 * 60000;
+    }
+    function currentLive() {
+        return freshSnapshot() && videoIdValid(youtubeSnapshot?.live?.id) ? youtubeSnapshot.live : null;
+    }
+    function videoTitle(video) {
+        return video.translations?.[language()]?.title || video.title || yt("video", "YouTube video");
+    }
+    function renderRecentVideos() {
+        const grid = document.getElementById("sermon-grid");
+        if (!grid) return;
+        const videos = freshSnapshot() && Array.isArray(youtubeSnapshot.videos)
+            ? youtubeSnapshot.videos.filter(v => v && videoIdValid(v.id)).slice(0, 6) : [];
+        grid.replaceChildren();
+        for (const video of videos) {
+            const card = document.createElement("article");
+            card.className = "archive-card";
+            const heading = document.createElement("h3");
+            heading.textContent = videoTitle(video);
+            const link = document.createElement("a");
+            link.href = `https://www.youtube.com/watch?v=${video.id}`;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "btn btn-secondary";
+            link.textContent = yt("watch", "Watch on YouTube");
+            // Only accept actual YouTube thumbnail hosts.
+            if (typeof video.thumbnail === "string" && /^https:\/\/(?:i\.ytimg\.com|img\.youtube\.com)\//.test(video.thumbnail)) {
+                const img = document.createElement("img");
+                img.src = video.thumbnail;
+                img.alt = "";
+                img.loading = "lazy";
+                img.style.cssText = "width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:12px";
+                card.append(img);
+            }
+            card.append(heading);
+            const published = new Date(video.publishedAt);
+            if (Number.isFinite(published.getTime())) {
+                const time = document.createElement("time");
+                time.dateTime = published.toISOString();
+                time.textContent = new Intl.DateTimeFormat(locale(), {dateStyle:"medium",timeZone:config.timezone}).format(published);
+                card.append(time);
+            }
+            card.append(link);
+            grid.append(card);
+        }
+        grid.hidden = !videos.length;
+    }
+    function renderYouTube(force = false) {
+        const live = currentLive();
+        const nextId = live?.embeddable ? live.id : "";
+        if (nextId !== renderedVideo || force) {
+            renderedVideo = nextId;
+            config.videoId = nextId;
+            loadPlayer();
+        }
+        // When there is a confirmed live result, link to that exact video.
+        document.querySelectorAll('.livestream-main a[href*="/live"], .livestream-main a[data-youtube-live]').forEach(link => {
+            link.dataset.youtubeLive = "true";
+            link.href = live ? `https://www.youtube.com/watch?v=${live.id}` : liveURL;
+        });
+        updateServiceStatus();
+        renderRecentVideos();
+    }
+    async function refreshYouTube() {
+        const request = ++youtubeRequest;
+        try {
+            const response = await fetch("../data/youtube.json", {cache:"no-store"});
+            if (!response.ok) throw new Error("Snapshot unavailable");
+            const data = await response.json();
+            if (request !== youtubeRequest) return;
+            youtubeSnapshot = data;
+        } catch (error) {
+            if (request !== youtubeRequest) return;
+            youtubeSnapshot = null;
+        }
+        renderYouTube();
+    }
+
 
     /* =====================================
        2. CENTRAL TIME UTILITIES
@@ -214,6 +300,11 @@ document.addEventListener("DOMContentLoaded", () => {
        ===================================== */
 
     function updateServiceStatus() {
+        if (currentLive()) {
+            status.dataset.status = "live";
+            statusText.textContent = yt("live", "Live broadcast detected on YouTube");
+            return;
+        }
 
         const schedule = getServiceSchedule();
 
@@ -306,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     refreshButton?.addEventListener("click", () => {
 
-        loadPlayer();
+        renderYouTube(true);
 
         if (message) {
             showFeedback("player_refreshed", "Player refreshed. If playback is unavailable, open YouTube directly.");
@@ -382,14 +473,20 @@ document.addEventListener("DOMContentLoaded", () => {
     updateServiceStatus();
 
     document.addEventListener("church-language-changed", () => {
-        updateServiceStatus();
+        renderYouTube();
         if (playerFeedback) showFeedback(playerFeedback.key, playerFeedback.fallback, playerFeedback.values);
         const iframe = player?.querySelector("iframe");
         if (iframe) iframe.title = t("player_title", "Body of Christ Church Live Worship Service");
     });
 
     setInterval(updateServiceStatus, 1000);
-
+    // If the published snapshot ages out, stop claiming it is live.
+    setInterval(renderYouTube, 60000);
+    setInterval(refreshYouTube, 5 * 60000);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshYouTube();
+    });
     loadPlayer();
+    refreshYouTube();
 
 });

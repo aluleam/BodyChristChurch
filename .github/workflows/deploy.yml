@@ -6,9 +6,15 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
 
 permissions:
   contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -74,6 +80,16 @@ jobs:
           cp index.html 404.html robots.txt sitemap.xml _site/
           cp -R css js images pages data assets documents _site/
           touch _site/.nojekyll
+
+      - name: Set up Python for YouTube sync
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate YouTube snapshot
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/sync_youtube.py --output _site/data/youtube.json
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
