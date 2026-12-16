@@ -1273,3 +1273,83 @@
 
 }
 
+/* MOBILE FORM OVERFLOW FIX */
+
+@media screen and (max-width: 768px) {
+
+    .contact-layout,
+    .contact-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(.contact-page, .membership-page) :is(
+        .form-container,
+        .contact-sidebar,
+        .membership-sidebar,
+        .sidebar-card,
+        .form-section,
+        .form-group,
+        .form-row,
+        .form-grid,
+        fieldset
+    ) {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    :is(.contact-page, .membership-page)
+    :is(.form-row, .form-grid) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(.contact-page, .membership-page)
+    :is(input, select, textarea, button) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    :is(.contact-page, .membership-page)
+    :is(.radio-group, .checkbox-group) {
+        flex-wrap: wrap;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    :is(.contact-page, .membership-page)
+    :is(.radio-option, .checkbox-option) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    :is(.contact-page, .membership-page)
+    :is(label, legend, .sidebar-card, .form-actions) {
+        overflow-wrap: anywhere;
+    }
+
+    :is(.contact-page, .membership-page)
+    .form-actions .btn {
+        white-space: normal;
+    }
+
+}
+
+@media screen and (max-width: 576px) {
+
+    :is(.contact-page, .membership-page)
+    .radio-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    :is(.contact-page, .membership-page)
+    .radio-option {
+        width: 100%;
+    }
+
+    :is(.contact-page, .membership-page)
+    .radio-option input {
+        flex-shrink: 0;
+    }
+
+}
